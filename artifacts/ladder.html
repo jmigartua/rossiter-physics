@@ -198,7 +198,7 @@ details.about dl{margin:6px 0 2px;display:grid;grid-template-columns:minmax(0,9e
 details.about dt{font:600 11.5px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:2px}
 details.about dd{margin:0}
 @media (max-width:640px){details.about dl{grid-template-columns:minmax(0,1fr)}}
-</style><details class="about"><summary>About this page: Which lengths decide which law applies?</summary><dl><dt>You see</dt><dd>1/k<sub>F</sub>, Λ, ℓ<sub>eff</sub>, ξ, δ and λ on one logarithmic scale, with the book's comparison (§1.4) and its optical extension as verdicts.</dd><dt>Try</dt><dd>Play the growth of precipitates from 0.5 nm to 100 μm.</dd><dt>It cannot tell you</dt><dd>The sign of a change in ρ, or what a buried phase shows the light: that needs the phases, their morphology and the spot.</dd></dl></details>
+</style><details class="about"><summary data-md>About this page: Which lengths decide which law applies?</summary><dl><dt>You see</dt><dd data-md>\(1/k_F\), \(\Lambda\), \(\ell_\mathrm{eff}\), \(\xi\), \(\delta\) and \(\lambda\) on one logarithmic scale, with the book's comparison (§1.4) and its optical extension as verdicts.</dd><dt>Try</dt><dd data-md>Play the growth of precipitates from \(0.5\,\mathrm{nm}\) to \(100\,\mu\mathrm{m}\).</dd><dt>It cannot tell you</dt><dd data-md>The sign of a change in \(\rho\), or what a buried phase shows the light: that needs the phases, their morphology and the spot.</dd></dl></details>
 <div class="prose"><p data-md>Rossiter organises the book around one comparison: the electron's mean free path \(\Lambda\) against the scale \(\xi\) of the structure (§1.4). Short-range structure enters the scattering itself; long-range structure makes a composite. The emission adds the field depth \(\delta\), the wavelength \(\lambda\) and the effective path \(\ell_{\mathrm{eff}}=\Lambda/|1-i\omega\tau|\). The electron's own scale is \(1/k_F\). Lengths compare scales; they do not decide by themselves the sign of a change in \(\rho\) or how a phase shows at the surface: that needs the phases, their morphology and the optical spot. Choose a scenario and a structure; play the growth of precipitates (objective: precipitation).</p></div>
 
 <div class="row" style="margin-top:12px">
@@ -218,7 +218,7 @@ details.about dd{margin:0}
 </div>
 <div class="verdicts" id="verdicts"></div>
 <div id="trGrow"></div>
-<footer><span data-md>Lengths from physics/artifacts/physics.js (equal to physics/models, V6). The verdict thresholds (a factor 3 either side, k_FΛ 3 and 30, 0.3 δ) are this page's heuristic convention, not the book's. Provisional presets are marked above.</span></footer>
+<footer><span data-md>Lengths from physics/artifacts/physics.js (equal to physics/models, V6). The verdict thresholds (a factor 3 either side, \(k_F\Lambda\) 3 and 30, \(0.3\,\delta\)) are this page's heuristic convention, not the book's. Provisional presets are marked above.</span></footer>
 </div>
 
 <script>
@@ -567,7 +567,7 @@ P.zone = (r, tol = 0.05) => (r.kfMfp < 3 ? 4 : r.leffOverDelta >= 1 ? 3 : r.leff
 </script>
 
 <script>
-const D = {"presets": {"Na": {"rho": 4.3, "wp": 6.036173923230471, "src": "ρ(273 K) = 4.3 μΩ cm: Table 5.5 (total, units assumed μΩ cm). ω_p: free electrons with a = 4.23 Å (provisional, S-provisional-na)."}, "Al": {"rho": 2.7, "wp": 15.798064078309293, "src": "ω_p: free electrons from the book's k_F = 1.75 Å⁻¹ (Table 5.12 note). ρ(RT) ≈ 2.7 μΩ cm: from memory, no source read (S-memory-al)."}, "Cr": {"rho": 12.5, "wp": 5.0, "src": "A custom scenario at pure-Cr levels: ρ and ħω_p provisional (provisional); a room-temperature total, not a residual."}, "HEA": {"rho": 100.0, "wp": 5.0, "src": "A custom scenario at Cantor-alloy levels: every value provisional (provisional)."}}};
+const D = {"presets": {"Na": {"rho": 4.3, "wp": 6.036173923230471, "src": "\\(\\rho(273\\,\\mathrm{K})=4.3\\,\\mu\\Omega\\,\\mathrm{cm}\\): Table 5.5 (total, units assumed \\(\\mu\\Omega\\,\\mathrm{cm}\\)). \\(\\omega_\\mathrm{p}\\): free electrons with \\(a=4.23\\,\\text{Å}\\) (provisional, S-provisional-na)."}, "Al": {"rho": 2.7, "wp": 15.798064078309293, "src": "\\(\\omega_\\mathrm{p}\\): free electrons from the book's \\(k_F=1.75\\,\\text{Å}^{-1}\\) (Table 5.12 note). \\(\\rho(\\mathrm{RT})\\approx2.7\\,\\mu\\Omega\\,\\mathrm{cm}\\): from memory, no source read (S-memory-al)."}, "Cr": {"rho": 12.5, "wp": 5.0, "src": "A custom scenario at pure-Cr levels: \\(\\rho\\) and \\(\\hbar\\omega_\\mathrm{p}\\) provisional (provisional); a room-temperature total, not a residual."}, "HEA": {"rho": 100.0, "wp": 5.0, "src": "A custom scenario at Cantor-alloy levels: every value provisional (provisional)."}}};
 LAB.lang = 'en';
 const P = window.PHYS, $ = id => document.getElementById(id);
 const RHO0 = 0.05, RHO1 = 300, X0 = 1e-10, X1 = 1e-3, L0 = 0.5e-6, L1 = 200e-6;
@@ -592,7 +592,7 @@ function drawLadder() {
   let s = lad.frame('', '', { xt, yt: [] });
   // the window HAIRL can sample, and the comparison bands
   s += `<rect x="${lad.sx(2e-6)}" y="${lad.y1}" width="${lad.sx(25e-6) - lad.sx(2e-6)}" height="${lad.y0 - lad.y1}" fill="var(--accent-soft)" opacity=".5"/>`;
-  s += LAB.word(lad.sx(7e-6), lad.y0 - 6, 'HAIRL λ', { anchor: 'middle', size: 11, color: 'var(--accent)' });
+  s += LAB.word(lad.sx(7e-6) - 6, lad.y0 - 6, 'HAIRL', { anchor: 'end', size: 11, color: 'var(--accent)' }) + LAB.tl(lad.sx(7e-6) - 2, lad.y0 - 6, '\\lambda', { size: 12, color: 'var(--accent)' });
   LANES.forEach(([k, tex, name, col], i) => {
     const y = lad.sy(LANES.length - i - 0.5), x = lad.sx(L[k]);
     s += `<line x1="${lad.x0}" x2="${lad.x1}" y1="${y}" y2="${y}" stroke="var(--line-2)"/>`;
@@ -607,20 +607,20 @@ function drawLadder() {
 function verdicts() {
   const L = lengths(), v = [];
   const rX = L.xi / L.mfp;
-  v.push(rX < 1 / 3 ? { c: 'lit', h: '\\(\\xi\\) against \\(\\Lambda\\): short-range', r: `\\xi/\\Lambda=${LAB.num(rX, 2)}`, t: 'Within one mean free path the electron meets many structural units: their correlations enter the scattering itself. For homogeneous SRO in a binary alloy this is (5.20), ρ linear in the Warren–Cowley α_i (with the self term). The sign of a change needs the kernel, not the length.', ref: '§1.4 · §5.2.1 (5.20)' }
+  v.push(rX < 1 / 3 ? { c: 'lit', h: '\\(\\xi\\) against \\(\\Lambda\\): short-range', r: `\\xi/\\Lambda=${LAB.num(rX, 2)}`, t: 'Within one mean free path the electron meets many structural units: their correlations enter the scattering itself. For homogeneous SRO in a binary alloy this is (5.20), \\(\\rho\\) linear in the Warren–Cowley \\(\\alpha_i\\) (with the self term). The sign of a change needs the kernel, not the length.', ref: '§1.4 · §5.2.1 (5.20)' }
     : rX <= 3 ? { c: 'pen', h: '\\(\\xi\\) against \\(\\Lambda\\): comparable', r: `\\xi/\\Lambda=${LAB.num(rX, 2)}`, t: 'Zones about one mean free path in size: neither averaged into the scattering nor separate phases. The book treats intermediate zones and size effects here.', ref: '§5.2.2(b) · §5.5.2' }
     : { c: 'lit', h: '\\(\\xi\\) against \\(\\Lambda\\): long-range', r: `\\xi/\\Lambda=${LAB.num(rX, 1)}`, t: 'Each region conducts with its own resistivity; the whole is a composite, and its conductivity follows the effective-medium formulas of Tables 5.2–5.3.', ref: '§5.5.1 · Tables 5.2–5.3' });
   const rD = L.xi / L.delta;
-  v.push(rD < 1 / 3 ? { c: 'lit', h: '\\(\\xi\\) against \\(\\delta\\): the light averages', r: `\\xi/\\delta=${LAB.num(rD, 3)}`, t: 'The skin depth holds many structural units: the light sees an effective medium. If ξ ≫ Λ as well, this is Tables 5.2–5.3 again, with the complex σ(ω) in place of σ — the bridge.', ref: 'bridge · Tables 5.2–5.3 with σ(ω)' }
+  v.push(rD < 1 / 3 ? { c: 'lit', h: '\\(\\xi\\) against \\(\\delta\\): the light averages', r: `\\xi/\\delta=${LAB.num(rD, 3)}`, t: 'The skin depth holds many structural units: the light sees an effective medium. If \\(\\xi\\gg\\Lambda\\) as well, this is Tables 5.2–5.3 again, with the complex \\(\\sigma(\\omega)\\) in place of \\(\\sigma\\) — the bridge.', ref: 'bridge · Tables 5.2–5.3 with \\(\\sigma(\\omega)\\)' }
     : rD <= 3 ? { c: 'pen', h: '\\(\\xi\\) against \\(\\delta\\): comparable', r: `\\xi/\\delta=${LAB.num(rD, 2)}`, t: 'The field depth samples only a few units: neither an average nor separate surfaces. No formula of the book, nor of the bridge so far: a frontier for S3.', ref: 'gap (to record)' }
-    : { c: 'dark', h: '\\(\\xi\\) against \\(\\delta\\): larger than the field depth', r: `\\xi/\\delta=${LAB.num(rD, 1)}`, t: 'The size alone does not say what the light sees. Exposed patches larger than δ and smaller than the spot give, in one limit, an area-weighted mix; a buried particle larger than δ may not be seen at all; a network, islands and a layer of the same size emit differently. Morphology and the spot are needed.', ref: 'bridge · §5.7.5' });
+    : { c: 'dark', h: '\\(\\xi\\) against \\(\\delta\\): larger than the field depth', r: `\\xi/\\delta=${LAB.num(rD, 1)}`, t: 'The size alone does not say what the light sees. Exposed patches larger than \\(\\delta\\) and smaller than the spot give, in one limit, an area-weighted mix; a buried particle larger than \\(\\delta\\) may not be seen at all; a network, islands and a layer of the same size emit differently. Morphology and the spot are needed.', ref: 'bridge · §5.7.5' });
   const rL = L.leff / L.delta;
   v.push(rL < 0.3 ? { c: 'lit', h: '\\(\\ell_{\\mathrm{eff}}\\) against \\(\\delta\\): local', r: `\\ell_{\\mathrm{eff}}/\\delta=${LAB.num(rL, 3)}`, t: 'The field is constant over the electron’s path within a period: the local Drude response holds.', ref: 'bridge (Reuter–Sondheimer, to read)' }
     : rL < 1 ? { c: 'pen', h: '\\(\\ell_{\\mathrm{eff}}\\) against \\(\\delta\\): penumbra', r: `\\ell_{\\mathrm{eff}}/\\delta=${LAB.num(rL, 2)}`, t: 'Non-local corrections begin.', ref: 'G-bridge-ase' }
     : { c: 'dark', h: '\\(\\ell_{\\mathrm{eff}}\\) against \\(\\delta\\): anomalous', r: `\\ell_{\\mathrm{eff}}/\\delta=${LAB.num(rL, 1)}`, t: 'The anomalous skin effect: local Drude fails.', ref: 'G-bridge-ase' });
-  v.push(L.kfMfp < 3 ? { c: 'dark', h: '\\(\\Lambda\\) against \\(a_0\\): Ioffe–Regel', r: `k_F\\Lambda=${LAB.num(L.kfMfp, 1)}`, t: 'The mean free path is about the electron wavelength (k_FΛ < 3, a heuristic threshold): the book’s own gap.', ref: '§8.2.3 · G-regime-mir-limit' }
-    : { c: L.kfMfp < 30 ? 'pen' : 'lit', h: '\\(\\Lambda\\) against \\(k_F^{-1}\\)', r: `k_F\\Lambda=${LAB.num(L.kfMfp, 1)}`, t: L.kfMfp < 30 ? 'A few electron wavelengths: towards the Mooij and saturation regime of §8.2, where the quasiparticle picture weakens. In this free-electron scenario only; a measured k_F and Λ are needed.' : 'Many electron wavelengths: the Boltzmann picture of the book applies.', ref: '§8.2' });
-  $('verdicts').innerHTML = v.map(x => `<div class="vd ${x.c}"><h4><span>${LAB.md(x.h)}</span><span class="r">${LAB.mx(x.r)}</span></h4><p>${LAB.md(x.t)}</p><div class="ref">${x.ref}</div></div>`).join('');
+  v.push(L.kfMfp < 3 ? { c: 'dark', h: '\\(\\Lambda\\) against \\(a_0\\): Ioffe–Regel', r: `k_F\\Lambda=${LAB.num(L.kfMfp, 1)}`, t: 'The mean free path is about the electron wavelength (\\(k_F\\Lambda<3\\), a heuristic threshold): the book’s own gap.', ref: '§8.2.3 · G-regime-mir-limit' }
+    : { c: L.kfMfp < 30 ? 'pen' : 'lit', h: '\\(\\Lambda\\) against \\(k_F^{-1}\\)', r: `k_F\\Lambda=${LAB.num(L.kfMfp, 1)}`, t: L.kfMfp < 30 ? 'A few electron wavelengths: towards the Mooij and saturation regime of §8.2, where the quasiparticle picture weakens. In this free-electron scenario only; a measured \\(k_F\\) and \\(\\Lambda\\) are needed.' : 'Many electron wavelengths: the Boltzmann picture of the book applies.', ref: '§8.2' });
+  $('verdicts').innerHTML = v.map(x => `<div class="vd ${x.c}"><h4><span>${LAB.md(x.h)}</span><span class="r">${LAB.mx(x.r)}</span></h4><p>${LAB.md(x.t)}</p><div class="ref">${LAB.md(x.ref)}</div></div>`).join('');
 }
 function labels() {
   $('rhov').innerHTML = LAB.mx(`${LAB.num(S.rho, S.rho < 1 ? 2 : 1)}\\,\\mu\\Omega\\,\\mathrm{cm}`);
@@ -628,7 +628,7 @@ function labels() {
   $('lamv').innerHTML = LAB.mx(`${LAB.num(S.lam * 1e6, S.lam < 1e-5 ? 2 : 1)}\\,\\mu\\mathrm m`);
 }
 function draw() { labels(); drawLadder(); verdicts(); }
-function setPreset(k) { S.preset = k; const p = D.presets[k]; S.rho = p.rho; S.wp = p.wp; ['Na', 'Al', 'Cr', 'HEA'].forEach(x => $('p-' + x).setAttribute('aria-pressed', x === k)); $('src').textContent = p.src; sync(); draw(); setStops(true); }
+function setPreset(k) { S.preset = k; const p = D.presets[k]; S.rho = p.rho; S.wp = p.wp; ['Na', 'Al', 'Cr', 'HEA'].forEach(x => $('p-' + x).setAttribute('aria-pressed', x === k)); $('src').innerHTML = LAB.md(p.src); sync(); draw(); setStops(true); }
 function setKind(k) { S.kind = k; S.xi = KINDS[k].xi; ['sro', 'pre', 'gr'].forEach(x => $('k-' + x).setAttribute('aria-pressed', x === k)); sync(); draw(); }
 function sync() { $('rho').value = vRho(S.rho); $('xi').value = vXi(S.xi); $('lam').value = vLam(S.lam); }
 
@@ -645,9 +645,9 @@ function stops() {
 }
 function setStops(reset) {
   const o = { stops: stops(), segKey: [S.rho, S.wp, S.lam].join(), seg: s => { const L = lengths(), x = xOf(s); return x < L.mfp ? 'var(--accent)' : x < L.delta ? 'var(--liq)' : 'var(--road-b)'; },
-    label: () => `precipitates growing from 0.5 nm to 100 μm · ${S.preset} · λ = ${(S.lam * 1e6).toFixed(1)} μm`,
+    label: () => innerWidth < 640 ? `precipitates growing · ${S.preset}` : `precipitates growing from \\(0.5\\,\\mathrm{nm}\\) to \\(100\\,\\mu\\mathrm{m}\\) · ${S.preset} · \\(\\lambda=${(S.lam * 1e6).toFixed(1)}\\,\\mu\\mathrm{m}\\)`,
     onMove: s => { S.kind = 'pre'; ['sro', 'pre', 'gr'].forEach(x => $('k-' + x).setAttribute('aria-pressed', x === 'pre')); S.xi = xOf(s); $('xi').value = vXi(S.xi); draw(); },
-    begin: '0.5\\un{nm}', finish: '100\\,\\mu\\mathrm m', endTxt: () => 'At 100 μm the phases are separate conductors for the current; for the light it depends on whether, and how, they reach the surface.' };
+    begin: '0.5\\un{nm}', finish: '100\\,\\mu\\mathrm m', endTxt: () => 'At \\(100\\,\\mu\\mathrm{m}\\) the phases are separate conductors for the current; for the light it depends on whether, and how, they reach the surface.' };
   if (!tr) tr = new LAB.Transport('trGrow', Object.assign({ rate: 1 / 16 }, o));
   else if (reset) tr.setPath(o); else { Object.assign(tr.o, o); tr.key = ''; tr.dirty = true; }
 }
@@ -657,7 +657,7 @@ $('rho').oninput = e => { S.rho = rhoOf(+e.target.value); draw(); setStops(false
 $('xi').oninput = e => { S.xi = xiOf(+e.target.value); draw(); };
 $('lam').oninput = e => { S.lam = lamOf(+e.target.value); draw(); setStops(false); };
 function texts() { document.querySelectorAll('[data-md]').forEach(el => { el.dataset.src = el.dataset.src || el.innerHTML; el.innerHTML = LAB.md(el.dataset.src); }); }
-LAB.onTex(() => { LAB.relabelTransports(); texts(); draw(); });
+LAB.onTex(() => { LAB.relabelTransports(); texts(); $('src').innerHTML = LAB.md(D.presets[S.preset].src); draw(); });
 let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 150); });
 setKind('pre'); setPreset('HEA');
 </script>

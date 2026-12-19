@@ -173,18 +173,18 @@ window.Quarto = {
 <ul>
 <li>Relaxation-time approximation (1.36), <span class="math inline">\tau_\mathbf{k}</span> depending on the magnitude of <span class="math inline">\mathbf{k}</span> but not its direction; rigorous for elastic scattering on a spherical Fermi surface (cited). <span class="sec">§1.8.3</span></li>
 <li>Linearised Boltzmann equation (small deviation <span class="math inline">g_\mathbf{k}</span>), no temperature gradient, no magnetic field. <span class="sec">§1.8.2, 1.8.4</span></li>
-<li><span class="math inline">-\partial f_0/\partial E_\mathbf{k}</span> acting as a δ-function: a metal at normal temperatures (Fig. 1.11). <span class="sec">§1.8.4</span></li>
+<li><span class="math inline">-\partial f_0/\partial E_\mathbf{k}</span> acting as a <span class="math inline">\delta</span>-function: a metal at normal temperatures (Fig. 1.11). <span class="sec">§1.8.4</span></li>
 <li>Cubic symmetry: with <span class="math inline">\mathbf{E}</span> and <span class="math inline">\mathbf{J}</span> along <span class="math inline">x</span>, <span class="math inline">v_x^2=v^2/3</span>, the origin of the 12 in place of 4. <span class="sec">§1.8.4</span></li>
 <li>Follows from (1.36): on a spherical surface <span class="math inline">\tau_\mathbf{k}</span> is constant and leaves the integral; keeping it inside matters only on non-spherical surfaces, where §1.8.3 no longer claims rigour. <span class="sec">§1.8.3, 1.8.4</span></li>
 </ul>
 <p><span class="zs">from the readings: assumed where it is used</span></p>
 <ul>
-<li><a href="../atoms.html#rec-A-cubic"><span class="id">A-cubic</span></a> Cubic crystal: conductivity tensor reduces to a scalar; σ_xx = σ_yy = σ_zz, off-diagonal zero</li>
-<li><a href="../atoms.html#rec-A-delta-fn"><span class="id">A-delta-fn</span></a> In a metal at normal temperatures −∂f_0/∂E behaves like a δ-function at E_F</li>
-<li><a href="../atoms.html#rec-A-free-el"><span class="id">A-free-el</span></a> Simple metal: virtually all electrons at E_F are s-like; plane-wave states (1.14), E = ħ²k²/2m; Fermi level …</li>
-<li><a href="../atoms.html#rec-A-free-electron"><span class="id">A-free-electron</span></a> Free-electron dispersion E = hbar^2 k^2 / 2m, m v = hbar k_F, plane-wave states</li>
-<li><a href="../atoms.html#rec-A-iso-tau"><span class="id">A-iso-tau</span></a> Uniform (isotropic) scattering rate / relaxation time over the Fermi surface; τ_k depends on |k| but not on …</li>
-<li><a href="../atoms.html#rec-A-rta"><span class="id">A-rta</span></a> Relaxation time approximation: distribution relaxes exponentially to f_0 when the field is removed (eq. …</li>
+<li><a href="../atoms.html#rec-A-cubic"><span class="id">A-cubic</span></a> Cubic crystal: conductivity tensor reduces to a scalar; <span class="math inline">\sigma_{xx} = \sigma_{yy} = \sigma_{zz}</span>, …</li>
+<li><a href="../atoms.html#rec-A-delta-fn"><span class="id">A-delta-fn</span></a> In a metal at normal temperatures <span class="math inline">-\partial f_0/\partial E</span> behaves like a <span class="math inline">\delta</span>-function at <span class="math inline">E_F</span></li>
+<li><a href="../atoms.html#rec-A-free-el"><span class="id">A-free-el</span></a> Simple metal: virtually all electrons at <span class="math inline">E_F</span> are s-like; plane-wave states (1.14), <span class="math inline">E = \hbar^2k^2/2m</span> …</li>
+<li><a href="../atoms.html#rec-A-free-electron"><span class="id">A-free-electron</span></a> Free-electron dispersion <span class="math inline">E = \hbar^2 k^2/2m</span>, <span class="math inline">m v = \hbar k_F</span>, plane-wave states</li>
+<li><a href="../atoms.html#rec-A-iso-tau"><span class="id">A-iso-tau</span></a> Uniform (isotropic) scattering rate / relaxation time over the Fermi surface; <span class="math inline">\tau_k</span> depends on …</li>
+<li><a href="../atoms.html#rec-A-rta"><span class="id">A-rta</span></a> Relaxation time approximation: distribution relaxes exponentially to <span class="math inline">f_0</span> when the field is removed (eq. …</li>
 </ul>
 </div>
 <div class="z from">
@@ -196,7 +196,7 @@ window.Quarto = {
 </ul>
 <p><span class="zs">from the readings: its parent equations</span></p>
 <ul>
-<li><a href="../study/eq-1-44.html">(1.44)</a> Conductivity tensor components as Fermi-surface integral of τ v_i v_j/|v|</li>
+<li><a href="../study/eq-1-44.html">(1.44)</a> Conductivity tensor components as Fermi-surface integral of <span class="math inline">\tau v_i v_j/\vert{}\mathbf{v}\vert{}</span></li>
 </ul>
 </div>
 <div class="z eq">
@@ -216,11 +216,11 @@ window.Quarto = {
 </ul>
 <p><span class="zs">from the readings: equations, claims and models built on it</span></p>
 <ul>
-<li><a href="../study/eq-1-64.html">(1.64)</a> Cubic conductivity in terms of v·Λ</li>
-<li><a href="../study/eq-1-5.html">(1.5)</a> Drude formula ρ = m/(ne²τ)</li>
-<li><a href="../atoms.html#rec-C-drude"><span class="id">C-drude</span></a> Resistivity follows from τ by the Drude formula ρ = m/(ne²τ); in the free-electron limit the RTA conductivity (1.46) reduces to it</li>
-<li><a href="../atoms.html#rec-C-iso-real-space"><span class="id">C-iso-real-space</span></a> Anisotropic τ(k) does not make resistivity direction dependent in real space; in a cubic system ρ is isotropic</li>
-<li><a href="../atoms.html#rec-C-tensor"><span class="id">C-tensor</span></a> σ is symmetric, diagonalises to three principal conductivities; a rod at angles α_i to the principal axes has ρ = Σρ_i cos²α_i; cubic → scalar σ</li>
+<li><a href="../study/eq-1-64.html">(1.64)</a> Cubic conductivity in terms of <span class="math inline">\mathbf{v}\cdot\boldsymbol{\Lambda}</span></li>
+<li><a href="../study/eq-1-5.html">(1.5)</a> Drude formula <span class="math inline">\rho = m/(ne^2\tau)</span></li>
+<li><a href="../atoms.html#rec-C-drude"><span class="id">C-drude</span></a> Resistivity follows from <span class="math inline">\tau</span> by the Drude formula <span class="math inline">\rho = m/(ne^2\tau)</span>; in the free-electron limit the RTA conductivity (1.46) reduces to it</li>
+<li><a href="../atoms.html#rec-C-iso-real-space"><span class="id">C-iso-real-space</span></a> Anisotropic <span class="math inline">\tau(\mathbf{k})</span> does not make resistivity direction dependent in real space; in a cubic system <span class="math inline">\rho</span> is isotropic</li>
+<li><a href="../atoms.html#rec-C-tensor"><span class="id">C-tensor</span></a> <span class="math inline">\sigma</span> is symmetric, diagonalises to three principal conductivities; a rod at angles <span class="math inline">\alpha_i</span> to the principal axes has <span class="math inline">\rho = \sum_i \rho_i\cos^2\alpha_i</span> …</li>
 <li><a href="../atoms.html#rec-Mo-rta"><span class="id">Mo-rta</span></a> Relaxation time approximation and conductivity tensor</li>
 </ul>
 </div>
@@ -236,17 +236,17 @@ window.Quarto = {
 <div class="z ext">
 <p><span class="zt">Extends, assuming</span></p>
 <ul>
-<li><strong>Taylor–Coleridge conductivity (1.64), <span class="math inline">\sigma=\frac{e^2}{12\pi^3\hbar}\int\mathbf{v}\cdot\boldsymbol\Lambda/|\mathbf{v}|\,\mathrm{d}S</span>, with the vector mean free path</strong>, assuming <span class="math inline">\boldsymbol\Lambda(\mathbf{k})</span> solved from (1.55), for instance by iterating (1.66); cubic crystal <span class="sec">§1.8.5</span></li>
+<li><strong>Taylor–Coleridge conductivity (1.64), <span class="math inline">\sigma=\frac{e^2}{12\pi^3\hbar}\int\mathbf{v}\cdot\boldsymbol\Lambda/\vert{}\mathbf{v}\vert{}\,\mathrm{d}S</span>, with the vector mean free path</strong>, assuming <span class="math inline">\boldsymbol\Lambda(\mathbf{k})</span> solved from (1.55), for instance by iterating (1.66); cubic crystal <span class="sec">§1.8.5</span></li>
 <li><strong>Sorbello’s <span class="math inline">\sigma_{zz}</span> (1.61) with <span class="math inline">\tau_z(\mathbf{k})</span> from (1.60), one field direction at a time for non-cubic crystals</strong>, assuming nearly elastic scattering; <span class="math inline">\tau_z</span> is a functional of <span class="math inline">f</span>, not universal <span class="sec">§1.8.5</span></li>
 <li><strong>The Kubo formula (1.72), exact in linear response</strong>, assuming evaluation through two-particle Green’s functions (Ch. 4, 6) <span class="sec">§1.8.6</span></li>
-<li><a href="../study/eq-1-53.html">(1.53)</a> generalises it: Variational resistivity: minimum of ratio of ∬(Φ_k−Φ_k’)²P over [e∫vΦ ∂f_0/∂E dk]²</li>
-<li><a href="../study/eq-1-64.html">(1.64)</a> generalises it: Cubic conductivity in terms of v·Λ</li>
+<li><a href="../study/eq-1-53.html">(1.53)</a> generalises it: Variational resistivity: minimum of ratio of <span class="math inline">\iint(\Phi_\mathbf{k}-\Phi_{\mathbf{k}'})^2P</span> over <span class="math inline">[e\int\mathbf{v}\Phi\,\partial f_0/\partial E\,d\mathbf{k}]^2</span> …</li>
+<li><a href="../study/eq-1-64.html">(1.64)</a> generalises it: Cubic conductivity in terms of <span class="math inline">\mathbf{v}\cdot\boldsymbol{\Lambda}</span></li>
 </ul>
 </div>
 </div>
 <h2 id="readings">The two readings</h2>
 <p class="st">
-<span class="id">R1</span> Scalar conductivity in cubic crystals σ = e²/(12π³ħ)∫τ v dS; reduces to Drude for free electrons
+<span class="id">R1</span> Scalar conductivity in cubic crystals <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1202em;vertical-align:-0.3061em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mord">/</span><span class="mopen">(</span><span class="mord">12</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">π</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span><span class="mord">ℏ</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-symbol small-op" style="margin-right:0.19445em;position:relative;top:-0.0006em;">∫</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">τv</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">d</span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span>; reduces to Drude for free electrons
 </p>
 <p class="r2">
 <span class="id">R2</span> Scalar RTA conductivity of a cubic crystal

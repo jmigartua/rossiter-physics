@@ -194,7 +194,7 @@ details.about dl{margin:6px 0 2px;display:grid;grid-template-columns:minmax(0,9e
 details.about dt{font:600 11.5px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:2px}
 details.about dd{margin:0}
 @media (max-width:640px){details.about dl{grid-template-columns:minmax(0,1fr)}}
-</style><details class="about"><summary>About this page: Why does the resistivity of a simple metal go as T⁵ when cold and as T when warm?</summary><dl><dt>You see</dt><dd>Table 5.7's measured points for Na, K and Rb; the standard Bloch–Grüneisen form and the form printed in (A.21), each at its own best fit; the local exponent.</dd><dt>Try</dt><dd>Play the cooling run; move Θ away from the fit and watch the two holdouts (30 K, 273 K) respond.</dd><dt>It cannot tell you</dt><dd>Which form the author intended (the factor 2 in the upper limit cannot be fitted away); why every fit misses Table 5.5 at 273 K by 16–23 %.</dd></dl></details>
+</style><details class="about"><summary data-md>About this page: Why does the resistivity of a simple metal go as \(T^5\) when cold and as \(T\) when warm?</summary><dl><dt>You see</dt><dd data-md>Table 5.7's measured points for Na, K and Rb; the standard Bloch–Grüneisen form and the form printed in (A.21), each at its own best fit; the local exponent.</dd><dt>Try</dt><dd data-md>Play the cooling run; move \(\Theta\) away from the fit and watch the two holdouts (30 K, 273 K) respond.</dd><dt>It cannot tell you</dt><dd data-md>Which form the author intended (the factor 2 in the upper limit cannot be fitted away); why every fit misses Table 5.5 at 273 K by 16–23 %.</dd></dl></details>
 <div class="prose"><p data-md>Electrons are scattered by the lattice vibrations. In Appendix D Rossiter starts from (5.9a) and (5.138) or (5.139), takes the form factor out of the integral and reaches a Bloch-type integral (A.21): \(\rho_{\mathrm p}\propto T^5\) at low temperature and \(\rho_{\mathrm p}\propto T\) at high temperature. The variational route (5.144) leads to the standard Bloch–Grüneisen kernel instead; the printed (A.21) differs from it in its integrand and its upper limit (V3b). The points are the book's measurements (Table 5.7); the fits use 50–200 K only. Move \(\Theta\) and \(A\), or play the cooling run.</p></div>
 
 <div class="row mt" style="margin-top:12px">
@@ -672,7 +672,7 @@ function stopsNow() {
 }
 function setStops(reset) {
   const o = { stops: stopsNow(), segKey: S.metal + S.th, seg: s => { const T = Tof(s); return T > S.th ? 'var(--accent)' : T < S.th / 10 ? 'var(--road-b)' : 'var(--mix)'; },
-    label: () => `cooling ${S.metal} from 300 K to 2 K · Θ = ${Math.round(S.th)} K`, onMove: s => { S.T = Tof(s); marks(); },
+    label: () => `cooling ${S.metal} from \\(300\\,\\mathrm{K}\\) to \\(2\\,\\mathrm{K}\\) · \\(\\Theta=${Math.round(S.th)}\\,\\mathrm{K}\\)`, onMove: s => { S.T = Tof(s); marks(); },
     begin: '300\\un{K}', finish: '2\\un{K}', endTxt: () => `At 2 K: \\(\\rho_{\\mathrm p}=${LAB.num(rhoBG(2), 7)}\\,\\mu\\Omega\\,\\mathrm{cm}\\). A real sample keeps its residual resistivity \\(\\rho_0\\) (Matthiessen's rule, §1.5), which this card leaves out.` };
   if (!tr) tr = new LAB.Transport('trCool', Object.assign({ rate: 1 / 16 }, o));
   else if (reset) tr.setPath(o); else { Object.assign(tr.o, o); tr.key = ''; tr.dirty = true; }

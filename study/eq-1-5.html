@@ -174,17 +174,17 @@ window.Quarto = {
 <li>Free electrons with a uniform scattering rate over a spherical Fermi surface; the book calls these “severe restrictions”. <span class="sec">§1.2</span></li>
 <li>Expected reasonable in monovalent metals whose Fermi surface lies inside the first Brillouin zone, and in many concentrated alloys without transition metals whose Fermi surface is still roughly spherical for the majority carriers. <span class="sec">§1.2</span></li>
 <li><span class="math inline">\tau</span> is the conductivity relaxation time, the angle-weighted one of (1.3), not the mean collision time. <span class="sec">§1.8.5</span></li>
-<li>Steady field, no temperature gradient, and <span class="math inline">-\partial f_0/\partial E</span> acting as a δ-function (<span class="math inline">E_\mathrm{F}\gg k_\mathrm{B}T</span>). <span class="sec">§1.8.4</span></li>
+<li>Steady field, no temperature gradient, and <span class="math inline">-\partial f_0/\partial E</span> acting as a <span class="math inline">\delta</span>-function (<span class="math inline">E_\mathrm{F}\gg k_\mathrm{B}T</span>). <span class="sec">§1.8.4</span></li>
 <li>Semiclassical wavepackets: the mean free path longer than the electron wavelength. <span class="sec">§1.8.1</span></li>
 </ul>
 <p><span class="zs">from the readings: assumed where it is used</span></p>
 <ul>
-<li><a href="../atoms.html#rec-A-cubic"><span class="id">A-cubic</span></a> Cubic crystal: conductivity tensor reduces to a scalar; σ_xx = σ_yy = σ_zz, off-diagonal zero</li>
-<li><a href="../atoms.html#rec-A-delta-fn"><span class="id">A-delta-fn</span></a> In a metal at normal temperatures −∂f_0/∂E behaves like a δ-function at E_F</li>
-<li><a href="../atoms.html#rec-A-free-el"><span class="id">A-free-el</span></a> Simple metal: virtually all electrons at E_F are s-like; plane-wave states (1.14), E = ħ²k²/2m; Fermi level …</li>
-<li><a href="../atoms.html#rec-A-free-electron"><span class="id">A-free-electron</span></a> Free-electron dispersion E = hbar^2 k^2 / 2m, m v = hbar k_F, plane-wave states</li>
-<li><a href="../atoms.html#rec-A-iso-tau"><span class="id">A-iso-tau</span></a> Uniform (isotropic) scattering rate / relaxation time over the Fermi surface; τ_k depends on |k| but not on …</li>
-<li><a href="../atoms.html#rec-A-rta"><span class="id">A-rta</span></a> Relaxation time approximation: distribution relaxes exponentially to f_0 when the field is removed (eq. …</li>
+<li><a href="../atoms.html#rec-A-cubic"><span class="id">A-cubic</span></a> Cubic crystal: conductivity tensor reduces to a scalar; <span class="math inline">\sigma_{xx} = \sigma_{yy} = \sigma_{zz}</span>, …</li>
+<li><a href="../atoms.html#rec-A-delta-fn"><span class="id">A-delta-fn</span></a> In a metal at normal temperatures <span class="math inline">-\partial f_0/\partial E</span> behaves like a <span class="math inline">\delta</span>-function at <span class="math inline">E_F</span></li>
+<li><a href="../atoms.html#rec-A-free-el"><span class="id">A-free-el</span></a> Simple metal: virtually all electrons at <span class="math inline">E_F</span> are s-like; plane-wave states (1.14), <span class="math inline">E = \hbar^2k^2/2m</span> …</li>
+<li><a href="../atoms.html#rec-A-free-electron"><span class="id">A-free-electron</span></a> Free-electron dispersion <span class="math inline">E = \hbar^2 k^2/2m</span>, <span class="math inline">m v = \hbar k_F</span>, plane-wave states</li>
+<li><a href="../atoms.html#rec-A-iso-tau"><span class="id">A-iso-tau</span></a> Uniform (isotropic) scattering rate / relaxation time over the Fermi surface; <span class="math inline">\tau_k</span> depends on …</li>
+<li><a href="../atoms.html#rec-A-rta"><span class="id">A-rta</span></a> Relaxation time approximation: distribution relaxes exponentially to <span class="math inline">f_0</span> when the field is removed (eq. …</li>
 </ul>
 </div>
 <div class="z from">
@@ -195,8 +195,8 @@ window.Quarto = {
 </ul>
 <p><span class="zs">from the readings: its parent equations</span></p>
 <ul>
-<li><a href="../study/eq-1-3.html">(1.3)</a> Inverse relaxation time ∝ Fermi-surface integral of P(θ)(1−cosθ); second unnumbered form with sinθ dθ</li>
-<li><a href="../study/eq-1-46.html">(1.46)</a> Scalar conductivity in cubic crystals σ = e²/(12π³ħ)∫τ v dS; reduces to Drude for free electrons</li>
+<li><a href="../study/eq-1-3.html">(1.3)</a> Inverse relaxation time <span class="math inline">\propto</span> Fermi-surface integral of <span class="math inline">P(\theta)(1-\cos\theta)</span>; second unnumbered form with <span class="math inline">\sin\theta\,d\theta</span></li>
+<li><a href="../study/eq-1-46.html">(1.46)</a> Scalar conductivity in cubic crystals <span class="math inline">\sigma = e^2/(12\pi^3\hbar)\int\tau v\,dS</span>; reduces to Drude for free electrons</li>
 </ul>
 </div>
 <div class="z eq">
@@ -217,10 +217,10 @@ window.Quarto = {
 <p><span class="zs">from the readings: equations, claims and models built on it</span></p>
 <ul>
 <li><a href="../study/eq-5-9a.html">(5.9a)</a> Ziman equation in terms of the total matrix element of W</li>
-<li><a href="../study/eq-5-10.html">(5.10)</a> Constant C = 3πm²Ω_0/(4ħ³e²k_F⁶)</li>
-<li><a href="../atoms.html#rec-C-drude"><span class="id">C-drude</span></a> Resistivity follows from τ by the Drude formula ρ = m/(ne²τ); in the free-electron limit the RTA conductivity (1.46) reduces to it</li>
+<li><a href="../study/eq-5-10.html">(5.10)</a> Constant <span class="math inline">C = 3\pi m^2\Omega_0/(4\hbar^3e^2k_\mathrm{F}^6)</span></li>
+<li><a href="../atoms.html#rec-C-drude"><span class="id">C-drude</span></a> Resistivity follows from <span class="math inline">\tau</span> by the Drude formula <span class="math inline">\rho = m/(ne^2\tau)</span>; in the free-electron limit the RTA conductivity (1.46) reduces to it</li>
 <li><a href="../atoms.html#rec-C-drude-limits"><span class="id">C-drude-limits</span></a> Free electrons and uniform scattering over a spherical FS are severe restrictions; FS distortion and intersection with zone boundaries should …</li>
-<li><a href="../atoms.html#rec-Mo-drude-tau"><span class="id">Mo-drude-tau</span></a> Free-electron relaxation-time (Drude) resistivity with 1−cosθ weighting</li>
+<li><a href="../atoms.html#rec-Mo-drude-tau"><span class="id">Mo-drude-tau</span></a> Free-electron relaxation-time (Drude) resistivity with <span class="math inline">1-\cos\theta</span> weighting</li>
 </ul>
 </div>
 <div class="z not">
@@ -229,25 +229,22 @@ window.Quarto = {
 <li>Non-simple metals with d states at the Fermi level: the weak-scattering approach is “quite inappropriate”; phase shifts or current–current correlation functions instead (Ch. 6). <span class="sec">§1.6</span></li>
 <li>Distortion of the Fermi surface and its intersection with zone boundaries should give deviations in most metals and alloys. <span class="sec">§1.2</span></li>
 <li>Electrons that conduct in parallel with different <span class="math inline">\tau(\mathbf{k})</span>: one <span class="math inline">\tau</span> cannot represent them. <span class="sec">§1.3</span></li>
-<li>High resistivity: when <span class="math inline">\Lambda</span> nears the lattice spacing (<span class="math inline">\rho_0\sim100</span>–<span class="math inline">160\,\mu\Omega\,\mathrm{cm}</span>) the Boltzmann picture behind it fails, and resistivities saturate near 150–200 μΩ cm. <span class="sec">§8.2.1</span></li>
+<li>High resistivity: when <span class="math inline">\Lambda</span> nears the lattice spacing (<span class="math inline">\rho_0\sim100</span>–<span class="math inline">160\,\mu\Omega\,\mathrm{cm}</span>) the Boltzmann picture behind it fails, and resistivities saturate near 150–200 <span class="math inline">\mu\Omega\,\mathrm{cm}</span>. <span class="sec">§8.2.1</span></li>
 <li>Only the static case: the book gives no frequency-dependent form. <span class="sec">§1.2</span></li>
 </ul>
 </div>
 <div class="z ext">
 <p><span class="zt">Extends, assuming</span></p>
 <ul>
-<li><strong><span class="math inline">\rho=m^*/n_\mathrm{eff}e^2\tau</span> (5.66) with <span class="math inline">n_\mathrm{eff}=n_0(1-A|S(q)|^2)</span> (5.67)</strong>, assuming isotropic relaxation time; superlattice zone boundaries near the Fermi surface, <span class="math inline">A</span> set by their positions (model taken from magnetic systems, Rossiter 1980a) <span class="sec">§5.3.2</span></li>
+<li><strong><span class="math inline">\rho=m^*/n_\mathrm{eff}e^2\tau</span> (5.66) with <span class="math inline">n_\mathrm{eff}=n_0(1-A\vert{}S(q)\vert{}^2)</span> (5.67)</strong>, assuming isotropic relaxation time; superlattice zone boundaries near the Fermi surface, <span class="math inline">A</span> set by their positions (model taken from magnetic systems, Rossiter 1980a) <span class="sec">§5.3.2</span></li>
 <li><strong>Two sub-bands in parallel (7.5)–(7.7): conductivities, not resistivities, add</strong>, assuming nearly free spin-up and spin-down electrons, <span class="math inline">\Lambda</span> much shorter than the magnetic domains, variational solution with the trial function (7.4) <span class="sec">§7.1.2</span></li>
-<li><strong>Outside the book: the optical Drude response <span class="math inline">\sigma(\omega)=\sigma_0/(1-i\omega\tau)</span></strong>, assuming <span class="math inline">\tau</span> independent of frequency, which fails above the phonon frequencies (G-bridge-tau-omega), and a local response (no anomalous skin effect, G-bridge-ase) <span class="sec">outside the book</span></li>
+<li><strong>Outside the book: the optical Drude response <span class="math inline">\sigma(\omega)=\sigma_0/(1-i\omega\tau)</span></strong>, assuming <span class="math inline">\tau</span> independent of frequency, which fails above the phonon frequencies (<span class="id">G-bridge-tau-omega</span>), and a local response (no anomalous skin effect, <span class="id">G-bridge-ase</span>) <span class="sec">outside the book</span></li>
 </ul>
 </div>
 </div>
 <h2 id="readings">The two readings</h2>
 <p class="st">
-<span class="id">R1</span> Drude formula ρ = m/(ne²τ)
-</p>
-<p class="r2">
-<span class="id">R2</span> Drude formula rho = m/(n e^2 tau)
+Drude formula <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal">m</span><span class="mord">/</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="mclose">)</span></span></span></span>
 </p>
 <h2 id="gaps">The gaps around it</h2>
 <p>From the <a href="../gaps.html">list of gaps</a>, the reference:</p>
@@ -255,7 +252,7 @@ window.Quarto = {
 <h2 id="elsewhere">Where it appears</h2>
 <ul>
 <li>The atlas, plate <em>The metal, from the surface to the electron</em>: <a href="../artifacts/atlas.html#metal">The Drude resistivity</a></li>
-<li>The atlas, plate <em>From the resistivity to the emission</em>: <a href="../artifacts/atlas.html#bridge">τ: the relaxation time</a></li>
+<li>The atlas, plate <em>From the resistivity to the emission</em>: <a href="../artifacts/atlas.html#bridge"><span class="math inline">\tau</span>: the relaxation time</a></li>
 </ul>
 <p><span class="sn">Read for this note: prepared/book.md lines 1–101 (§1.1–1.3), 156–241 (§1.6), 288–342 (§1.8.1), 497–591 (§1.8.4), 3424–3527 (§5.1), 4244–4283 (§5.3.2), 6841–6878 (§6, §6.1), 7709–7765 (§7.1.2), 8660–8738 (§8.2.1–8.2.2)</span></p>
 

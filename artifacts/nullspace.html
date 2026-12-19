@@ -194,7 +194,7 @@ details.about dl{margin:6px 0 2px;display:grid;grid-template-columns:minmax(0,9e
 details.about dt{font:600 11.5px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:2px}
 details.about dd{margin:0}
 @media (max-width:640px){details.about dl{grid-template-columns:minmax(0,1fr)}}
-</style><details class="about"><summary>About this page: Can one resistivity, or a whole emission spectrum, tell the order of an alloy?</summary><dl><dt>You see</dt><dd>Two shells of short-range order, the book's shell projection (5.203), the line of equal ρ, and two states with opposite Δα₁ and identical spectra.</dd><dt>Try</dt><dd>Walk from state A to state B; then move 2k<sub>F</sub>R₁ and watch a shell's weight change sign.</dd><dt>It cannot tell you</dt><dd>Realistic potentials, displacements, magnetism, or the five-component case (ten pair parameters per shell).</dd></dl></details>
+</style><details class="about"><summary data-md>About this page: Can one resistivity, or a whole emission spectrum, tell the order of an alloy?</summary><dl><dt>You see</dt><dd data-md>Two shells of short-range order, the book's shell projection (5.203), the line of equal \(\rho\), and two states with opposite \(\Delta\alpha_1\) and identical spectra.</dd><dt>Try</dt><dd data-md>Walk from state A to state B; then move \(2k_FR_1\) and watch a shell's weight change sign.</dd><dt>It cannot tell you</dt><dd data-md>Realistic potentials, displacements, magnetism, or the five-component case (ten pair parameters per shell).</dd></dl></details>
 <div class="prose"><p data-md>For a homogeneous binary alloy the book writes the order contribution to \(\rho\) as a sum over neighbour shells (5.20), (5.203): \(\Delta\rho=\sum_i w_i\,\Delta\alpha_i\), with \(w_i\propto c_Ac_B\,z_i\,Y_i\), \(z_i\) the shell's coordination and \(Y_i=\int_0^{2k_F}|v(q)|^2\,q^3\,\frac{\sin qR_i}{qR_i}\,\mathrm dq\). The self term \(\alpha_0=1\) is the random alloy's own scattering; here every change is measured against it. The weights are fixed by the shell distances; the resistivity sees only the combination \(w\cdot\Delta\alpha\). Any change of order perpendicular to \(w\) leaves \(\rho\), and through the bridge every wavelength of the emission, unchanged.</p></div>
 
 <div class="cols c2e" style="margin-top:12px">
@@ -210,7 +210,7 @@ details.about dd{margin:0}
 
 <div class="cols c2" style="margin-top:14px">
   <div class="panel">
-    <div class="ph"><h2>The order plane <em>lines of equal ρ</em></h2><span class="ref">(5.20) · (5.203)</span></div>
+    <div class="ph"><h2>The order plane <em data-md>lines of equal \(\rho\)</em></h2><span class="ref">(5.20) · (5.203)</span></div>
     <svg class="chart" id="cP"></svg>
     <div class="legend" data-md><span><i style="border-color:var(--accent)"></i>the line of \(\rho_A\)</span><span><i class="d" style="border-color:var(--faint)"></i>other values of \(\rho\)</span><span><i style="border-color:var(--road-b)"></i>\(w\), the only direction \(\rho\) sees</span></div>
   </div>
@@ -574,7 +574,7 @@ P.zone = (r, tol = 0.05) => (r.kfMfp < 3 ? 4 : r.leffOverDelta >= 1 ? 3 : r.leff
 </script>
 
 <script>
-const D = {"presets": {"Na": {"rho": 4.3, "wp": 6.036173923230471, "src": "ρ(273 K) = 4.3 μΩ cm: Table 5.5 (total, units assumed μΩ cm). ω_p: free electrons with a = 4.23 Å (provisional, S-provisional-na)."}, "Al": {"rho": 2.7, "wp": 15.798064078309293, "src": "ω_p: free electrons from the book's k_F = 1.75 Å⁻¹ (Table 5.12 note). ρ(RT) ≈ 2.7 μΩ cm: from memory, no source read (S-memory-al)."}, "Cr": {"rho": 12.5, "wp": 5.0, "src": "A custom scenario at pure-Cr levels: ρ and ħω_p provisional (provisional); a room-temperature total, not a residual."}, "HEA": {"rho": 100.0, "wp": 5.0, "src": "A custom scenario at Cantor-alloy levels: every value provisional (provisional)."}}};
+const D = {"presets": {"Na": {"rho": 4.3, "wp": 6.036173923230471, "src": "\\(\\rho(273\\,\\mathrm{K})=4.3\\,\\mu\\Omega\\,\\mathrm{cm}\\): Table 5.5 (total, units assumed \\(\\mu\\Omega\\,\\mathrm{cm}\\)). \\(\\omega_\\mathrm{p}\\): free electrons with \\(a=4.23\\,\\text{Å}\\) (provisional, S-provisional-na)."}, "Al": {"rho": 2.7, "wp": 15.798064078309293, "src": "\\(\\omega_\\mathrm{p}\\): free electrons from the book's \\(k_F=1.75\\,\\text{Å}^{-1}\\) (Table 5.12 note). \\(\\rho(\\mathrm{RT})\\approx2.7\\,\\mu\\Omega\\,\\mathrm{cm}\\): from memory, no source read (S-memory-al)."}, "Cr": {"rho": 12.5, "wp": 5.0, "src": "A custom scenario at pure-Cr levels: \\(\\rho\\) and \\(\\hbar\\omega_\\mathrm{p}\\) provisional (provisional); a room-temperature total, not a residual."}, "HEA": {"rho": 100.0, "wp": 5.0, "src": "A custom scenario at Cantor-alloy levels: every value provisional (provisional)."}}};
 LAB.lang = 'en';
 const P = window.PHYS, $ = id => document.getElementById(id);
 const S = { x1: 3.0, a1: -0.08, a2: 0, lam: 10, t: 0 };
@@ -618,7 +618,7 @@ function read() {
   const [w1, w2] = w(), B = stateB();
   $('read').innerHTML = [['\\(w_1\\) (12 neighbours)', LAB.num(w1, 3)], ['\\(w_2\\) (6 neighbours)', LAB.num(w2, 3)],
     ['A: \\((\\Delta\\alpha_1,\\Delta\\alpha_2)\\)', `(${LAB.num(S.a1, 3)},\\;${LAB.num(S.a2, 3)})`], ['B: \\((\\Delta\\alpha_1,\\Delta\\alpha_2)\\)', `(${LAB.num(B[0], 3)},\\;${LAB.num(B[1], 3)})`],
-    ['\\(\\Delta\\rho/\\rho\\), A and B', `${LAB.num(100 * drho(S.a1, S.a2), 2)}\\,\\%`], [`\\(\\Delta\\varepsilon/\\varepsilon\\) at ${LAB.num(S.lam, 1)} μm, A and B`, `${LAB.num(dEps(S.lam, S.a1, S.a2), 3)}\\,\\%`]]
+    ['\\(\\Delta\\rho/\\rho\\), A and B', `${LAB.num(100 * drho(S.a1, S.a2), 2)}\\,\\%`], [`\\(\\Delta\\varepsilon/\\varepsilon\\) at \\(${LAB.num(S.lam, 1)}\\,\\mu\\mathrm{m}\\), A and B`, `${LAB.num(dEps(S.lam, S.a1, S.a2), 3)}\\,\\%`]]
     .map(([k, v]) => `<dt>${LAB.md(k)}</dt><dd>${LAB.mx(v)}</dd>`).join('');
 }
 /* the walk from A to B along the line of equal ρ */
@@ -632,7 +632,7 @@ function stops() {
   return st.sort((a, b) => a.s - b.s);
 }
 function setStops(reset) {
-  const o = { stops: stops(), segKey: [S.x1, S.a1, S.a2].join(), seg: () => 'var(--accent)', label: () => 'from state A to state B along the line of equal ρ',
+  const o = { stops: stops(), segKey: [S.x1, S.a1, S.a2].join(), seg: () => 'var(--accent)', label: () => 'from state A to state B along the line of equal \\(\\rho\\)',
     onMove: s => { S.t = s; mark(); }, begin: '\\text{A}', finish: '\\text{B}',
     endTxt: () => `State B: \\(\\Delta\\alpha_1\\) has the opposite sign of A's, yet \\(\\rho\\) and the whole spectrum are identical. A single resistivity, or an emission spectrum that depends only on it, cannot tell them apart.` };
   if (!tr) tr = new LAB.Transport('trW', Object.assign({ rate: 1 / 14 }, o));

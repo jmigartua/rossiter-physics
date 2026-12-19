@@ -196,7 +196,7 @@ details.about dl{margin:6px 0 2px;display:grid;grid-template-columns:minmax(0,9e
 details.about dt{font:600 11.5px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:2px}
 details.about dd{margin:0}
 @media (max-width:640px){details.about dl{grid-template-columns:minmax(0,1fr)}}
-</style><details class="about"><summary>About this page: When does the book's resistivity predict an infrared emissivity?</summary><dl><dt>You see</dt><dd>ρ → τ → σ(ω) → ε<sub>n</sub>(λ): local Drude against Hagen–Rubens with its actual error; the sensitivity d ln ε / d ln ρ; a screening map in (λ, ρ).</dd><dt>Try</dt><dd>Choose the Cantor scenario and go to 13 μm and 300 μΩ cm: ωτ < 0.1, and still Hagen–Rubens is 14 % off.</dd><dt>It cannot tell you</dt><dd>A sample's emissivity: no interband absorption, no surface, ω<sub>p</sub> provisional; the shaded zones are heuristic flags.</dd></dl></details>
+</style><details class="about"><summary data-md>About this page: When does the book's resistivity predict an infrared emissivity?</summary><dl><dt>You see</dt><dd data-md>\(\rho\to\tau\to\sigma(\omega)\to\varepsilon_\mathrm{n}(\lambda)\): local Drude against Hagen–Rubens with its actual error; the sensitivity \(\mathrm{d}\ln\varepsilon/\mathrm{d}\ln\rho\); a screening map in \((\lambda,\rho)\).</dd><dt>Try</dt><dd data-md>Choose the Cantor scenario and go to \(13\,\mu\mathrm{m}\) and \(300\,\mu\Omega\,\mathrm{cm}\): \(\omega\tau\lt 0.1\), and still Hagen–Rubens is 14 % off.</dd><dt>It cannot tell you</dt><dd data-md>A sample's emissivity: no interband absorption, no surface, \(\omega_\mathrm{p}\) provisional; the shaded zones are heuristic flags.</dd></dl></details>
 <div class="prose"><p data-md>The book stops at \(\omega=0\): it gives \(\rho\), and through (1.5) the relaxation time \(\tau=m/ne^2\rho\). The bridge adds the electrons' response at the frequency of light, \(\sigma(\omega)=\sigma_0/(1-i\omega\tau)\), then Fresnel: \(\varepsilon_{\mathrm n}=1-R\). Hagen–Rubens is the leading term of that for slow collisions; its relative error is about \((\omega\tau+\varepsilon_{\mathrm{HR}})/2\), so both the phase lag and the emissivity itself must be small (V4b). The map shades screening flags, not validated boundaries: \(\ell_{\mathrm{eff}}=\Lambda/|1-i\omega\tau|\) against the field depth \(\delta\) (the streaming diagnostic \(|q|v_F/|\gamma-i\omega|\) with \(|q|\approx1/\delta\)) and \(k_F\Lambda\). One convention throughout: free electrons, with \(n\), \(k_F\) and \(v_F\) all from \(\omega_{\mathrm p}\).</p></div>
 
 <div class="row" style="margin-top:12px">
@@ -227,12 +227,12 @@ details.about dd{margin:0}
 </div>
 <div class="cols c2" style="margin-top:14px">
   <div class="panel">
-    <div class="ph"><h2>The atlas <em>light and shadow, in λ and ρ</em></h2><span class="ref">gaps: G-bridge-ase · G-regime-mir-limit</span></div>
+    <div class="ph"><h2>The atlas <em data-md>light and shadow, in \(\lambda\) and \(\rho\)</em></h2><span class="ref">gaps: G-bridge-ase · G-regime-mir-limit</span></div>
     <svg class="chart" id="cAtl"></svg>
     <div class="legend" id="atlLegend"></div>
   </div>
   <div class="panel"><div class="ph"><h2>Here</h2><span id="zoneChip"></span></div><dl class="readout" id="read"></dl><p class="cap" id="zoneTxt"></p>
-    <div class="warn" data-md>Intraband only (no interband absorption of the d bands: G-bridge-interband), local, and with the DC scattering rate at every \(\omega\) (G-bridge-tau-omega). The criteria for the shaded zones are to be confirmed in the primary sources (Reuter &amp; Sondheimer 1948; Gurvitch 1981), still to read.</div></div>
+    <div class="warn" data-md>Intraband only (no interband absorption of the d bands: G-bridge-interband), local, and with the DC scattering rate at every \(\omega\) (<span class="id">G-bridge-tau-omega</span>). The criteria for the shaded zones are to be confirmed in the primary sources (Reuter &amp; Sondheimer 1948; Gurvitch 1981), still to read.</div></div>
 </div>
 <div id="trLam"></div>
 <footer><span data-md>Models: physics/artifacts/physics.js, equal to physics/models (validation V6). Presets: their sources are named above; provisional numbers are marked.</span></footer>
@@ -584,7 +584,7 @@ P.zone = (r, tol = 0.05) => (r.kfMfp < 3 ? 4 : r.leffOverDelta >= 1 ? 3 : r.leff
 </script>
 
 <script>
-const D = {"presets": {"Na": {"rho": 4.3, "wp": 6.036173923230471, "src": "ρ(273 K) = 4.3 μΩ cm: Table 5.5 (total, units assumed μΩ cm). ω_p: free electrons with a = 4.23 Å (provisional, S-provisional-na)."}, "Al": {"rho": 2.7, "wp": 15.798064078309293, "src": "ω_p: free electrons from the book's k_F = 1.75 Å⁻¹ (Table 5.12 note). ρ(RT) ≈ 2.7 μΩ cm: from memory, no source read (S-memory-al)."}, "Cr": {"rho": 12.5, "wp": 5.0, "src": "A custom scenario at pure-Cr levels: ρ and ħω_p provisional (provisional); a room-temperature total, not a residual."}, "HEA": {"rho": 100.0, "wp": 5.0, "src": "A custom scenario at Cantor-alloy levels: every value provisional (provisional)."}}};
+const D = {"presets": {"Na": {"rho": 4.3, "wp": 6.036173923230471, "src": "\\(\\rho(273\\,\\mathrm{K})=4.3\\,\\mu\\Omega\\,\\mathrm{cm}\\): Table 5.5 (total, units assumed \\(\\mu\\Omega\\,\\mathrm{cm}\\)). \\(\\omega_\\mathrm{p}\\): free electrons with \\(a=4.23\\,\\text{Å}\\) (provisional, S-provisional-na)."}, "Al": {"rho": 2.7, "wp": 15.798064078309293, "src": "\\(\\omega_\\mathrm{p}\\): free electrons from the book's \\(k_F=1.75\\,\\text{Å}^{-1}\\) (Table 5.12 note). \\(\\rho(\\mathrm{RT})\\approx2.7\\,\\mu\\Omega\\,\\mathrm{cm}\\): from memory, no source read (S-memory-al)."}, "Cr": {"rho": 12.5, "wp": 5.0, "src": "A custom scenario at pure-Cr levels: \\(\\rho\\) and \\(\\hbar\\omega_\\mathrm{p}\\) provisional (provisional); a room-temperature total, not a residual."}, "HEA": {"rho": 100.0, "wp": 5.0, "src": "A custom scenario at Cantor-alloy levels: every value provisional (provisional)."}}};
 LAB.lang = 'en';
 const P = window.PHYS, $ = id => document.getElementById(id);
 const RHO0 = 0.05, RHO1 = 300, L0 = 0.5e-6, L1 = 200e-6;
@@ -592,11 +592,11 @@ const rhoOf = v => RHO0 * (RHO1 / RHO0) ** (v / 1000), vOfRho = r => 1000 * Math
 const lamOf = v => L0 * (L1 / L0) ** (v / 1000), vOfLam = l => 1000 * Math.log(l / L0) / Math.log(L1 / L0);
 const S = { preset: 'Na', rho: 4.3, wp: 5.95, lam: 10e-6 };
 const ZN = [
-  { k: 'HR within 5 %', c: '--liq', t: 'Hagen–Rubens is within 5 % of local Drude here (its error ≈ (ωτ + ε_HR)/2). Agreement with a model, not with a sample.' },
-  { k: 'local Drude', c: '--fill-liq', t: 'Local response; Hagen–Rubens is more than 5 % off, so ω_p and τ must be used separately.' },
-  { k: 'penumbra (flag)', c: '--mix', t: 'ℓ_eff reaches 0.3 δ: non-local corrections may begin. A heuristic flag; the size and even the sign of the correction depend on the surface (diffuse scattering can add absorption).' },
-  { k: 'non-local (flag)', c: '--unst', t: 'ℓ_eff ≥ δ: the field varies over one electron path; local Drude is not justified (anomalous skin effect). No model of the book covers it.' },
-  { k: 'Ioffe–Regel (flag)', c: '--gas', t: 'k_F Λ < 3 (a heuristic threshold): the mean free path is about the electron wavelength; the quasiparticle picture weakens (book §8.2.3).' },
+  { k: 'HR within 5 %', c: '--liq', t: 'Hagen–Rubens is within 5 % of local Drude here (its error \\(\\approx(\\omega\\tau+\\varepsilon_\\mathrm{HR})/2\\)). Agreement with a model, not with a sample.' },
+  { k: 'local Drude', c: '--fill-liq', t: 'Local response; Hagen–Rubens is more than 5 % off, so \\(\\omega_\\mathrm{p}\\) and \\(\\tau\\) must be used separately.' },
+  { k: 'penumbra (flag)', c: '--mix', t: '\\(\\ell_\\mathrm{eff}\\) reaches \\(0.3\\,\\delta\\): non-local corrections may begin. A heuristic flag; the size and even the sign of the correction depend on the surface (diffuse scattering can add absorption).' },
+  { k: 'non-local (flag)', c: '--unst', t: '\\(\\ell_\\mathrm{eff}\\ge\\delta\\): the field varies over one electron path; local Drude is not justified (anomalous skin effect). No model of the book covers it.' },
+  { k: 'Ioffe–Regel (flag)', c: '--gas', t: '\\(k_F\\Lambda<3\\) (a heuristic threshold): the mean free path is about the electron wavelength; the quasiparticle picture weakens (book §8.2.3).' },
 ];
 function derived() {
   const wp = S.wp * P.E / P.HBAR, n = P.nFromOmegaP(wp), kf = P.kfFromN(n);
@@ -657,7 +657,7 @@ function marks() {
   $('cAtl').innerHTML = bAtl + `<circle cx="${cAtl.sx(S.lam)}" cy="${cAtl.sy(S.rho)}" r="7" fill="var(--accent)" stroke="#fff" stroke-width="2.5"/>`;
   const z = ZN[r.zone];
   $('zoneChip').innerHTML = `<span class="zone" style="background:var(${z.c});color:${r.zone >= 3 ? '#fff' : 'var(--ink)'}">${z.k}</span>`;
-  $('zoneTxt').textContent = z.t;
+  $('zoneTxt').innerHTML = LAB.md(z.t);
   const nm = x => x < 1e-6 ? `${LAB.num(x * 1e9, x < 1e-8 ? 2 : 1)}\\un{nm}` : `${LAB.num(x * 1e6, 2)}\\,\\mu\\mathrm m`;
   $('read').innerHTML = [
     ['\\(\\tau\\)', `${LAB.num(r.tau * 1e15, r.tau < 1e-14 ? 2 : 1)}\\un{fs}`], ['\\(\\hbar/\\tau\\)', `${LAB.num(P.HBAR / r.tau / P.E, 3)}\\un{eV}`],
@@ -670,7 +670,7 @@ function marks() {
 function setPreset(k) {
   S.preset = k; const p = D.presets[k]; S.rho = p.rho; S.wp = p.wp;
   ['Na', 'Al', 'Cr', 'HEA'].forEach(x => $('p-' + x).setAttribute('aria-pressed', x === k));
-  $('src').textContent = p.src; sync(); draw(); setStops(true);
+  $('src').innerHTML = LAB.md(p.src); sync(); draw(); setStops(true);
 }
 function sync() { $('rho').value = vOfRho(S.rho); $('wp').value = S.wp; $('lam').value = vOfLam(S.lam); }
 
@@ -699,7 +699,7 @@ function crossings() {
 }
 function setStops(reset) {
   const o = { stops: crossings(), segKey: [S.rho, S.wp].join(), seg: s => `var(${ZN[at(lOfS(s)).zone].c})`, dot: () => 'var(--accent)',
-    label: () => `sweeping λ from 0.5 to 200 μm · ρ = ${S.rho.toFixed(2)} μΩ cm · ħω_p = ${S.wp.toFixed(2)} eV`,
+    label: () => innerWidth < 640 ? `sweeping \\(\\lambda\\) · ${S.preset}` : `sweeping \\(\\lambda\\) from \\(0.5\\) to \\(200\\,\\mu\\mathrm{m}\\) · \\(\\rho=${S.rho.toFixed(2)}\\,\\mu\\Omega\\,\\mathrm{cm}\\) · \\(\\hbar\\omega_\\mathrm{p}=${S.wp.toFixed(2)}\\,\\mathrm{eV}\\)`,
     onMove: s => { S.lam = lOfS(s); $('lam').value = vOfLam(S.lam); $('lamv').innerHTML = LAB.mx(`${LAB.num(S.lam * 1e6, S.lam < 1e-5 ? 2 : 1)}\\,\\mu\\mathrm m`); marks(); },
     begin: '0.5\\,\\mu\\mathrm m', finish: '200\\,\\mu\\mathrm m', endTxt: () => `At \\(200\\,\\mu\\mathrm m\\) the zone is “${ZN[at(L1).zone].k}”.` };
   if (!tr) tr = new LAB.Transport('trLam', Object.assign({ rate: 1 / 18 }, o));
@@ -710,7 +710,7 @@ $('rho').oninput = e => { S.rho = rhoOf(+e.target.value); draw(); };
 $('wp').oninput = e => { S.wp = +e.target.value; draw(); };
 $('lam').oninput = e => { S.lam = lamOf(+e.target.value); $('lamv').innerHTML = LAB.mx(`${LAB.num(S.lam * 1e6, S.lam < 1e-5 ? 2 : 1)}\\,\\mu\\mathrm m`); marks(); };
 function texts() { document.querySelectorAll('[data-md]').forEach(el => { el.dataset.src = el.dataset.src || el.innerHTML; el.innerHTML = LAB.md(el.dataset.src); }); }
-LAB.onTex(() => { LAB.relabelTransports(); texts(); draw(); });
+LAB.onTex(() => { LAB.relabelTransports(); texts(); $('src').innerHTML = LAB.md(D.presets[S.preset].src); draw(); });
 let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 150); });
 setPreset('Na');
 </script>

@@ -195,7 +195,7 @@ details.about dl{margin:6px 0 2px;display:grid;grid-template-columns:minmax(0,9e
 details.about dt{font:600 11.5px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:2px}
 details.about dd{margin:0}
 @media (max-width:640px){details.about dl{grid-template-columns:minmax(0,1fr)}}
-</style><details class="about"><summary>About this page: Could an isothermal anneal be followed in the emission at all?</summary><dl><dt>You see</dt><dd>One or two relaxation processes (§5.7.3) → Δρ → Δε through the bridge, against a placeholder noise floor; the Arrhenius window of feasible runs.</dd><dt>Try</dt><dd>Change the anneal temperature and see when a change becomes detectable.</dd><dt>It cannot tell you</dt><dd>The cause of a change: SRO, precipitation, magnetic clusters, vacancies and the surface all move the emission. Every number is a parameter.</dd></dl></details>
+</style><details class="about"><summary data-md>About this page: Could an isothermal anneal be followed in the emission at all?</summary><dl><dt>You see</dt><dd data-md>One or two relaxation processes (§5.7.3) \(\to\Delta\rho\to\Delta\varepsilon\) through the bridge, against a placeholder noise floor; the Arrhenius window of feasible runs.</dd><dt>Try</dt><dd data-md>Change the anneal temperature and see when a change becomes detectable.</dd><dt>It cannot tell you</dt><dd data-md>The cause of a change: SRO, precipitation, magnetic clusters, vacancies and the surface all move the emission. Every number is a parameter.</dd></dl></details>
 <div class="prose"><p data-md>Rossiter, §5.7.3: because \(\rho\) is linear in the SRO parameters (5.20), resistivity is used "to obtain information about the energies and kinetics of ordering", with a single activation energy or with several relaxation times. The question here is the same with the emissivity in place of \(\rho\). Here SRO develops during an anneal at \(T_{\mathrm a}\) by one or two thermally activated processes, \(\tau_i=\nu_0^{-1}\exp(E_i/k_BT_{\mathrm a})\); it changes the residual resistivity by \(\Delta\rho_{\mathrm{SRO}}\); the bridge turns that into \(\Delta\varepsilon/\varepsilon = S(\lambda)\,\Delta\rho/\rho\), which HAIRL must see above its noise.</p></div>
 <div class="warn" data-md><b>Detecting a change is not identifying its cause</b>, and one resistivity cannot fix the order: through (5.203) every wavelength sees only one combination of the shell parameters (<a href="nullspace.html">what one number cannot tell</a>). Precipitation, magnetic clusters, vacancy recovery and surface evolution change the emission too. <b>Every number on this page is a parameter, not a result.</b> The size and even the sign of \(\Delta\rho_{\mathrm{SRO}}\) in a five-component alloy is a gap (the multicomponent (5.20): G-regime-multicomponent-sro); \(\rho_0\) and \(\hbar\omega_{\mathrm p}\) are provisional (provisional); the HAIRL noise floor is a placeholder until read in its metrology paper; the activation energies and \(\nu_0\) are to be measured. The page shows how the answer depends on them.</div>
 
@@ -216,9 +216,9 @@ details.about dd{margin:0}
 
 <div class="cols c2" style="margin-top:14px">
   <div class="panel">
-    <div class="ph"><h2>The emission during the anneal <em>Δε/ε against time</em></h2><span class="ref">§5.7.3 · bridge</span></div>
+    <div class="ph"><h2>The emission during the anneal <em data-md>\(\Delta\varepsilon/\varepsilon\) against time</em></h2><span class="ref">§5.7.3 · bridge</span></div>
     <svg class="chart" id="cE"></svg>
-    <div class="legend" data-md><span><i style="border-color:var(--accent)"></i>at the chosen \(\lambda\)</span><span><i style="border-color:var(--road-b)"></i>at 3 μm</span><span><i style="border-color:var(--gas);border-top-style:dashed"></i>at 20 μm</span><span><i class="b" style="background:var(--mix);opacity:.45"></i>±2× noise</span></div>
+    <div class="legend" data-md><span><i style="border-color:var(--accent)"></i>at the chosen \(\lambda\)</span><span><i style="border-color:var(--road-b)"></i>at \(3\,\mu\mathrm m\)</span><span><i style="border-color:var(--gas);border-top-style:dashed"></i>at \(20\,\mu\mathrm m\)</span><span><i class="b" style="background:var(--mix);opacity:.45"></i>\(\pm2\times\) noise</span></div>
   </div>
   <div class="panel">
     <div class="ph"><h2>The verdict</h2></div>
@@ -587,7 +587,7 @@ P.zone = (r, tol = 0.05) => (r.kfMfp < 3 ? 4 : r.leffOverDelta >= 1 ? 3 : r.leff
 </script>
 
 <script>
-const D = {"presets": {"Na": {"rho": 4.3, "wp": 6.036173923230471, "src": "ρ(273 K) = 4.3 μΩ cm: Table 5.5 (total, units assumed μΩ cm). ω_p: free electrons with a = 4.23 Å (provisional, S-provisional-na)."}, "Al": {"rho": 2.7, "wp": 15.798064078309293, "src": "ω_p: free electrons from the book's k_F = 1.75 Å⁻¹ (Table 5.12 note). ρ(RT) ≈ 2.7 μΩ cm: from memory, no source read (S-memory-al)."}, "Cr": {"rho": 12.5, "wp": 5.0, "src": "A custom scenario at pure-Cr levels: ρ and ħω_p provisional (provisional); a room-temperature total, not a residual."}, "HEA": {"rho": 100.0, "wp": 5.0, "src": "A custom scenario at Cantor-alloy levels: every value provisional (provisional)."}}};
+const D = {"presets": {"Na": {"rho": 4.3, "wp": 6.036173923230471, "src": "\\(\\rho(273\\,\\mathrm{K})=4.3\\,\\mu\\Omega\\,\\mathrm{cm}\\): Table 5.5 (total, units assumed \\(\\mu\\Omega\\,\\mathrm{cm}\\)). \\(\\omega_\\mathrm{p}\\): free electrons with \\(a=4.23\\,\\text{Å}\\) (provisional, S-provisional-na)."}, "Al": {"rho": 2.7, "wp": 15.798064078309293, "src": "\\(\\omega_\\mathrm{p}\\): free electrons from the book's \\(k_F=1.75\\,\\text{Å}^{-1}\\) (Table 5.12 note). \\(\\rho(\\mathrm{RT})\\approx2.7\\,\\mu\\Omega\\,\\mathrm{cm}\\): from memory, no source read (S-memory-al)."}, "Cr": {"rho": 12.5, "wp": 5.0, "src": "A custom scenario at pure-Cr levels: \\(\\rho\\) and \\(\\hbar\\omega_\\mathrm{p}\\) provisional (provisional); a room-temperature total, not a residual."}, "HEA": {"rho": 100.0, "wp": 5.0, "src": "A custom scenario at Cantor-alloy levels: every value provisional (provisional)."}}};
 LAB.lang = 'en';
 const P = window.PHYS, $ = id => document.getElementById(id), KB = 8.617333262e-5, NU0 = 1e13;
 const S = { drho: 2, ta: 750, e1: 2.35, e2: 2.6, w2: 0.3, rho: D.presets.HEA.rho, wp: D.presets.HEA.wp, lam: 10, noise: 0.3, t: 1 };
@@ -659,7 +659,7 @@ function stops() {
 }
 function setStops(reset) {
   const o = { stops: stops(), segKey: [S.ta, S.e1, S.e2, S.w2, S.noise, S.drho, S.lam, S.rho].join(), seg: s => (frac(tOfS(s)) < 0.5 ? 'var(--liq)' : 'var(--accent)'),
-    label: () => `anneal at ${S.ta} K · 1 s to 10⁷ s · λ = ${S.lam.toFixed(1)} μm`, onMove: s => { S.t = tOfS(s); marks(); },
+    label: () => `anneal at \\(${S.ta}\\,\\mathrm{K}\\) · \\(1\\,\\mathrm{s}\\) to \\(10^7\\,\\mathrm{s}\\) · \\(\\lambda=${S.lam.toFixed(1)}\\,\\mu\\mathrm{m}\\)`, onMove: s => { S.t = tOfS(s); marks(); },
     begin: '1\\,\\mathrm s', finish: '10^7\\,\\mathrm s', endTxt: () => `After \\(10^7\\,\\mathrm s\\) (four months) \\(${LAB.num(100 * frac(T1), 0)}\\,\\%\\) of the order has formed.` };
   if (!tr) tr = new LAB.Transport('trT', Object.assign({ rate: 1 / 16 }, o));
   else if (reset) tr.setPath(o); else { Object.assign(tr.o, o); tr.key = ''; tr.dirty = true; }

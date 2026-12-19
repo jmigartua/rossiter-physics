@@ -173,10 +173,10 @@ window.Quarto = {
 <ul>
 <li><a href="../atoms.html#rec-A-N-only"><span class="id">A-N-only</span></a> Only normal (g = 0) scattering, q = Q</li>
 <li><a href="../atoms.html#rec-A-adiabatic"><span class="id">A-adiabatic</span></a> Adiabatic principle: lattice displacements are static during the time of an electron scattering event</li>
-<li><a href="../atoms.html#rec-A-debye"><span class="id">A-debye</span></a> Debye model: linear dispersion ω ∝ Q, cutoff q_D, Θ_D; ζ = qΘ_D/(q_D T)</li>
-<li><a href="../atoms.html#rec-A-high-T"><span class="id">A-high-T</span></a> High temperature: Debye/Einstein high-T displacement (eq. 5.140); Bose bracket → 1; second integral in 5.148 …</li>
-<li><a href="../atoms.html#rec-A-low-T"><span class="id">A-low-T</span></a> Low temperature: collective motion matters (eq. 5.141); upper limit of the Debye integral → ∞</li>
-<li><a href="../atoms.html#rec-A-small-disp"><span class="id">A-small-disp</span></a> Thermal displacements small (~0.1 Å); expand exp(−iq·δ) to first order (one-phonon)</li>
+<li><a href="../atoms.html#rec-A-debye"><span class="id">A-debye</span></a> Debye model: linear dispersion <span class="math inline">\omega \propto Q</span>, cutoff <span class="math inline">q_D</span>, <span class="math inline">\Theta_D</span>; <span class="math inline">\zeta = q\Theta_D/(q_D T)</span> …</li>
+<li><a href="../atoms.html#rec-A-high-T"><span class="id">A-high-T</span></a> High temperature: Debye/Einstein high-<span class="math inline">T</span> displacement (eq. 5.140); Bose bracket <span class="math inline">\to 1</span>; second …</li>
+<li><a href="../atoms.html#rec-A-low-T"><span class="id">A-low-T</span></a> Low temperature: collective motion matters (eq. 5.141); upper limit of the Debye integral <span class="math inline">\to \infty</span></li>
+<li><a href="../atoms.html#rec-A-small-disp"><span class="id">A-small-disp</span></a> Thermal displacements small (<span class="math inline">\sim 0.1\,\text{Å}</span>); expand <span class="math inline">\exp(-i\mathbf{q}\cdot\boldsymbol{\delta})</span> …</li>
 </ul>
 </div>
 <div class="z from">
@@ -194,8 +194,8 @@ window.Quarto = {
 <p><span class="zt">Leads to, explains</span></p>
 <ul>
 <li><a href="../study/eq-5-136.html">(5.136)</a> Structure factor of the displaced lattice to first order in displacements</li>
-<li><a href="../study/eq-5-147.html">(5.147)</a> Dynamical structure factor 𝒮(q,ω) (van Hove); unnumbered δ_i(t) follows</li>
-<li><a href="../study/eq-5-147b.html">(5.147b)</a> Unnumbered time-dependent displacement delta_i(t) = u exp[i(Q.r_i - omega t)]</li>
+<li><a href="../study/eq-5-147.html">(5.147)</a> Dynamical structure factor <span class="math inline">\mathcal{S}(q,\omega)</span> (van Hove); unnumbered <span class="math inline">\delta_i(t)</span> follows</li>
+<li><a href="../study/eq-5-147b.html">(5.147b)</a> Unnumbered time-dependent displacement <span class="math inline">\delta_i(t) = u\exp[i(\mathbf{Q}\cdot\mathbf{r}_i-\omega t)]</span></li>
 <li><a href="../atoms.html#rec-Mo-one-phonon"><span class="id">Mo-one-phonon</span></a> First-order (one-phonon) thermal displacement scattering, N and U matrix elements</li>
 </ul>
 </div>
@@ -203,7 +203,7 @@ window.Quarto = {
 <p><span class="zt">Does not explain, fails</span></p>
 <ul>
 <li><a href="../gaps.html#rec-G-adiabatic-ref"><span class="id">G-adiabatic-ref</span></a> Adiabatic principle invoked from Section 4.5.4, displacement expansion from (2.48); not in slice. The sentence is garbled in the text (“static for …</li>
-<li><a href="../gaps.html#rec-G-outside-refs"><span class="id">G-outside-refs</span></a> The slice relies on results outside it: eqs 4.22, 4.25–4.28, 4.36, 4.62, 4.64 (form factors, screening, the factorisation W = S·w), §4.5.4 (the …</li>
+<li><a href="../gaps.html#rec-G-outside-refs"><span class="id">G-outside-refs</span></a> The slice relies on results outside it: eqs 4.22, 4.25–4.28, 4.36, 4.62, 4.64 (form factors, screening, the factorisation <span class="math inline">W = S\cdot w</span>), §4.5.4 …</li>
 </ul>
 </div>
 <div class="z ext">
@@ -228,7 +228,7 @@ window.Quarto = {
 <span class="id">R2</span> Adiabatic principle invoked from Section 4.5.4, displacement expansion from (2.48); not in slice. The sentence is garbled in the text (“static for the term of scattering an electron”).
 </p>
 <div class="w">
-borders: A-adiabatic, E5.135 · where: 5.6.2
+borders: <span class="id">A-adiabatic</span>, E5.135 · where: 5.6.2
 </div>
 </div>
 <div id="rec-G-outside-refs" class="rec">
@@ -236,7 +236,7 @@ borders: A-adiabatic, E5.135 · where: 5.6.2
 <span class="id">G-outside-refs</span><span class="chip-s warn">read once</span><span class="chip-s">declared</span>
 </div>
 <p class="st">
-<span class="id">R1</span> The slice relies on results outside it: eqs 4.22, 4.25–4.28, 4.36, 4.62, 4.64 (form factors, screening, the factorisation W = S·w), §4.5.4 (the adiabatic principle), eqs 2.34, 2.43, 2.46–2.48 (displacements), Appendix A (units), Appendix B (integration variables), Ch. 6 (phase shifts, T-matrix), §8.2.2 (high-ρ mean-free-path effects)
+<span class="id">R1</span> The slice relies on results outside it: eqs 4.22, 4.25–4.28, 4.36, 4.62, 4.64 (form factors, screening, the factorisation <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">W</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.02691em;">w</span></span></span></span>), §4.5.4 (the adiabatic principle), eqs 2.34, 2.43, 2.46–2.48 (displacements), Appendix A (units), Appendix B (integration variables), Ch. 6 (phase shifts, T-matrix), §8.2.2 (high-<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span></span></span></span> mean-free-path effects)
 </p>
 <div class="w">
 borders: E5.135, E5.138, E5.9b · where: §1.2–§1.8; §5.1; §5.6.2; §5.7.1
