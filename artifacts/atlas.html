@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The atlas · Rossiter, the physics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap">
+<style>
+/* lab kit palette "copper" — Rossiter · the physics: copper accent (metals), slate second road.
+   Same names as the other palettes (the kit's rule: change values, not names). Phase names reused as:
+   --liq lit (valid model), --mix penumbra, --unst dark (no model), --gas data points, --sc reference curves. */
+:root{
+  --bg:#efede9; --surface:#fcfbf9; --surface-2:#f4f1ec; --ink:#1d1a17; --ink-2:#3d3630; --muted:#665d55; --faint:#958b81;
+  --line:#dbd4cb; --line-2:#e8e3dc;
+  --accent:#9a4a22; --accent-ink:#ffffff; --accent-soft:#f3e3d6;
+  --gas:#3d5566; --liq:#c98b5e; --mix:#9aa0a6; --meta:#cf7a10; --unst:#3a3f45; --crit:#b3261e; --sc:#5f7d8c;
+  --road-a:#9a4a22; --road-b:#3d5566;
+  --fill-liq:#f3e3d6; --fill-gas:#dfe6ec;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#13110f; --surface:#1b1815; --surface-2:#221e1a; --ink:#ece6df; --ink-2:#cfc6bc; --muted:#a59a8f; --faint:#776d63;
+    --line:#352f29; --line-2:#2a2520;
+    --accent:#e3a27a; --accent-ink:#13110f; --accent-soft:#3a2a20;
+    --gas:#9fb6c6; --liq:#c98b5e; --mix:#6f757b; --meta:#f0a443; --unst:#05070a; --crit:#ff7d70; --sc:#8fb3c4;
+    --road-a:#e3a27a; --road-b:#9fb6c6;
+    --fill-liq:#3a2a20; --fill-gas:#22303a;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#13110f; --surface:#1b1815; --surface-2:#221e1a; --ink:#ece6df; --ink-2:#cfc6bc; --muted:#a59a8f; --faint:#776d63;
+  --line:#352f29; --line-2:#2a2520;
+  --accent:#e3a27a; --accent-ink:#13110f; --accent-soft:#3a2a20;
+  --gas:#9fb6c6; --liq:#c98b5e; --mix:#6f757b; --meta:#f0a443; --unst:#05070a; --crit:#ff7d70; --sc:#8fb3c4;
+  --road-a:#e3a27a; --road-b:#9fb6c6;
+  --fill-liq:#3a2a20; --fill-gas:#22303a;
+  color-scheme:dark;
+}
+
+/* lab kit — the fase-trantsizioak style (Lehen tanta), made reusable.
+   Structure, type and components only; every colour comes from a palette file (kit/palettes/*.css). */
+:root{
+  --sans:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --serif:"Crimson Pro",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.45;margin:0}
+.wrap{max-width:1560px;margin:0 auto;padding-inline:16px;padding-block:14px 40px}
+.wrap.read{max-width:1240px}
+
+/* header */
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;padding-block:6px 14px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.brand h1{font-family:var(--sans);font-weight:600;font-size:clamp(28px,3.2vw,40px);letter-spacing:-.01em;line-height:1.05;margin:0;text-wrap:balance}
+.brand h1 span{color:var(--accent)}
+.brand p{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--muted);margin:4px 0 0}
+.modebox{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.modebox small{color:var(--muted);font-size:12.5px;max-width:420px;text-align:right}
+
+/* segmented control, buttons, chips, sliders */
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:transparent;color:var(--ink-2);font:500 14px var(--sans);padding:8px 12px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.seg button:focus-visible,.btn:focus-visible,.chip:focus-visible,input[type=range]:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:500 14px var(--sans);padding:7px 11px;border-radius:7px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.btn:hover{border-color:var(--faint)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.ic{min-width:38px;justify-content:center}
+.btn.on{box-shadow:0 0 0 2px var(--accent)}
+.btn[disabled]{opacity:.4;cursor:default}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink-2);font:500 13px var(--sans);padding:5px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{background:var(--accent-soft);border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+.ctrl{display:grid;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.slider{min-width:0}
+.slider label{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;color:var(--ink-2)}
+.slider label b{font-weight:500;color:var(--ink);white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--accent);margin:4px 0 0}
+select{font:14px var(--sans);background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:6px 8px}
+.chk{display:inline-flex;gap:5px;align-items:center;font-size:13.5px;color:var(--ink-2);white-space:nowrap}
+
+/* panels */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.panel h2{font:600 14px var(--sans);letter-spacing:.06em;text-transform:uppercase;margin:0;color:var(--ink-2)}
+.panel h2 em{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:0;font-weight:400;font-size:16px;color:var(--muted);margin-left:6px}
+.ph{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.ph .ref{font:12px var(--mono);color:var(--faint);white-space:nowrap}
+.cap{font-family:var(--serif);font-size:15px;color:var(--muted);margin:6px 0 0;line-height:1.35}
+svg.chart{display:block;width:100%;touch-action:none;user-select:none}
+svg.fig{display:block;width:100%;height:auto}
+
+/* layouts */
+.cols{display:grid;gap:16px;align-items:start}
+.cols.c2{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.cols.c2e{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cols.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.sechead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:30px 0 10px}
+.sechead h2{font:600 22px var(--sans);margin:0;text-wrap:balance}
+.sechead h2 .n{color:var(--accent);margin-right:6px}
+.sechead p{margin:0;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:17px}
+.subhead{font:600 17px var(--sans);margin:22px 0 8px;color:var(--ink)}
+
+/* prose: serif, the voice of the page */
+.prose p,p.prose{font-family:var(--serif);font-size:18px;line-height:1.45;margin:0 0 .7em;max-width:70ch;color:var(--ink)}
+.prose p:last-child{margin-bottom:0}
+.prose ol,.prose ul{font-family:var(--serif);font-size:17px;line-height:1.4;max-width:72ch;padding-left:1.3em;margin:0 0 .8em}
+.prose li{margin-bottom:.45em}
+.prose a{color:var(--accent)}
+.prose .note{font:13px/1.45 var(--sans);color:var(--muted)}
+
+/* readouts */
+.readout{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:13.5px;align-items:baseline}
+.readout dt{color:var(--muted)}
+.readout dd{margin:0;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{display:inline-block;font:600 12px var(--sans);letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;white-space:nowrap}
+.bar{display:flex;height:12px;border-radius:3px;overflow:hidden;background:var(--line-2)}
+.bar i{display:block;height:100%}
+.barlab{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--muted)}
+
+/* feature cards */
+.features{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.feat{border:1px solid var(--line);border-radius:9px;padding:10px 11px;background:var(--surface);display:flex;flex-direction:column;gap:4px}
+.feat h4{margin:0;font:600 14.5px var(--sans);display:flex;justify-content:space-between;gap:6px}
+.feat h4 .st{font:500 11px var(--mono);color:var(--faint);white-space:nowrap}
+.feat p{margin:0;font-family:var(--serif);font-size:15px;line-height:1.3;color:var(--ink-2)}
+.feat .where{font:11.5px var(--mono);color:var(--faint);margin-top:auto}
+
+/* transport bar (one per animated figure; sticky only when the page has a single one) */
+.transport{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 16px;align-items:center}
+.transport.sticky{position:sticky;bottom:0;z-index:20;border-radius:12px 12px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.14);padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+.transport .tb,.transport .topt{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tscrub{min-width:0}
+.tpath{font:12px var(--mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scrub{display:block;width:100%;height:46px;touch-action:none;cursor:pointer}
+.tstatus{grid-column:1/-1;font-family:var(--serif);font-size:17px;line-height:1.35;color:var(--ink-2);min-height:2.7em}
+.tstatus b{font-family:var(--sans);color:var(--accent);margin-right:6px}
+@media (max-width:1100px){.transport{grid-template-columns:minmax(0,1fr)}}
+
+footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);font-family:var(--serif);font-size:15.5px;color:var(--muted);display:grid;gap:6px;max-width:110ch}
+footer code{font:12.5px var(--mono)}
+.tx{white-space:nowrap}
+.tx svg{overflow:visible;vertical-align:middle}
+mjx-container{font-size:105%}
+.kbd{font:12px var(--mono);border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--muted)}
+
+/* svg classes */
+.ax{stroke:var(--faint);stroke-width:1}
+.grid{stroke:var(--line-2);stroke-width:1}
+.note{fill:var(--muted);font:11.5px var(--sans)}
+.ptlab{fill:var(--ink);font:600 12px var(--sans)}
+.partlab{fill:var(--muted);font:11px var(--sans);letter-spacing:.03em}
+
+@media (max-width:1280px){ .features{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:860px){
+  .cols.c2,.cols.c2e,.cols.c3{grid-template-columns:minmax(0,1fr)}
+  .features{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .modebox{align-items:flex-start}.modebox small{text-align:left}
+}
+@media (max-width:480px){ .features{grid-template-columns:minmax(0,1fr)} .prose p,p.prose{font-size:17px} }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], macros: { degC: '{\\,{}^{\\circ}\\mathrm{C}}', un: ['{\\,\\mathrm{#1}}', 1] } },
+  svg: { fontCache: 'none' },
+  options: { enableMenu: false },
+  startup: { typeset: false, ready() { MathJax.startup.defaultReady(); MathJax.startup.promise.then(() => { window.__texReady = true; if (window.__labTexReady) window.__labTexReady(); }); } },
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+
+<style>
+<style>
+/* The atlas engine: page, plate, layers, callouts, cards, key. Palette tokens from the lab kit. */
+.back{font:13px var(--sans);color:var(--accent)}
+.plates{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.plates button{font:500 13.5px var(--sans);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);cursor:pointer}
+.plates button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.plates button .no{font-family:var(--mono);opacity:.7;margin-right:6px}
+.plate-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:10px}
+.plate-h h2{margin:0;font:600 22px/1.2 var(--serif);color:var(--ink)}
+.plate-h .pn{font:12.5px var(--mono);color:var(--faint);white-space:nowrap}
+.lead{font:16.5px/1.5 var(--serif);color:var(--ink-2);margin:6px 0 10px;max-width:72ch}
+.layers{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.layers .lbl{font:600 12px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.layers button{font:500 13px var(--sans);padding:5px 11px 5px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;white-space:nowrap}
+.layers button i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px;border:2px solid currentColor;background:transparent}
+.layers button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink-2)}
+.layers button[aria-pressed="true"] i{background:currentColor}
+.layers .all{font-size:12px;padding:5px 10px}
+.stage{position:relative;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+.stage > svg{display:block;width:100%;height:auto;touch-action:manipulation}
+[data-h]{cursor:pointer;transition:opacity .15s}
+svg.focus [data-h]:not(.on){opacity:.22}
+svg.focus .callout.on circle{stroke-width:3}
+.callout circle{fill:var(--surface);stroke-width:2}
+.callout text{font:700 15px var(--sans);text-anchor:middle;dominant-baseline:central}
+.leader{stroke-width:1.2;stroke-dasharray:3 3;fill:none}
+@media (max-width:700px){.callout circle{r:19px}.callout text{font-size:24px}.nm{display:none}}
+.tip{position:absolute;z-index:5;max-width:400px;min-width:250px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.16);padding:10px 14px 12px;pointer-events:none;display:none}
+.tip.pinned{pointer-events:auto}
+.card{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;background:var(--surface);padding:10px 14px 12px;margin-top:10px;display:none}
+.tip h3,.card h3{margin:0 0 4px;font:600 16px/1.3 var(--sans);color:var(--ink);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.tip h3 .n,.card h3 .n{font:700 12px var(--mono);color:var(--surface);border-radius:999px;padding:1px 7px;white-space:nowrap}
+.chipl{font:600 11px var(--sans);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.tip p,.card p{margin:4px 0;font:15px/1.45 var(--serif);color:var(--ink-2)}
+.eqs{margin:8px 0 4px;display:flex;flex-direction:column;gap:6px}
+.eq{background:var(--surface-2);border-radius:8px;padding:6px 10px;overflow:hidden}
+.eq .m{font-size:15px;max-width:100%}
+.eq .m svg{max-width:100%}
+.eq .l{font:12px var(--mono);color:var(--muted);margin-top:3px}
+.eq .l a{color:var(--accent)}
+.out{font:600 11.5px var(--sans);color:var(--meta);letter-spacing:.03em}
+.meta{font:12.5px var(--sans);color:var(--muted);margin-top:6px}
+.meta a{color:var(--accent)}
+.key{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 18px;margin-top:12px}
+.key h4{grid-column:1/-1;margin:8px 0 2px;font:600 12px var(--sans);letter-spacing:.05em;text-transform:uppercase}
+.key button{all:unset;cursor:pointer;font:14px/1.35 var(--sans);color:var(--ink-2);display:flex;gap:8px;align-items:baseline;padding:2px 0}
+.key button b{font:700 12px var(--mono);min-width:22px;white-space:nowrap}
+.key button:hover,.key button:focus-visible{color:var(--accent)}
+.nav2{display:flex;justify-content:space-between;margin-top:14px;gap:8px}
+.hint{font:13px var(--sans);color:var(--muted);margin:6px 0 0}
+/* present: the plate as a slide, layers revealed one at a time (button "present"; ← → space; Esc) */
+.layers .present{margin-left:auto;font-weight:600;color:var(--accent);border-color:var(--accent)}
+#pbar{display:none}
+.presenting #pbar{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--surface);border-top:1px solid var(--line);padding:8px 16px;font:14px/1.4 var(--sans);color:var(--ink-2)}
+#pbar .pl{font-weight:600;white-space:nowrap}
+#pbar .pa{flex:1 1 320px;color:var(--muted)}
+#pbar .pk{display:flex;gap:6px;margin-left:auto}
+#pbar .pk button{font:600 16px var(--sans);width:34px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer}
+.presenting .top,.presenting .plates,.presenting .lead,.presenting .layers,.presenting .hint,.presenting .card,.presenting .key,.presenting .nav2,.presenting footer,.presenting .pn{display:none}
+.presenting .wrap{max-width:none;padding-bottom:64px}
+.presenting .stage{border:0;background:transparent}
+.presenting .stage > svg{width:auto;max-width:100%;height:calc(100vh - 120px);margin:0 auto}
+</style>
+
+<div class="wrap read">
+<header class="top">
+  <div class="brand"><h1>The atlas <span>of the physics</span></h1><p>plates of Rossiter's book, read by layers, like an anatomical atlas</p></div>
+  <div class="modebox"><small>Rossiter · the physics · atlas · first edition for discussion</small><a class="back" href="../atlas.html">← about the atlas</a></div>
+</header>
+<span id="metal" class="anchor" hidden></span><span id="kspace" class="anchor" hidden></span><span id="rhoT" class="anchor" hidden></span><span id="bridge" class="anchor" hidden></span>
+<nav class="plates" id="plates" aria-label="Plates"></nav>
+<div class="plate-h"><h2 id="ptitle"></h2><span class="pn" id="pno"></span></div>
+<p class="lead" id="plead"></p>
+<div class="layers" id="layers"></div>
+<div id="pbar" aria-live="polite"></div>
+<div class="stage" id="stage"><svg id="fig" viewBox="0 0 1000 660" role="img"></svg><div class="tip" id="tip"></div></div>
+<p class="hint" id="hint">Point at any part of the plate, or a number, to read what the book says there; click to keep the card open. Switch layers on and off above.</p>
+<div class="card" id="card"></div>
+<div class="key" id="key"></div>
+<div class="nav2"><button class="btn" id="prev" type="button">← previous plate</button><button class="btn" id="next" type="button">next plate →</button></div>
+<footer><span data-md>Every card cites the book's section and equation; the equation is the book's own transcription, shown with its ledger verdict when there is one. Cards marked <b>outside the book</b> are the bridge to optics or materials of current interest. The drawings are schematic: shapes and positions carry meaning, absolute sizes do not.</span></footer>
+</div>
+
+<script>
+/* lab kit — the fase-trantsizioak machinery (Lehen tanta), made reusable:
+   LaTeX everywhere (MathJax SVG, one cached render per formula), responsive charts with LaTeX ticks,
+   and the transport bar (play forward/back, steps, next stop, speed, pause at events, slow-down near stops),
+   all driven by one animation loop with a clamped time step. Exposes window.LAB. */
+(function () {
+'use strict';
+const LAB = window.LAB = {};
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const approach = (x, t, s) => (Math.abs(t - x) <= s ? t : x + Math.sign(t - x) * s);
+LAB.clamp = clamp; LAB.approach = approach;
+LAB.reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+LAB.lang = 'eu';
+
+/* ---------- numbers for TeX: thin-space thousands, decimal comma in Basque ---------- */
+LAB.num = (x, d = 0) => {
+  if (!Number.isFinite(x)) return '\\infty';
+  const s = Math.abs(x).toFixed(d), [i, f] = s.split('.');
+  const ii = i.length > 4 ? i.replace(/\B(?=(\d{3})+(?!\d))/g, '\\,') : i;
+  return (x < 0 ? '-' : '') + (f !== undefined ? ii + (LAB.lang === 'eu' ? '{,}' : '.') + f : ii);
+};
+
+/* ---------- LaTeX: MathJax SVG, one cached render per formula ---------- */
+const TEX = LAB.TEX = { ready: false, cache: new Map(), hooks: [] };
+function texGlyph(tex) {
+  if (!TEX.ready) return null;
+  let g = TEX.cache.get(tex);
+  if (g) return g;
+  try {
+    const node = MathJax.tex2svg(tex, { display: false }), svg = node.querySelector('svg');
+    if (!svg || node.querySelector('[data-mjx-error]')) throw new Error('tex: ' + tex);
+    g = { vb: svg.getAttribute('viewBox').split(/[\s,]+/).map(Number), inner: svg.innerHTML, html: svg.outerHTML };
+  } catch (e) { console.warn(e.message || e); g = { err: true }; }
+  if (TEX.cache.size > 5000) TEX.cache.clear();
+  TEX.cache.set(tex, g);
+  return g;
+}
+const GREEK = { mu: 'μ', kappa: 'κ', Delta: 'Δ', rho: 'ρ', ell: 'ℓ', phi: 'φ', infty: '∞', to: '→', cdot: '·', approx: '≈', le: '≤', ge: '≥', circ: '°', degC: ' °C', times: '×', sum: 'Σ', ln: 'ln' };
+const plain = tex => tex.replace(/\\(?:text|mathrm|un)\{([^}]*)\}/g, ' $1').replace(/\\([A-Za-z]+)/g, (m, w) => GREEK[w] ?? '').replace(/\\[,;: ]|\\quad/g, ' ').replace(/[{}^_]/g, '');
+LAB.plain = plain;
+/* inline TeX in HTML text */
+LAB.mx = tex => { const g = texGlyph(tex); return g && !g.err ? `<span class="tx">${g.html}</span>` : `<i>${plain(tex)}</i>`; };
+/* HTML text with \( … \) marking mathematics */
+LAB.md = str => String(str).replace(/\\\(([\s\S]+?)\\\)/g, (_, t) => LAB.mx(t));
+/* TeX label inside an SVG figure: baseline at (x, y), anchored like <text>; o.rot rotates about (x, y) */
+LAB.tl = function (x, y, tex, o = {}) {
+  const size = o.size || 13, col = o.color || 'var(--ink-2)', an = o.anchor || 'start', g = texGlyph(tex);
+  const X = o.rot ? 0 : x, Y = o.rot ? 0 : y;
+  let out;
+  if (g && !g.err) {
+    const k = size / 1000, w = g.vb[2] * k, h = g.vb[3] * k, dx = an === 'middle' ? -w / 2 : an === 'end' ? -w : 0;
+    out = `<svg x="${(X + dx).toFixed(1)}" y="${(Y + g.vb[1] * k).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" viewBox="${g.vb.join(' ')}" overflow="visible" style="color:${col}">${g.inner}</svg>`;
+  } else out = `<text x="${X}" y="${Y}" text-anchor="${an}" style="font:italic ${size}px var(--serif);fill:${col}">${plain(tex)}</text>`;
+  return o.rot ? `<g transform="translate(${x} ${y}) rotate(${o.rot})">${out}</g>` : out;
+};
+/* plain words inside a figure (region names, captions): sans, like the original */
+LAB.word = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.anchor || 'start'}" style="font:${o.weight || 400} ${o.size || 12}px var(--sans);fill:${o.color || 'var(--muted)'}">${s}</text>`;
+LAB.onTex = fn => { TEX.hooks.push(fn); if (TEX.ready) fn(); };
+function texReady() { if (TEX.ready) return; TEX.ready = true; TEX.cache.clear(); TEX.hooks.forEach(f => f()); }
+window.__labTexReady = texReady;
+if (window.__texReady) texReady();
+
+/* ---------- colours from the palette (for canvas and computed fills) ---------- */
+LAB.token = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+/* ---------- charts ---------- */
+LAB.ticks = function (a, b, n) {
+  const s0 = (b - a) / n, mag = 10 ** Math.floor(Math.log10(s0)), e = s0 / mag;
+  const st = (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1) * mag, out = [];
+  for (let t = Math.ceil(a / st - 1e-9) * st; t <= b + 1e-9; t += st) out.push(+t.toFixed(10));
+  return out;
+};
+LAB.decades = (a, b) => { const out = []; for (let e = Math.ceil(Math.log10(a) - 1e-9); e <= Math.log10(b) + 1e-9; e++) out.push(10 ** e); return out; };
+class Chart {
+  /* o: { aspect, minH, maxH, m:{l,r,t,b}, xlog, ylog } */
+  constructor(svg, o) { this.svg = typeof svg === 'string' ? document.getElementById(svg) : svg; this.o = o; this.id = this.svg.id || ('c' + Math.random().toString(36).slice(2)); }
+  layout() {
+    const w = Math.max(240, Math.round(this.svg.getBoundingClientRect().width || this.svg.parentNode.clientWidth));
+    const h = Math.round(clamp(w * this.o.aspect, this.o.minH, this.o.maxH));
+    this.W = w; this.H = h;
+    this.svg.setAttribute('viewBox', `0 0 ${w} ${h}`); this.svg.style.height = h + 'px';
+    const m = this.o.m; this.x0 = m.l; this.x1 = w - m.r; this.y0 = h - m.b; this.y1 = m.t;
+    return this;
+  }
+  dom(xa, xb, ya, yb) { this.xa = xa; this.xb = xb; this.ya = ya; this.yb = yb; return this; }
+  fx(x) { return this.o.xlog ? Math.log10(x) : x; }
+  fy(y) { return this.o.ylog ? Math.log10(y) : y; }
+  sx(x) { return this.x0 + (this.fx(x) - this.fx(this.xa)) / (this.fx(this.xb) - this.fx(this.xa)) * (this.x1 - this.x0); }
+  sy(y) { return this.y0 - (this.fy(y) - this.fy(this.ya)) / (this.fy(this.yb) - this.fy(this.ya)) * (this.y0 - this.y1); }
+  ix(px) { const f = this.fx(this.xa) + (px - this.x0) / (this.x1 - this.x0) * (this.fx(this.xb) - this.fx(this.xa)); return this.o.xlog ? 10 ** f : f; }
+  path(pts) {
+    let d = '', pen = false;
+    for (const [x, y] of pts) {
+      if (!Number.isFinite(x) || !Number.isFinite(y) || (this.o.ylog && y <= 0)) { pen = false; continue; }
+      d += (pen ? 'L' : 'M') + this.sx(x).toFixed(1) + ' ' + this.sy(y).toFixed(1); pen = true;
+    }
+    return d;
+  }
+  clip() { return `url(#${this.id}clip)`; }
+  /* grid, axes, LaTeX ticks and axis titles; xt/yt: tick values (or [value, tex] pairs) */
+  frame(xl, yl, opt = {}) {
+    const c = this, T = LAB.tl;
+    const xt = opt.xt || (c.o.xlog ? LAB.decades(c.xa, c.xb) : LAB.ticks(c.xa, c.xb, opt.nx || 6));
+    const yt = opt.yt || (c.o.ylog ? LAB.decades(c.ya, c.yb) : LAB.ticks(c.ya, c.yb, opt.ny || 5));
+    const tk = { size: 11.5, color: 'var(--muted)' };
+    const lab = (v, f) => Array.isArray(v) ? v[1] : (f ? f(v) : LAB.num(v, Math.max(0, -Math.floor(Math.log10(Math.abs(v) || 1)))));
+    const val = v => Array.isArray(v) ? v[0] : v;
+    let s = `<defs><clipPath id="${c.id}clip"><rect x="${c.x0}" y="${c.y1}" width="${c.x1 - c.x0}" height="${c.y0 - c.y1}"/></clipPath></defs>`;
+    for (const t of yt) { const y = c.sy(val(t)); if (opt.grid !== false) s += `<line class="grid" x1="${c.x0}" x2="${c.x1}" y1="${y}" y2="${y}"/>`; s += T(c.x0 - 6, y + 4, lab(t, opt.yf), { ...tk, anchor: 'end' }); }
+    for (const t of xt) { const x = c.sx(val(t)); if (opt.grid !== false) s += `<line class="grid" y1="${c.y1}" y2="${c.y0}" x1="${x}" x2="${x}"/>`; s += T(x, c.y0 + 16, lab(t, opt.xf), { ...tk, anchor: 'middle' }); }
+    s += `<line class="ax" x1="${c.x0}" x2="${c.x1}" y1="${c.y0}" y2="${c.y0}"/><line class="ax" x1="${c.x0}" x2="${c.x0}" y1="${c.y1}" y2="${c.y0}"/>`;
+    if (xl) s += T(c.x1, c.y0 + 33, xl, { size: 14.5, anchor: 'end' });
+    if (yl) s += opt.yTop ? T(c.x0, c.y1 - 9, yl, { size: 13.5, anchor: 'start' }) : T(c.x0 - (opt.yOff || 36), c.y1 + 2, yl, { size: 14.5, anchor: 'end', rot: -90 });
+    return s;
+  }
+}
+LAB.Chart = Chart;
+
+/* ---------- one animation loop for the whole page ---------- */
+const LOOP = { fns: [], tPrev: null, running: false };
+LAB.onFrame = fn => { LOOP.fns.push(fn); startLoop(); };
+function frame(now) {
+  if (LOOP.tPrev === null) LOOP.tPrev = now;
+  const dt = Math.min(0.05, Math.max(0, (now - LOOP.tPrev) / 1000)); LOOP.tPrev = now;   // clamped: never negative, never a jump
+  for (const f of LOOP.fns) { try { f(dt, now); } catch (e) { console.error(e); } }
+  requestAnimationFrame(frame);
+}
+function startLoop() { if (LOOP.running) return; LOOP.running = true; requestAnimationFrame(frame); }
+
+/* ---------- transport bar ---------- */
+const I18N = {
+  eu: { start: 'Bidearen hasierara (Home)', back: '◀ Atzera', pause: 'Gelditu (espazioa)', fwd: 'Aurrera ▶', stepB: 'Pauso bat atzera (←)', stepF: 'Pauso bat aurrera (→)',
+    next: 'Hurrengo geldialdia ⇥', nextT: 'Hurrengo geldialdiraino joan eta gelditu (N)', auto: 'Gelditu gertaeretan', speed: 'Abiadura', scrub: 'Bidea: arrastatu egoera mugitzeko',
+    idle: 'Geldirik', idleTxt: '▶ aurrera · ◀ atzera · ‹ › pausoka · ⇥ hurrengo geldialdia · edo arrastatu bidea.', stop: 'Geldialdia', explain: 'Azaldu, eta sakatu ▶ jarraitzeko.',
+    end: 'Amaiera', endTxt: 'Bidearen muturrean. ◀ atzera, edo aukeratu beste bide bat.', playing: 'gertaera bakoitzean geldituko da.', playingNo: 'gelditu gabe.', toNext: 'hurrengo geldialdiraino…',
+    begin: '\\text{hasiera}', finish: '\\text{amaiera}' },
+  en: { start: 'To the start of the road (Home)', back: '◀ Back', pause: 'Pause (space)', fwd: 'Forward ▶', stepB: 'One step back (←)', stepF: 'One step forward (→)',
+    next: 'Next stop ⇥', nextT: 'Go to the next stop and pause (N)', auto: 'Pause at events', speed: 'Speed', scrub: 'The road: drag to move the state',
+    idle: 'Stopped', idleTxt: '▶ forward · ◀ back · ‹ › step by step · ⇥ next stop · or drag along the road.', stop: 'Stop', explain: 'Explain it, then press ▶ to go on.',
+    end: 'End', endTxt: 'At the end of the road. ◀ to go back, or choose another road.', playing: 'it will pause at every event.', playingNo: 'without pausing.', toNext: 'to the next stop…',
+    begin: '\\text{start}', finish: '\\text{end}' },
+};
+LAB.I18N = I18N;
+const TRANSPORTS = [];
+let ACTIVE = null;
+class Transport {
+  /* o: { rate (path fraction per second at ×1), slowNear, slowFactor, label(): text above the track,
+          stops: [{ s, tex, txt() }], seg(s) -> CSS colour of the track at s, dot(s) -> colour of the state,
+          onMove(s), fwd(), back(): button texts (optional) } */
+  constructor(el, o) {
+    this.el = typeof el === 'string' ? document.getElementById(el) : el;
+    this.o = Object.assign({ rate: 1 / 14, slowNear: 0.03, slowFactor: 0.35, stops: [], seg: () => 'var(--accent)', dot: null, onMove: () => {}, label: () => '' }, o);
+    this.s = 0; this.sT = 0; this.play = 0; this.lastPlay = 1; this.playTo = null; this.pauseMsg = null;
+    this.speed = 1; this.autoPause = true; this.dirty = true; this.key = ''; this.statusKey = '';
+    this.build(); TRANSPORTS.push(this); if (!ACTIVE) ACTIVE = this;
+    LAB.onFrame(dt => { this.step(dt); this.render(); });
+  }
+  t(k) { return I18N[LAB.lang][k]; }
+  build() {
+    const id = this.el.id || ('tr' + TRANSPORTS.length);
+    this.el.classList.add('transport');
+    this.el.innerHTML = `<div class="tb">
+      <button class="btn ic" data-a="start">⏮</button><button class="btn" data-a="back"></button>
+      <button class="btn ic" data-a="pause">❚❚</button><button class="btn primary" data-a="fwd"></button>
+      <button class="btn ic" data-a="stepB">‹</button><button class="btn ic" data-a="stepF">›</button>
+      <button class="btn" data-a="next"></button></div>
+      <div class="tscrub"><div class="tpath"></div><svg class="scrub"></svg></div>
+      <div class="topt"><select data-a="speed"><option value="0.25">×0.25</option><option value="0.5">×0.5</option><option value="1" selected>×1</option><option value="2">×2</option></select>
+      <label class="chk"><input type="checkbox" data-a="auto" checked> <span data-a="autoL"></span></label></div>
+      <div class="tstatus" aria-live="polite"></div>`;
+    const $ = a => this.el.querySelector(`[data-a="${a}"]`);
+    this.$ = $; this.svg = this.el.querySelector('.scrub'); this.statusEl = this.el.querySelector('.tstatus'); this.pathEl = this.el.querySelector('.tpath');
+    $('fwd').onclick = () => (this.play > 0 ? this.pause() : this.go(1));
+    $('back').onclick = () => (this.play < 0 ? this.pause() : this.go(-1));
+    $('pause').onclick = () => this.pause();
+    $('start').onclick = () => this.goTo(0, true);
+    $('stepB').onclick = () => this.goTo(this.s - 0.01);
+    $('stepF').onclick = () => this.goTo(this.s + 0.01);
+    $('next').onclick = () => this.nextStop();
+    $('speed').onchange = e => { this.speed = +e.target.value; };
+    $('auto').onchange = e => { this.autoPause = e.target.checked; this.dirty = true; };
+    this.el.addEventListener('pointerdown', () => { ACTIVE = this; });
+    this.el.addEventListener('focusin', () => { ACTIVE = this; });
+    let scr = false;
+    const pick = e => { const r = this.svg.getBoundingClientRect(); this.goTo(clamp((e.clientX - r.left - 16) / (r.width - 32), 0, 1)); };
+    this.svg.addEventListener('pointerdown', e => { scr = true; this.svg.setPointerCapture(e.pointerId); pick(e); });
+    this.svg.addEventListener('pointermove', e => { if (scr) pick(e); });
+    this.svg.addEventListener('pointerup', () => { scr = false; });
+    this.relabel();
+  }
+  relabel() {
+    const $ = this.$;
+    $('start').title = this.t('start'); $('pause').title = this.t('pause'); $('stepB').title = this.t('stepB'); $('stepF').title = this.t('stepF');
+    $('next').textContent = this.t('next'); $('next').title = this.t('nextT'); $('speed').title = this.t('speed'); $('autoL').textContent = this.t('auto');
+    this.svg.setAttribute('aria-label', this.t('scrub'));
+    this.key = ''; this.statusKey = ''; this.dirty = true;
+  }
+  setPath(o) { Object.assign(this.o, o); this.s = this.sT = 0; this.play = 0; this.playTo = null; this.pauseMsg = null; this.key = ''; this.dirty = true; this.o.onMove(0); }
+  set(s) { this.s = this.sT = clamp(s, 0, 1); this.dirty = true; this.o.onMove(this.s); }
+  go(dir) { ACTIVE = this; if ((dir > 0 && this.s >= 1) || (dir < 0 && this.s <= 0)) this.set(dir > 0 ? 0 : 1); this.play = dir; this.lastPlay = dir; this.playTo = null; this.pauseMsg = null; this.dirty = true; }
+  pause(msg) { this.play = 0; this.playTo = null; this.pauseMsg = msg || null; this.sT = this.s; this.dirty = true; }
+  goTo(s, now) { ACTIVE = this; this.play = 0; this.playTo = null; this.pauseMsg = null; this.sT = clamp(s, 0, 1); if (now) this.set(this.sT); this.dirty = true; }
+  nextStop() {
+    const dir = this.play || this.lastPlay || 1, s0 = this.s;
+    const mk = this.o.stops.map(m => m.s).filter(x => (x - s0) * dir > 0.002).sort((a, b) => dir * (a - b));
+    this.go(dir); this.playTo = mk.length ? mk[0] : (dir > 0 ? 1 : 0);
+  }
+  step(dt) {
+    if (this.play) this.sT = this.playTo !== null ? this.playTo : (this.play > 0 ? 1 : 0);
+    const near = this.play && this.o.stops.some(m => Math.abs(m.s - this.s) < this.o.slowNear);
+    const rate = this.play ? this.speed * (near ? this.o.slowFactor : 1) * this.o.rate : 1.5;   // slow down near each stop
+    const prev = this.s, s = approach(prev, this.sT, rate * dt);
+    if (s === prev) { if (this.play && s === this.sT) this.pause(this.playTo === null ? 'end' : null); return; }
+    let next = s, hit = null;
+    if (this.play && this.autoPause && this.playTo === null)
+      for (const m of this.o.stops) if (m.s !== prev && (m.s - prev) * (m.s - s) <= 0) { next = m.s; hit = m; break; }
+    this.s = next; this.dirty = true; this.o.onMove(next);
+    if (hit) this.pause(hit);
+    else if (this.play && this.s === this.sT) this.pause(this.playTo === null ? 'end' : (this.o.stops.find(m => Math.abs(m.s - this.s) < 1e-9) || null));
+  }
+  render() {
+    if (!this.dirty) return; this.dirty = false;
+    const $ = this.$, f = this.o.fwd ? this.o.fwd() : this.t('fwd'), b = this.o.back ? this.o.back() : this.t('back');
+    if ($('fwd').textContent !== f) $('fwd').textContent = f;
+    if ($('back').textContent !== b) $('back').textContent = b;
+    $('fwd').classList.toggle('on', this.play > 0); $('back').classList.toggle('on', this.play < 0);
+    const lab = this.o.label(), lk = lab + TEX.ready; if (this.pathEl.dataset.k !== lk) { this.pathEl.innerHTML = LAB.md(lab); this.pathEl.dataset.k = lk; }
+    this.drawScrub();
+    const T = k => this.t(k), md = LAB.md;
+    let msg;
+    if (this.pauseMsg && this.pauseMsg.s !== undefined) msg = `<b>${T('stop')} · ${LAB.mx(this.pauseMsg.tex)}</b>${md(this.pauseMsg.txt())} ${T('explain')}`;
+    else if (this.pauseMsg === 'end') msg = `<b>${T('end')}</b>${md(this.o.endTxt ? this.o.endTxt() : T('endTxt'))}`;
+    else if (this.play) msg = `<b>${this.play > 0 ? f : b}</b>${this.playTo !== null ? T('toNext') : (this.autoPause ? T('playing') : T('playingNo'))}`;
+    else msg = `<b>${T('idle')}</b>${T('idleTxt')}`;
+    if (msg !== this.statusKey) { this.statusEl.innerHTML = msg; this.statusKey = msg; }
+  }
+  drawScrub() {
+    const svg = this.svg, W = Math.max(200, Math.round(svg.getBoundingClientRect().width)), H = 46, X0 = 16, x1 = W - X0, X = s => X0 + s * (x1 - X0), y = 30;
+    const key = [W, TEX.ready, LAB.lang, this.o.stops.map(m => m.s + m.tex).join(), this.o.segKey || ''].join('|');
+    if (key !== this.key) {
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      let s = `<rect x="${X0}" y="${y - 4}" width="${x1 - X0}" height="8" rx="4" fill="var(--line-2)"/>`;
+      const n = 200; let start = 0, prev = null;
+      for (let i = 0; i <= n; i++) {
+        const u = i / n, c = i < n ? this.o.seg(u) : null;
+        if (c !== prev) { if (prev) s += `<rect x="${X(start).toFixed(1)}" y="${y - 4}" width="${Math.max(1, X(u) - X(start)).toFixed(1)}" height="8" fill="${prev}" opacity=".85"/>`; start = u; prev = c; }
+      }
+      for (const m of this.o.stops) s += `<line x1="${X(m.s)}" x2="${X(m.s)}" y1="${y - 10}" y2="${y + 6}" stroke="var(--ink)" stroke-width="1.4"/>` + LAB.tl(X(m.s), y - 13, m.tex, { size: 13, anchor: 'middle', color: 'var(--ink)' });
+      const near = e => this.o.stops.some(m => Math.abs(X(m.s) - e) < 40);   // an end label never sits on a marker
+      if (!near(X0)) s += LAB.tl(X0, y - 13, this.o.begin || this.t('begin'), { size: 12.5, color: 'var(--muted)' });
+      if (!near(x1)) s += LAB.tl(x1, y - 13, this.o.finish || this.t('finish'), { size: 12.5, anchor: 'end', color: 'var(--muted)' });
+      this.base = s; this.key = key;
+    }
+    const col = (this.o.dot || this.o.seg)(this.s);
+    svg.innerHTML = this.base + `<circle cx="${X(this.s).toFixed(1)}" cy="${y}" r="8" fill="${col}" stroke="var(--surface)" stroke-width="2.5"/>`;
+  }
+}
+LAB.Transport = Transport;
+LAB.relabelTransports = () => TRANSPORTS.forEach(t => t.relabel());
+/* keys act on the transport used last: space play/pause, ← → step (Shift: ×5), N next stop, Home start */
+document.addEventListener('keydown', e => {
+  const tr = ACTIVE; if (!tr) return;
+  const tag = document.activeElement && document.activeElement.tagName;
+  if (/INPUT|SELECT|TEXTAREA/.test(tag)) return;
+  if (e.code === 'Space' && tag !== 'BUTTON') { e.preventDefault(); tr.play ? tr.pause() : tr.go(tr.lastPlay || 1); }
+  else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); tr.goTo(tr.s + (e.key === 'ArrowRight' ? 1 : -1) * (e.shiftKey ? 0.05 : 0.01)); }
+  else if (e.key === 'n' || e.key === 'N') tr.nextStop();
+  else if (e.key === 'Home') tr.goTo(0, true);
+});
+})();
+</script>
+
+<script>
+/* Rossiter · the physics — the executable atoms of slice S1, in JavaScript for the artifacts.
+   A mirror of physics/models/rossiter_physics.py (same equations, same citations); tools/test_physics_js.cjs
+   checks the two against each other. SI units; resistivities in Ω m (1 μΩ cm = 1e-8 Ω m). Exposes window.PHYS. */
+(function () {
+'use strict';
+const P = (typeof window !== 'undefined' ? window : globalThis).PHYS = {};
+const HBAR = 1.054571817e-34, ME = 9.1093837015e-31, E = 1.602176634e-19, EPS0 = 8.8541878128e-12, C = 299792458, UOHMCM = 1e-8;
+Object.assign(P, { HBAR, ME, E, EPS0, C, UOHMCM });
+
+/* (A.24) k_F^3 = 3π² n ; (1.11) E_F = ħ²k_F²/2m ; v_F = ħk_F/m */
+/* Domain check (audit 1, P04): physical inputs positive and finite, else an error, never a silent number. */
+const pos = (o) => { for (const k in o) if (!(Number.isFinite(o[k]) && o[k] > 0)) throw new RangeError(`${k} must be positive and finite, got ${o[k]}`); };
+P.kfFromN = n => (pos({ n }), Math.cbrt(3 * Math.PI ** 2 * n));
+P.nFromKf = kf => kf ** 3 / (3 * Math.PI ** 2);
+P.vF = (kf, m = ME) => HBAR * kf / m;
+/* bridge: ω_p = sqrt(n e²/ε0 m) ; and back */
+P.omegaP = (n, m = ME) => Math.sqrt(n * E * E / (EPS0 * m));
+P.nFromOmegaP = (wp, m = ME) => wp * wp * EPS0 * m / (E * E);
+/* (1.5) ρ = m/(n e² τ) */
+P.tauFromRho = (rho, n, m = ME) => (pos({ rho, n, m }), m / (n * E * E * rho));   // ρ total
+
+/* Phonon resistivity. Integrals by Simpson's rule (n even). */
+function simpson(f, a, b, n = 400) {
+  if (b <= a) return 0;
+  const h = (b - a) / n; let s = f(a) + f(b);
+  for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * f(a + i * h);
+  return s * h / 3;
+}
+/* (A.21) as printed: I(x) = ∫_0^x ζ⁴/(e^ζ−1) dζ ; standard Bloch–Grüneisen: J5(x) = ∫_0^x ζ⁵e^ζ/(e^ζ−1)² dζ
+   = 5 I(x) − x⁵/(e^x−1). Both cut at XMAX = 60 (tail < 1e-17), exactly as the Python models. */
+const XMAX = 60;
+const fBook = z => (z < 1e-8 ? z ** 3 : z ** 4 * Math.exp(-z) / (-Math.expm1(-z)));
+const fBG = z => (z < 1e-8 ? z ** 3 : z ** 5 * Math.exp(-z) / (-Math.expm1(-z)) ** 2);
+P.intBook = x => simpson(fBook, 0, Math.min(x, XMAX), 800);
+P.intBG = x => simpson(fBG, 0, Math.min(x, XMAX), 800);
+P.rhoBG = (T, A, theta) => (pos({ T, theta }), A * (T / theta) ** 5 * P.intBG(theta / T));    // A in μΩ cm → μΩ cm
+/* c: coefficient of Θ/T in the upper limit, required (printed: k_F/q_D; (A.19)+(A.20) give 2k_F/q_D) */
+P.rhoBook = (T, A, theta, c) => (pos({ T, theta, c }), A * (T / theta) ** 5 * P.intBook(c * theta / T));
+
+/* Complex helpers */
+const cx = (re, im = 0) => ({ re, im });
+const cdiv = (a, b) => { const d = b.re * b.re + b.im * b.im; return cx((a.re * b.re + a.im * b.im) / d, (a.im * b.re - a.re * b.im) / d); };
+const csqrt = z => { const r = Math.hypot(z.re, z.im), re = Math.sqrt((r + z.re) / 2), im = Math.sign(z.im || 1) * Math.sqrt((r - z.re) / 2); return cx(re, im); };
+P.omegaFromLambda = lam => 2 * Math.PI * C / lam;
+
+/* Drude: σ(ω) = σ0/(1 − iωτ) ; ε(ω) = ε∞ + iσ/(ε0 ω) ; Fresnel normal reflectance ; ε_n = 1 − R */
+P.drudeEps = (omega, rho, tau, epsInf = 1) => {
+  const s = cdiv(cx(1 / rho, 0), cx(1, -omega * tau));                 // σ
+  return cx(epsInf - s.im / (EPS0 * omega), s.re / (EPS0 * omega));      // ε∞ + iσ/(ε0ω)
+};
+P.refractive = eps => { let N = csqrt(eps); if (N.im < 0) N = cx(-N.re, -N.im); return N; };
+P.reflectance = eps => { const N = P.refractive(eps); const num = cx(N.re - 1, N.im), den = cx(N.re + 1, N.im); return (num.re ** 2 + num.im ** 2) / (den.re ** 2 + den.im ** 2); };
+P.emissivity = (lam, rho, tau, epsInf = 1) => 1 - P.reflectance(P.drudeEps(P.omegaFromLambda(lam), rho, tau, epsInf));
+P.hagenRubens = (lam, rho) => 2 * Math.sqrt(2 * EPS0 * P.omegaFromLambda(lam) * rho);   // needs ωτ ≪ 1 AND ε0ωρ ≪ 1
+P.hrExcess = (lam, rho, tau) => P.hagenRubens(lam, rho) / P.emissivity(lam, rho, tau) - 1;
+P.sensitivity = (lam, rho, tau, h = 1e-3) => {
+  const up = P.emissivity(lam, rho * (1 + h), tau / (1 + h)), dn = P.emissivity(lam, rho * (1 - h), tau / (1 - h));
+  return (Math.log(up) - Math.log(dn)) / (Math.log(1 + h) - Math.log(1 - h));
+};
+/* Regimes: ωτ ; skin depth δ = c/(ωκ) ; Λ = v_F τ ; ℓ_eff = Λ/|1 − iωτ| (Reuter–Sondheimer's complex path: to read) */
+P.regime = (lam, rho, n, kf, m = ME) => {
+  const tau = P.tauFromRho(rho, n, m), w = P.omegaFromLambda(lam), N = P.refractive(P.drudeEps(w, rho, tau));
+  const mfp = P.vF(kf, m) * tau, delta = C / (w * Math.abs(N.im)), leff = mfp / Math.hypot(1, w * tau);
+  return { tau, omegaTau: w * tau, mfp, delta, leff, leffOverDelta: leff / delta, kfMfp: kf * mfp, hrExcess: P.hrExcess(lam, rho, tau) };
+};
+/* Screening zones of the atlas (heuristic flags, not validated boundaries): 0 Hagen–Rubens within the tolerance
+   tol of local Drude, 1 local Drude, 2 penumbra, 3 anomalous skin, 4 Ioffe–Regel. ℓ_eff/δ equals the streaming
+   diagnostic |q|v_F/|γ − iω| with |q| ≈ 1/δ (audit 1, F3). Zone 0 is decided by the actual HR error, not by ωτ. */
+P.zone = (r, tol = 0.05) => (r.kfMfp < 3 ? 4 : r.leffOverDelta >= 1 ? 3 : r.leffOverDelta >= 0.3 ? 2 : Math.abs(r.hrExcess) <= tol ? 0 : 1);
+})();
+</script>
+
+<script>
+const D = {"plates": [{"id": "metal", "title": "The metal, from the surface to the electron", "lead": "One piece of an alloy, cut open. Switch the layers on one by one: the structure the electron meets, the electron itself, what scatters it, the light at the surface, and the lengths that decide which law applies.", "layers": [{"id": "structure", "name": "Structure", "color": "--gas", "about": "What the electron meets: the lattice, foreign atoms, order, vacancies, grains, precipitates, the oxide."}, {"id": "electrons", "name": "Electrons", "color": "--accent", "about": "Who carries the current: electrons at the Fermi level, running straight for a mean free path between collisions."}, {"id": "scattering", "name": "Scattering", "color": "--crit", "about": "What takes momentum from the current: vibrations, spins, correlated neighbours; and how the contributions add."}, {"id": "light", "name": "Light (bridge)", "color": "--meta", "about": "Outside the book: the infrared field enters a thin skin and the metal emits what it does not reflect."}, {"id": "lengths", "name": "Lengths", "color": "--sc", "about": "The comparison that organises the book: the scale of the structure against the mean free path, and the light's lengths."}], "spots": [{"id": "lattice", "layer": "structure", "title": "The periodic lattice", "text": "A perfectly periodic potential does not scatter: Bloch states travel through it unhindered. Resistivity comes only from departures from periodicity: vibrations, foreign atoms, disorder, boundaries.", "eqs": [{"lab": "4.1", "tex": "V(\\mathbf{r})=V(\\mathbf{r}+\\mathbf{T})", "href": null}], "sec": "sec-4-1", "at": [985, 112], "secLabel": "4.1"}, {"id": "solute", "layer": "structure", "title": "A solute atom", "text": "A foreign atom breaks the periodicity. In a dilute alloy its scattering gives a temperature-independent residual resistivity \\(\\rho_0\\), linear in the concentration (Linde's data, Fig. 5.35).", "eqs": [{"lab": "1.7", "tex": "\\rho_{\\mathrm{tot}}(T)=\\rho_{0}+\\rho_{\\mathrm{h}}(T)", "href": null, "map": "../study/eq-1-7.html"}], "sec": "sec-2-1", "at": [588, 282], "secLabel": "2.1"}, {"id": "sro", "layer": "structure", "title": "Short-range order", "text": "Neighbours are not random: unlike pairs preferred (ordering) or like pairs (clustering). The Warren–Cowley parameters measure it shell by shell: \\(\\alpha_i>0\\) excess of like neighbours, \\(\\alpha_i<0\\) excess of unlike ones, \\(\\alpha_0=1\\) the self term. objective: short-range order.", "eqs": [{"lab": "2.13", "tex": "\\left\\langle\\sigma_{i} \\sigma_{j}\\right\\rangle=c_{\\mathrm{A}} c_{\\mathrm{B}} \\alpha_{i j} ", "href": null}, {"lab": "2.14", "tex": "\\begin{aligned}\n\\left\\langle\\sigma_{0} \\sigma_{i}\\right\\rangle & =c_{\\mathrm{A}} c_{\\mathrm{B}} \\alpha_{0 i} \\\\\n& =c_{\\mathrm{A}} c_{\\mathrm{B}} \\alpha_{i} .\n\\end{aligned}", "href": null}], "sec": "sec-2-5", "at": [978, 474], "secLabel": "2.5"}, {"id": "vacancy", "layer": "structure", "title": "A vacancy", "text": "An empty site scatters, and quenched-in vacancies speed up the early stages of ordering: in resistivity kinetics they show as a fast first process (§5.7.3).", "sec": "sec-5-7", "at": [588, 446], "secLabel": "5.7"}, {"id": "grains", "layer": "structure", "title": "Grains and their boundaries", "text": "A grain is much larger than the mean free path: inside it the metal conducts as bulk, and the boundaries add a small extra resistance. When the grain size approaches \\(\\Lambda\\), size effects appear (§1.4).", "sec": "sec-1-4", "at": [30, 470], "secLabel": "1.4"}, {"id": "precip", "layer": "structure", "title": "Precipitates", "text": "Particles of a second phase. Smaller than \\(\\Lambda\\), they scatter as defects (§5.2, §5.7.5); much larger, each phase conducts on its own and the alloy is a composite (Tables 5.2–5.3, §5.5). In between the book admits no complete treatment of nucleation, growth and coarsening. objective: precipitation.", "sec": "sec-5-5", "at": [452, 496], "secLabel": "5.5"}, {"id": "oxide", "layer": "structure", "title": "The oxide scale", "text": "Not in the book. On Cr and its alloys a Cr₂O₃ scale grows at high temperature. It changes what the light sees before any electron in the metal does. objective: Cr and its oxide.", "outside": true, "at": [590, 60]}, {"id": "electron", "layer": "electrons", "title": "A conduction electron", "text": "Only the electrons at the Fermi level carry the current; their wavevector is \\(k_F\\), fixed by the density of conduction electrons. In a simple metal they behave almost as free electrons.", "eqs": [{"lab": "A.24", "tex": "k_{\\mathrm{F}}^{3}=3 \\pi^{2} n ", "href": null, "map": "../study/eq-a-24.html"}, {"lab": "1.11", "tex": "E_{\\mathrm{F}}=\\frac{\\hbar^{2}}{2 m}\\left(\\frac{3 \\pi^{2} N}{\\Omega}\\right)^{2 / 3}", "href": null, "map": "../study/eq-1-11.html"}], "sec": "sec-1-2", "at": [588, 364], "secLabel": "1.2"}, {"id": "mfp", "layer": "electrons", "title": "The mean free path", "text": "Between collisions the electron runs straight at the Fermi velocity; on average for a time \\(\\tau\\) over a distance \\(\\Lambda\\). The whole book is organised by comparing \\(\\Lambda\\) with the scale of the structure.", "eqs": [{"lab": "1.6", "tex": "\\Lambda=v_{\\mathbf{F}} \\tau", "href": null, "map": "../study/eq-1-6.html"}], "sec": "sec-1-2", "at": [748, 90], "secLabel": "1.2"}, {"id": "drude", "layer": "electrons", "title": "The Drude resistivity", "text": "The current relaxes in a time \\(\\tau\\); the resistivity is inversely proportional to it. Reached from the Boltzmann equation (1.46) for a spherical Fermi surface and one transport time over it.", "eqs": [{"lab": "1.5", "tex": "\\rho=\\frac{m}{n e^{2} \\tau}", "href": null, "map": "../study/eq-1-5.html"}], "sec": "sec-1-2", "at": [500, 552], "secLabel": "1.2"}, {"id": "collision", "layer": "scattering", "title": "A collision, and the angle", "text": "The rate of a transition \\(\\mathbf k\\to\\mathbf k'\\) follows the golden rule (1.2). What resists the current is not the number of collisions but the momentum lost: each is weighted by \\(1-\\cos\\theta\\), so small-angle scattering counts little.", "eqs": [{"lab": "1.2", "tex": "P_{\\mathbf{k k}^{\\prime}}=\\frac{2 \\pi}{\\hbar}\\left|\\left\\langle\\Psi_{\\mathbf{k}^{\\prime}}\\right| V(\\mathbf{r})\\left|\\Phi_{\\mathbf{k}}\\right\\rangle\\right|^{2} N\\left(E_{\\mathrm{F}}\\right)", "href": null, "map": "../study/eq-1-2.html", "verdict": "fixed"}, {"lab": "1.3", "tex": "\\frac{1}{\\tau} \\propto \\int P(\\theta)(1-\\cos \\theta) \\mathrm{dS}", "href": null, "map": "../study/eq-1-3.html", "verdict": "matches"}], "sec": "sec-1-2", "at": [880, 90], "secLabel": "1.2"}, {"id": "phonon", "layer": "scattering", "title": "Lattice vibrations", "text": "Thermal vibrations displace the ions. Above \\(\\Theta_D\\) the occupation of every mode grows as \\(T\\) and so does \\(\\rho_p\\); far below, only long-wavelength phonons remain, they scatter through small angles, and \\(\\rho_p\\propto T^5\\). Appendix D; its printed (A.21) carries a known inconsistency (V3b).", "eqs": [{"lab": "1.8", "tex": "\\rho_{\\mathrm{tot}}(T)=\\rho_{0}+\\rho_{\\mathrm{p}}(T)", "href": null, "map": "../study/eq-1-8.html"}, {"lab": "A.21", "note": "as printed; see the ledger", "tex": "\\rho=C \\frac{2 \\hbar^{2} q_{\\mathrm{D}}^{6} T^{5}}{M k_{\\mathrm{B}} \\Theta_{\\mathrm{D}}^{6}} \\overline{\\bar{w}(\\mathbf{q})^{2}} \\int_{0}^{k_{\\mathrm{F}} \\Theta_{\\mathrm{D}} / q_{\\mathrm{D}} T} \\frac{\\zeta^{4} \\mathbf{d} \\zeta}{\\exp \\zeta-1} ", "href": null, "map": "../study/eq-a-21.html", "verdict": "book"}], "sec": "sec-5-6", "see": "kspace/debye", "at": [986, 352], "secLabel": "5.6"}, {"id": "magnetic", "layer": "scattering", "title": "Spin disorder", "text": "Local moments scatter conduction electrons through the exchange interaction (1.16). Fully disordered spins give a plateau \\(\\rho_\\infty\\); order below \\(T_c\\) removes it as \\(\\langle\\mathbf S\\rangle^2\\) grows. Cantor's Cr, Mn, Fe, Co, Ni carry moments; magnetic clusters are treated in §7.2.", "eqs": [{"lab": "1.16", "tex": "E_{\\mathrm{ex}}=-J(\\mathbf{r}) \\sigma \\cdot \\mathbf{S}", "href": null, "map": "../study/eq-1-16.html"}, {"lab": "7.1", "tex": "\\rho_{\\mathrm{m}}=\\rho_{\\infty}\\left[1-\\frac{\\langle\\mathbf{S}\\rangle^{2}}{S(S+1)}\\right]", "href": null}], "sec": "sec-7-1", "at": [640, 118], "secLabel": "7.1"}, {"id": "sroscat", "layer": "scattering", "title": "Scattering by short-range order", "text": "Correlated neighbours change the diffuse scattering, and \\(\\rho\\) is linear in the \\(\\alpha_i\\) (5.20). Projected on shells (5.203), \\(\\rho\\) sees only one combination \\(\\sum_i w_i\\alpha_i\\): one number cannot fix the order. Binary alloys only; Cantor has ten pair parameters per shell.", "eqs": [{"lab": "5.203", "tex": "\\rho_{\\mathrm{c}}=C c_{\\mathrm{A}} c_{\\mathrm{B}} \\sum_{i} c_{i} \\alpha_{i} Y_{i}", "href": null}], "sec": "sec-5-2", "see": "kspace/diffuse", "at": [930, 520], "secLabel": "5.2"}, {"id": "matthiessen", "layer": "scattering", "title": "Adding the mechanisms: Matthiessen's rule", "text": "Independent mechanisms add their resistivities. The book: valid only if the mechanisms are independent and \\(\\tau\\) isotropic; isotropy is sufficient, not strictly necessary (proportional anisotropies also add; audit 1). Deviations (DMR) are common in alloys.", "eqs": [{"lab": "1.9", "tex": "\\rho_{\\mathrm{tot}}(T)=\\rho_{0}+\\rho_{\\mathrm{p}}(T)+\\rho_{\\mathrm{m}}(T)", "href": null, "map": "../study/eq-1-9.html"}], "sec": "sec-1-5", "at": [282, 552], "secLabel": "1.5"}, {"id": "saturation", "layer": "scattering", "title": "When Λ approaches the interatomic distance", "text": "In highly resistive alloys \\(\\Lambda\\) cannot fall below about one spacing; the resistivity saturates, and above ~150 μΩ cm \\(\\mathrm d\\rho/\\mathrm dT\\) is often negative (Mooij 1973). The book pictures a shunt \\(\\rho_{\\max}\\) in parallel. Cantor alloys sit near here.", "sec": "sec-8-2", "at": [722, 552], "secLabel": "8.2"}, {"id": "light", "layer": "light", "title": "Infrared light and thermal emission", "text": "Not in the book. At the frequency of light the electrons respond as \\(\\sigma(\\omega)=\\sigma_0/(1-i\\omega\\tau)\\) (Drude), with \\(\\sigma_0=1/\\rho\\) of the book. An opaque body emits what it does not reflect: \\(\\varepsilon_n=1-R\\). HAIRL measures 2–25 μm.", "outside": true, "at": [150, 40]}, {"id": "depth", "layer": "light", "title": "The field depth δ", "text": "Not in the book. The field decays into the metal over \\(\\delta=c/\\omega\\kappa\\), tens of nanometres in the mid-infrared: the emission samples a thin skin, oxide and all. When the electron's effective path reaches \\(\\delta\\), local optics fails (anomalous skin effect).", "outside": true, "at": [60, 150]}, {"id": "hr", "layer": "light", "title": "Hagen–Rubens", "text": "Not in the book. For slow collisions \\(\\varepsilon_n\\approx2\\sqrt{2\\varepsilon_0\\omega\\rho}\\): the emission follows \\(\\sqrt\\rho\\). Its relative error is about \\((\\omega\\tau+\\varepsilon_{\\mathrm{HR}})/2\\): both must be small (V4b). High resistivity does not by itself guarantee it.", "outside": true, "at": [300, 40]}, {"id": "scales", "layer": "lengths", "title": "The comparison that organises the book", "text": "The scale \\(\\xi\\) of a structure against the mean free path \\(\\Lambda\\) (§1.4): \\(\\xi\\ll\\Lambda\\), the structure enters the scattering itself (SRO, small zones, (5.20)); \\(\\xi\\gg\\Lambda\\), each region conducts on its own (composites, §5.5). The light adds \\(\\delta\\) and \\(\\lambda\\).", "sec": "sec-1-4", "at": [20, 600], "secLabel": "1.4"}], "short": "The metal"}, {"id": "kspace", "title": "Momentum space: where the scattering happens", "lead": "The same metal seen through the electron's wavevector. Everything that resists the current is a jump across the Fermi sphere; the book's integrals are sums over those jumps, weighted by how much momentum each one destroys.", "layers": [{"id": "sphere", "name": "Sphere and zone", "color": "--accent", "about": "The stage: the Fermi sphere of the conduction electrons and the zone that bounds it."}, {"id": "jumps", "name": "Scattering", "color": "--crit", "about": "A scattering event is a jump across the sphere, by q, sometimes brought back by a reciprocal-lattice vector."}, {"id": "weights", "name": "Weights", "color": "--meta", "about": "Not every jump counts alike: 1 − cos θ, and the measure q³ dq from 0 to 2k_F."}, {"id": "phonons", "name": "Phonons", "color": "--gas", "about": "The phonons present at temperature T, and why their small jumps give T⁵."}, {"id": "disorder", "name": "Disorder", "color": "--sc", "about": "Where order puts its diffuse scattering, and how strongly one ion scatters (the form factor)."}], "spots": [{"id": "fermi", "layer": "sphere", "title": "The Fermi sphere", "text": "Free electrons fill a sphere of radius \\(k_F\\) in \\(\\mathbf k\\)-space; only its surface takes part in conduction. Its radius is set by the electron density alone.", "eqs": [{"lab": "A.24", "tex": "k_{\\mathrm{F}}^{3}=3 \\pi^{2} n ", "href": null, "map": "../study/eq-a-24.html"}, {"lab": "1.10", "tex": "E=\\frac{\\hbar^{2} k^{2}}{2 m}", "href": null, "map": "../study/eq-1-10.html"}], "sec": "sec-1-2", "at": [700, 110], "secLabel": "1.2"}, {"id": "zone", "layer": "sphere", "title": "The Brillouin zone boundary", "text": "Where the sphere approaches a zone face, Bragg reflection opens gaps and distorts the Fermi surface; the free-electron picture then weakens (simple against non-simple metals, §1.6).", "sec": "sec-1-6", "at": [870, 150], "secLabel": "1.6"}, {"id": "jump", "layer": "jumps", "title": "A scattering event", "text": "Elastic scattering takes \\(\\mathbf k\\) to \\(\\mathbf k'\\) on the same sphere: \\(\\mathbf q=\\mathbf k'-\\mathbf k\\), with \\(|\\mathbf q|\\le2k_F\\). With a phonon or a reciprocal-lattice vector, \\(\\mathbf k'-\\mathbf k=\\pm\\mathbf q+\\mathbf g\\).", "eqs": [{"lab": "1.15", "tex": "\\mathbf{k}^{\\prime}-\\mathbf{k}= \\pm \\mathbf{q}+\\mathbf{g}", "href": null, "map": "../study/eq-1-15.html"}], "sec": "sec-1-6", "at": [380, 168], "secLabel": "1.6"}, {"id": "umklapp", "layer": "jumps", "title": "Umklapp", "text": "When \\(\\mathbf k'\\) falls outside the zone it is brought back by \\(\\mathbf g\\): a large momentum transfer, very effective against the current. U processes freeze out at low temperature (Fig. 1.10).", "eqs": [{"lab": "1.15", "tex": "\\mathbf{k}^{\\prime}-\\mathbf{k}= \\pm \\mathbf{q}+\\mathbf{g}", "href": null, "map": "../study/eq-1-15.html"}], "sec": "sec-1-6", "at": [930, 410], "secLabel": "1.6"}, {"id": "angle", "layer": "weights", "title": "The weight 1 − cos θ", "text": "A forward jump (small \\(\\theta\\)) barely changes the current; a backward one (\\(\\theta=\\pi\\), \\(q=2k_F\\)) reverses it. The transport rate weights each jump by \\(1-\\cos\\theta=q^2/2k_F^2\\).", "eqs": [{"lab": "1.3", "tex": "\\frac{1}{\\tau} \\propto \\int P(\\theta)(1-\\cos \\theta) \\mathrm{dS}", "href": null, "map": "../study/eq-1-3.html", "verdict": "matches"}], "sec": "sec-1-2", "at": [470, 340], "secLabel": "1.2"}, {"id": "q3", "layer": "weights", "title": "The window 0 to 2k_F and the weight q³", "text": "Summed over the sphere, \\(1-\\cos\\theta\\) and the area element give the measure \\(q^3\\,\\mathrm dq\\) from 0 to \\(2k_F\\): the transport window. What happens near \\(2k_F\\) weighs most; what lies beyond \\(2k_F\\) does not count at all.", "eqs": [{"lab": "5.203", "tex": "\\rho_{\\mathrm{c}}=C c_{\\mathrm{A}} c_{\\mathrm{B}} \\sum_{i} c_{i} \\alpha_{i} Y_{i}", "href": null}], "sec": "sec-5-1", "at": [330, 452], "secLabel": "5.1"}, {"id": "debye", "layer": "phonons", "title": "The phonons that are there", "text": "Phonon wavevectors fill a Debye sphere of radius \\(q_D\\); at temperature \\(T\\) only those up to about \\(q_DT/\\Theta_D\\) are excited. At low \\(T\\) they are short, the jumps small-angled, the weight \\(q^2\\) small: hence \\(T^5\\). Appendix D, (A.19)–(A.21).", "eqs": [{"lab": "A.20", "tex": "\\zeta=\\frac{\\hbar \\omega_{\\mathrm{Q}}}{k_{\\mathrm{B}} T}=\\frac{q \\Theta_{\\mathrm{D}}}{q_{\\mathrm{D}} T} ", "href": null, "map": "../study/eq-a-20.html"}, {"lab": "A.21", "note": "as printed; its upper limit is half what (A.19) and (A.20) give", "tex": "\\rho=C \\frac{2 \\hbar^{2} q_{\\mathrm{D}}^{6} T^{5}}{M k_{\\mathrm{B}} \\Theta_{\\mathrm{D}}^{6}} \\overline{\\bar{w}(\\mathbf{q})^{2}} \\int_{0}^{k_{\\mathrm{F}} \\Theta_{\\mathrm{D}} / q_{\\mathrm{D}} T} \\frac{\\zeta^{4} \\mathbf{d} \\zeta}{\\exp \\zeta-1} ", "href": null, "map": "../study/eq-a-21.html", "verdict": "book"}], "sec": "sec-5-6", "at": [840, 225], "secLabel": "5.6"}, {"id": "diffuse", "layer": "disorder", "title": "Diffuse scattering of short-range order", "text": "Order makes the scattered intensity peak at particular \\(\\mathbf q\\). Only peaks inside the window \\(0<q<2k_F\\) change \\(\\rho\\); whether \\(\\rho\\) rises or falls with order depends on where they fall against \\(2k_F\\) (§5.2, §5.7.3).", "eqs": [{"lab": "5.20", "tex": "\\rho=C\\,c_Ac_B\\int_0^{2k_F}\\sum_i c_i\\alpha_i\\,\\frac{\\sin qr_i}{qr_i}\\,|\\langle\\mathbf k+\\mathbf q|w^{\\mathrm d}|\\mathbf k\\rangle|^2\\,q^3\\,\\mathrm dq", "why": "written here: the transcription of (5.20) carries garbled brackets", "href": null, "verdict": "delimiters"}], "sec": "sec-5-2", "at": [215, 452], "secLabel": "5.2"}, {"id": "formfactor", "layer": "disorder", "title": "The form factor", "text": "How strongly one ion scatters, as a function of \\(q\\): a pseudopotential, small near \\(2k_F\\) in simple metals. Multiplied by \\(q^3\\) it makes the result very sensitive to the details there (§4.2, §5.6).", "sec": "sec-4-2", "at": [80, 470], "secLabel": "4.2"}], "short": "Momentum space"}, {"id": "rhoT", "title": "A resistivity curve, read like a map", "lead": "A schematic \\(\\rho(T)\\), not data: every stretch of the curve is a mechanism of the book. Switch the mechanisms on one by one and see which part of the curve each one owns.", "layers": [{"id": "base", "name": "Impurities and phonons", "color": "--accent", "about": "The simple metal: a residual plateau, then T⁵, then linear in T."}, {"id": "magnetic", "name": "Magnetism", "color": "--gas", "about": "Spin disorder: falls as the moments order; an anomaly at the critical point."}, {"id": "high", "name": "High resistivity", "color": "--crit", "about": "When the mean free path nears the spacing: saturation, and the small or negative slopes of Mooij."}, {"id": "rules", "name": "Rules of addition", "color": "--meta", "about": "How the mechanisms add: Matthiessen shifts the curve; a change of shape is a deviation."}], "spots": [{"id": "residual", "layer": "base", "title": "The residual resistivity ρ₀", "text": "At \\(T\\to0\\) the vibrations are gone and what remains is the scattering by impurities and defects: temperature independent, a fingerprint of purity and of the alloy's state.", "eqs": [{"lab": "1.7", "tex": "\\rho_{\\mathrm{tot}}(T)=\\rho_{0}+\\rho_{\\mathrm{h}}(T)", "href": null, "map": "../study/eq-1-7.html"}], "sec": "sec-1-5", "at": [60, 520], "secLabel": "1.5"}, {"id": "t5", "layer": "base", "title": "Low temperature: T⁵", "text": "Far below \\(\\Theta_D\\) only long-wavelength phonons are excited, and they scatter through small angles: \\(\\rho_p\\propto T^5\\) (Bloch–Grüneisen). The exponent is approached gradually, never reached abruptly.", "eqs": [{"lab": "A.21", "note": "as printed; see the ledger", "tex": "\\rho=C \\frac{2 \\hbar^{2} q_{\\mathrm{D}}^{6} T^{5}}{M k_{\\mathrm{B}} \\Theta_{\\mathrm{D}}^{6}} \\overline{\\bar{w}(\\mathbf{q})^{2}} \\int_{0}^{k_{\\mathrm{F}} \\Theta_{\\mathrm{D}} / q_{\\mathrm{D}} T} \\frac{\\zeta^{4} \\mathbf{d} \\zeta}{\\exp \\zeta-1} ", "href": null, "map": "../study/eq-a-21.html", "verdict": "book"}], "sec": "sec-5-6", "at": [150, 470], "secLabel": "5.6"}, {"id": "linear", "layer": "base", "title": "High temperature: linear", "text": "Above \\(\\Theta_D\\) every mode is occupied in proportion to \\(T\\): \\(\\rho_p\\propto T\\). Most metals at room temperature sit here.", "sec": "sec-5-6", "at": [730, 455], "secLabel": "5.6"}, {"id": "spin", "layer": "magnetic", "title": "Spin-disorder resistivity", "text": "Below the ordering temperature the moments align and their scattering falls as \\(\\langle\\mathbf S\\rangle^2\\) grows; above it, it saturates at \\(\\rho_\\infty\\propto S(S+1)\\).", "eqs": [{"lab": "7.1", "tex": "\\rho_{\\mathrm{m}}=\\rho_{\\infty}\\left[1-\\frac{\\langle\\mathbf{S}\\rangle^{2}}{S(S+1)}\\right]", "href": null}, {"lab": "7.2", "tex": "\\rho_{\\infty}=\\text { const. } S(S+1)", "href": null}], "sec": "sec-7-1", "at": [830, 250], "secLabel": "7.1"}, {"id": "critical", "layer": "magnetic", "title": "The critical point", "text": "At a magnetic (or order–disorder) transition \\(\\mathrm d\\rho/\\mathrm dT\\) shows an anomaly that follows the critical exponents (§8.1). In Cr the spin-density wave gives a hump near its Néel temperature, with hysteresis.", "eqs": [{"lab": "8.17", "tex": "\\frac{1}{\\rho} \\frac{\\mathrm{~d} \\rho}{\\mathrm{~d} T}=-\\frac{1}{n_{\\mathrm{eff}}} \\frac{\\partial n_{\\mathrm{eff}}}{\\partial T}-\\frac{1}{\\tau^{-1}} \\frac{\\partial \\tau^{-1}}{\\partial T}", "href": null}], "sec": "sec-8-1", "at": [520, 200], "secLabel": "8.1"}, {"id": "sat", "layer": "high", "title": "Saturation", "text": "When the mean free path nears the interatomic spacing, \\(\\rho\\) bends over towards a limit: the book's picture is a shunt \\(\\rho_{\\max}\\) in parallel with the ordinary resistivity (§8.2.2).", "sec": "sec-8-2", "at": [900, 330], "secLabel": "8.2"}, {"id": "mooij", "layer": "high", "title": "Negative slope (Mooij)", "text": "Above about 150 μΩ cm the temperature coefficient is often small or negative (Mooij 1973). Several mechanisms can give a negative slope; the curve alone does not tell which (§8.2).", "sec": "sec-8-2", "at": [880, 50], "secLabel": "8.2"}, {"id": "matth", "layer": "rules", "title": "Matthiessen: curves shift, not bend", "text": "Add impurities and, if Matthiessen holds, the whole curve moves up by \\(\\rho_0\\) without changing shape. A change of shape is a deviation (DMR): the mechanisms are not independent, or \\(\\tau\\) is anisotropic.", "eqs": [{"lab": "1.7", "tex": "\\rho_{\\mathrm{tot}}(T)=\\rho_{0}+\\rho_{\\mathrm{h}}(T)", "href": null, "map": "../study/eq-1-7.html"}, {"lab": "1.9", "tex": "\\rho_{\\mathrm{tot}}(T)=\\rho_{0}+\\rho_{\\mathrm{p}}(T)+\\rho_{\\mathrm{m}}(T)", "href": null, "map": "../study/eq-1-9.html"}], "sec": "sec-1-5", "at": [255, 380], "secLabel": "1.5"}], "short": "A ρ(T) curve"}, {"id": "bridge", "title": "From the resistivity to the emission", "lead": "The road from the book to infrared measurements. Copper boxes are the book; slate boxes are the bridge, physics the book does not contain; the dashed exits are where the road is not yet paved.", "layers": [{"id": "book", "name": "The book", "color": "--accent", "about": "What the book gives: the resistivity and, through (1.5), the relaxation time."}, {"id": "bridge", "name": "The bridge", "color": "--gas", "about": "What optics adds: the plasma frequency, Drude at the frequency of light, Fresnel, Kirchhoff."}, {"id": "gaps", "name": "Gaps", "color": "--crit", "about": "Where the road is not yet paved: non-locality, interband absorption, the surface, a frequency-dependent τ."}], "spots": [{"id": "b-rho", "layer": "book", "title": "ρ: the book's quantity", "text": "The resistivity, measured or computed from the mechanisms: the sum of contributions (Matthiessen), a function of temperature, composition and order.", "eqs": [{"lab": "1.1", "tex": "\\begin{aligned}\n\\rho & =\\frac{v a}{i l} \\\\\n& =\\frac{r a}{l},\n\\end{aligned}", "href": null, "map": "../study/eq-1-1.html", "verdict": "matches"}, {"lab": "1.9", "tex": "\\rho_{\\mathrm{tot}}(T)=\\rho_{0}+\\rho_{\\mathrm{p}}(T)+\\rho_{\\mathrm{m}}(T)", "href": null, "map": "../study/eq-1-9.html"}], "sec": "sec-1-1", "at": [22, 166], "secLabel": "1.1"}, {"id": "b-tau", "layer": "book", "title": "τ: the relaxation time", "text": "With the electron density, \\(\\rho\\) gives the transport relaxation time. One time for all the scattering together: a free-electron, isotropic simplification.", "eqs": [{"lab": "1.5", "tex": "\\rho=\\frac{m}{n e^{2} \\tau}", "href": null, "map": "../study/eq-1-5.html"}], "sec": "sec-1-2", "at": [222, 166], "secLabel": "1.2"}, {"id": "b-wp", "layer": "bridge", "title": "ω_p: the plasma frequency", "text": "Not in the book. \\(\\omega_p^2=ne^2/\\varepsilon_0m\\): the electrons' spectral weight. The resistivity fixes only \\(\\omega_p^2\\tau\\); \\(\\omega_p\\) must come from optics or band structure.", "outside": true, "at": [222, 346]}, {"id": "b-sigma", "layer": "bridge", "title": "σ(ω): Drude", "text": "Not in the book. \\(\\sigma(\\omega)=\\sigma_0/(1-i\\omega\\tau)\\): the DC conductivity of the book, extended to the frequency of light, with the same \\(\\tau\\) (a local, intraband assumption).", "outside": true, "at": [422, 166]}, {"id": "b-eps", "layer": "bridge", "title": "ε(ω), N = n + iκ", "text": "Not in the book. \\(\\varepsilon(\\omega)=\\varepsilon_\\infty+i\\sigma(\\omega)/\\varepsilon_0\\omega\\), \\(N=\\sqrt\\varepsilon\\). \\(\\varepsilon_\\infty\\) stands for everything that is not the free electrons.", "outside": true, "at": [622, 166]}, {"id": "b-r", "layer": "bridge", "title": "R and ε_n = 1 − R", "text": "Not in the book. Fresnel at normal incidence \\(R=|(N-1)/(N+1)|^2\\); an opaque, smooth body emits \\(\\varepsilon_n=1-R\\) (Kirchhoff). Hagen–Rubens is its slow-collision limit.", "outside": true, "at": [822, 166]}, {"id": "g-interband", "layer": "gaps", "title": "Interband absorption", "text": "The d bands of transition metals absorb in the infrared; Drude alone misses it. Chapter 6 gives band positions, not optical strengths (G-bridge-interband).", "at": [622, 346]}, {"id": "g-nonlocal", "layer": "gaps", "title": "Non-local response", "text": "When the electron's effective path reaches the field depth, \\(\\sigma\\) at one point depends on the field elsewhere (anomalous skin effect). Its correction can raise or lower the emission, depending on the surface (G-bridge-ase).", "at": [422, 346]}, {"id": "g-surface", "layer": "gaps", "title": "The surface", "text": "Oxide, roughness, a discontinuous scale: the emission sees them first. Effective-medium and scattering models must not count the same roughness twice .", "at": [822, 346]}, {"id": "g-tauw", "layer": "gaps", "title": "τ depends on ω", "text": "The DC \\(\\tau\\) need not hold at infrared frequencies; an extended Drude analysis is warranted only if the residuals demand it (G-bridge-tau-omega).", "at": [222, 506]}], "short": "To the emission"}]};
+LAB.lang = 'en';
+</script>
+<script>
+/* The atlas engine. A plate registers itself with ATLAS.plate(id, draw); draw(A) returns the plate's SVG, built with
+   the helpers in A. The content (titles, layers, hotspots, cards) comes from plates.yml through D. */
+const $ = id => document.getElementById(id), svg = $('fig'), P = window.PHYS;
+let cur = 0, pinned = null;
+const off = {};                      // plate id -> Set of hidden layers
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const col = c => `var(${c})`;
+const T = (x, y, tex, o = {}) => LAB.tl(x, y, tex, Object.assign({ size: 17, color: 'var(--ink)' }, o));
+const W = (x, y, s, o = {}) => `<text class="nm" x="${x}" y="${y}" text-anchor="${o.anchor || 'start'}" style="font:${o.weight || 500} ${o.size || 13}px var(--sans);fill:${o.color || 'var(--muted)'}">${s}</text>`;
+let PL, SP;                          // the current plate and its spots by id
+const H = (id, inner) => { const s = SP[id]; if (!s) throw new Error('no spot ' + id); return `<g data-h="${id}" data-l="${s.layer}">${inner}</g>`; };
+const arrow = (x1, y1, x2, y2, c, w = 2, dash = '') => { const a = Math.atan2(y2 - y1, x2 - x1), h = 9 + w * 1.5;
+  return `<line x1="${x1}" y1="${y1}" x2="${x2 - Math.cos(a) * h * 0.8}" y2="${y2 - Math.sin(a) * h * 0.8}" stroke="${c}" stroke-width="${w}" ${dash ? `stroke-dasharray="${dash}"` : ''}/>`
+    + `<path d="M${x2},${y2} L${x2 - h * Math.cos(a - 0.38)},${y2 - h * Math.sin(a - 0.38)} L${x2 - h * Math.cos(a + 0.38)},${y2 - h * Math.sin(a + 0.38)}Z" fill="${c}"/>`; };
+const wave = (x1, y1, x2, y2, amp, k) => { const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L; let d = '';
+  for (let s = 0; s <= L; s += 3) { const o = amp * Math.sin(s * k); d += (s ? 'L' : 'M') + (x1 + ux * s - uy * o).toFixed(1) + ',' + (y1 + uy * s + ux * o).toFixed(1); } return d; };
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, reseed = s => { seed = s; };
+
+const DRAW = {};
+window.ATLAS = { plate: (id, fn) => { DRAW[id] = () => fn(A); }, start: () => start() };
+const A = { T, W, H, arrow, wave, rnd, reseed, P };
+
+/* ------------------------------------------------------------------ engine */
+function layerOf(id) { return PL.layers.find(l => l.id === id); }
+function render() {
+  PL = D.plates[cur]; SP = Object.fromEntries(PL.spots.map((s, i) => [s.id, Object.assign(s, { n: i + 1 })]));
+  off[PL.id] = off[PL.id] || new Set();
+  $('plates').innerHTML = D.plates.map((p, i) => `<button type="button" aria-pressed="${i === cur}" data-i="${i}"><span class="no">${i + 1}</span>${esc(p.short)}</button>`).join('');
+  $('ptitle').textContent = PL.title; $('pno').textContent = `plate ${cur + 1} of ${D.plates.length}`;
+  $('plead').innerHTML = LAB.md(PL.lead);
+  $('layers').innerHTML = '<span class="lbl">Layers</span>' + PL.layers.map(l => `<button type="button" data-layer="${l.id}" aria-pressed="${!off[PL.id].has(l.id)}" title="${esc(LAB.plain(l.about || ''))}" style="color:${col(l.color)}"><i></i><span style="color:var(--ink)">${esc(l.name)}</span></button>`).join('')
+    + '<button type="button" class="all" data-all="1">all</button><button type="button" class="all" data-all="0">one by one</button><button type="button" class="all present" data-present="1" title="The plate as a slide: one layer at a time; ← → or space; Esc to end">▶ present</button>';
+  svg.innerHTML = DRAW[PL.id]();
+  svg.setAttribute('aria-label', PL.title);
+  // callouts with leaders to the centre of each hotspot's drawing
+  let co = '';
+  PL.spots.forEach(sp => {
+    const g = svg.querySelector(`[data-h="${sp.id}"]`); if (!g || !sp.at) return;
+    const [x, y] = sp.at, c = col(layerOf(sp.layer).color);
+    let [tx0, ty0] = sp.to || nearest(g, x, y), d = Math.hypot(tx0 - x, ty0 - y);
+    co += `<g data-h="${sp.id}" data-l="${sp.layer}" class="callout">` + (d > 30 ? `<line class="leader" x1="${x}" y1="${y}" x2="${tx0}" y2="${ty0}" stroke="${c}"/>` : '')
+      + `<circle cx="${x}" cy="${y}" r="14" stroke="${c}"/><text x="${x}" y="${y}" style="fill:${c}">${sp.n}</text></g>`;
+  });
+  svg.insertAdjacentHTML('beforeend', co);
+  applyLayers(); key(); hide(true);
+  location.hash = PL.id;
+}
+/* the point of a hotspot's drawing nearest to its callout (never inside a TeX label) */
+function nearest(g, x, y) {
+  let best = null, bd = Infinity;
+  svg.querySelectorAll(`[data-h="${g.dataset.h}"]:not(.callout) :is(path,line,polyline,polygon,circle,ellipse,rect)`).forEach(el => {
+    if (el.ownerSVGElement !== svg || !el.getTotalLength) return;
+    let L = 0; try { L = el.getTotalLength(); } catch (e) { return; }
+    for (let i = 0; i <= 40; i++) { const pt = el.getPointAtLength(L * i / 40), dd = Math.hypot(pt.x - x, pt.y - y); if (dd < bd) { bd = dd; best = [pt.x, pt.y]; } }
+  });
+  if (best) return best;
+  const b = g.getBBox(); return [Math.min(Math.max(x, b.x), b.x + b.width), Math.min(Math.max(y, b.y), b.y + b.height)];   // nearest edge of a TeX-only hotspot
+}
+function applyLayers() {
+  const o = off[PL.id];
+  svg.querySelectorAll('[data-l]').forEach(e => e.style.display = o.has(e.dataset.l) ? 'none' : '');
+  $('layers').querySelectorAll('[data-layer]').forEach(b => b.setAttribute('aria-pressed', !o.has(b.dataset.layer)));
+  key();
+}
+function key() {
+  const o = off[PL.id];
+  $('key').innerHTML = PL.layers.filter(l => !o.has(l.id)).map(l => `<h4 style="color:${col(l.color)}">${esc(l.name)}</h4>`
+    + PL.spots.filter(s => s.layer === l.id).map(s => `<button type="button" data-k="${s.id}"><b style="color:${col(l.color)}">${s.n}</b><span>${LAB.md(esc(s.title).replace(/\\\\/g, '\\'))}</span></button>`).join('')).join('');
+}
+function cardHTML(sp) {
+  const l = layerOf(sp.layer), c = col(l.color);
+  const eqs = (sp.eqs || []).map(e => `<div class="eq"><div class="m">${e.tex ? LAB.mx(e.tex) : '<i>missing</i>'}</div><div class="l">${e.href ? `<a href="${e.href}" target="_blank" rel="noopener">(${esc(e.lab)}) in the book</a>` : `(${esc(e.lab)}) of the book`}`
+    + (e.crop ? ` · <a href="${e.crop}" target="_blank" rel="noopener">the scan</a>` : '') + (e.map ? ` · <a href="${e.map}">study it</a>` : '') + (e.verdict ? ` · ledger: ${esc(e.verdict)}` : '') + (e.note ? ` · ${esc(e.note)}` : '') + (e.why ? ` · ${esc(e.why)}` : '') + `</div></div>`).join('');
+  const see = sp.see ? (() => { const [pid, sid] = sp.see.split('/'), p = D.plates.find(x => x.id === pid), t = p && p.spots.find(x => x.id === sid); return t ? ` · see also <a href="#" data-see="${sp.see}">${esc(p.short)}: ${esc(t.title)}</a>` : ''; })() : '';
+  return `<h3><span class="n" style="background:${c}">${sp.n}</span>${LAB.md(esc(sp.title))}<span class="chipl" style="color:${c}">${esc(l.name)}</span></h3>`
+    + (sp.outside ? '<div class="out">OUTSIDE THE BOOK</div>' : '') + `<p>${LAB.md(sp.text)}</p>` + (eqs ? `<div class="eqs">${eqs}</div>` : '')
+    + `<div class="meta">${sp.secHref ? `<a href="${sp.secHref}" target="_blank" rel="noopener">§${esc(sp.secLabel)} in the book</a>` : sp.secLabel ? `§${esc(sp.secLabel)} of the book` : ''}${see}</div>`;
+}
+const narrow = () => window.innerWidth < 700;
+function show(id, ev, pin) {
+  const sp = SP[id]; if (!sp) return;
+  svg.classList.add('focus'); svg.querySelectorAll('[data-h]').forEach(e => e.classList.toggle('on', e.dataset.h === id));
+  const html = cardHTML(sp), c = col(layerOf(sp.layer).color);
+  if (narrow() || !ev) { const cd = $('card'); cd.innerHTML = html; cd.style.borderLeftColor = c; cd.style.display = 'block'; $('tip').style.display = 'none'; if (pin && narrow()) cd.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  else {
+    const t = $('tip'), st = $('stage').getBoundingClientRect(); t.innerHTML = html; t.style.borderLeftColor = c; t.style.display = 'block'; t.classList.toggle('pinned', !!pin);
+    const w = t.offsetWidth, h = t.offsetHeight; let x = ev.clientX - st.left + 18, y = ev.clientY - st.top + 18;
+    if (x + w > st.width - 6) x = Math.max(6, ev.clientX - st.left - w - 18); if (y + h > st.height - 6) y = Math.max(6, st.height - h - 6);
+    t.style.left = x + 'px'; t.style.top = y + 'px'; $('card').style.display = 'none';
+  }
+}
+function hide(force) {
+  if (pinned && !force) return;
+  if (force) pinned = null;
+  svg.classList.remove('focus'); svg.querySelectorAll('.on').forEach(e => e.classList.remove('on'));
+  $('tip').style.display = 'none'; if (force) $('card').style.display = 'none';
+}
+svg.addEventListener('pointerover', e => { const g = e.target.closest('[data-h]'); if (!g || pinned || e.pointerType === 'touch') return; show(g.dataset.h, e, false); });
+svg.addEventListener('pointermove', e => { const g = e.target.closest('[data-h]'); if (!g || pinned || e.pointerType === 'touch') return; show(g.dataset.h, e, false); });
+svg.addEventListener('pointerout', e => { if (!pinned && !e.relatedTarget?.closest?.('[data-h]')) hide(); });
+svg.addEventListener('click', e => { const g = e.target.closest('[data-h]'); if (!g) { hide(true); return; } if (pinned === g.dataset.h) { hide(true); return; } pinned = g.dataset.h; show(pinned, narrow() ? null : e, true); });
+$('key').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; pinned = b.dataset.k; show(pinned, null, true); $('card').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+$('key').addEventListener('pointerover', e => { const b = e.target.closest('[data-k]'); if (!b || pinned) return; svg.classList.add('focus'); svg.querySelectorAll('[data-h]').forEach(x => x.classList.toggle('on', x.dataset.h === b.dataset.k)); });
+$('key').addEventListener('pointerout', () => { if (!pinned) hide(); });
+document.addEventListener('click', e => { const a = e.target.closest('[data-see]'); if (!a) return; e.preventDefault(); const [pid, sid] = a.dataset.see.split('/'); cur = D.plates.findIndex(p => p.id === pid); render(); pinned = sid; show(sid, null, true); });
+$('layers').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const o = off[PL.id];
+  if (b.dataset.present) { present(true); return; }
+  if (b.dataset.all === '1') o.clear(); else if (b.dataset.all === '0') PL.layers.slice(1).forEach(l => o.add(l.id)), o.delete(PL.layers[0].id);
+  else if (o.has(b.dataset.layer)) o.delete(b.dataset.layer); else o.add(b.dataset.layer);
+  hide(true); applyLayers();
+});
+$('plates').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { cur = +b.dataset.i; render(); } });
+$('prev').onclick = () => { cur = (cur + D.plates.length - 1) % D.plates.length; render(); };
+$('next').onclick = () => { cur = (cur + 1) % D.plates.length; render(); };
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (pres) { if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); presentMove(1); } else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); presentMove(-1); } else if (e.key === 'Escape') present(false); return; }
+  if (e.key === 'ArrowRight') $('next').click(); if (e.key === 'ArrowLeft') $('prev').click(); if (e.key === 'Escape') hide(true);
+});
+const h0 = location.hash.slice(1); cur = Math.max(0, D.plates.findIndex(p => p.id === h0));
+window.addEventListener('hashchange', () => { const i = D.plates.findIndex(p => p.id === location.hash.slice(1)); if (i >= 0 && i !== cur) { cur = i; render(); } });
+function texts() { document.querySelectorAll('[data-md]').forEach(el => { el.dataset.src = el.dataset.src || el.innerHTML; el.innerHTML = LAB.md(el.dataset.src); }); }
+let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (pinned) show(pinned, null, true); }, 150); });
+function start() {
+  const missing = D.plates.filter(p => !DRAW[p.id]).map(p => p.id);
+  if (missing.length) throw new Error('atlas: no drawing for plate ' + missing.join(', '));
+  LAB.onTex(() => { texts(); render(); });
+  render();
+}
+
+/* ---------------------------------------------------------------- present: the plates as slides, a layer at a time */
+let pres = null;                       // null, or { step } : the first `step` layers are on
+function presentStep() {
+  const n = PL.layers.length, o = off[PL.id];
+  o.clear(); PL.layers.forEach((l, i) => { if (i >= pres.step) o.add(l.id); });
+  applyLayers(); hide(true);
+  const l = PL.layers[pres.step - 1];
+  $('pbar').innerHTML = `<b>${cur + 1} · ${esc(PL.title)}</b><span class="pl" style="color:${col(l.color)}">layer ${pres.step} of ${n} · ${esc(l.name)}</span>`
+    + `<span class="pa">${LAB.md(l.about || '')}</span><span class="pk"><button type="button" data-p="-1" aria-label="back">‹</button><button type="button" data-p="1" aria-label="forward">›</button><button type="button" data-p="0" aria-label="end the presentation">✕</button></span>`;
+}
+function present(on) {
+  document.body.classList.toggle('presenting', on);
+  if (on) { pres = { step: 1 }; presentStep(); document.documentElement.requestFullscreen?.().catch(() => {}); }
+  else { pres = null; off[PL.id].clear(); applyLayers(); if (document.fullscreenElement) document.exitFullscreen?.(); }
+}
+function presentMove(d) {
+  const n = PL.layers.length;
+  if (d > 0 && pres.step < n) pres.step++;
+  else if (d > 0) { cur = (cur + 1) % D.plates.length; render(); pres.step = 1; }
+  else if (pres.step > 1) pres.step--;
+  else { cur = (cur + D.plates.length - 1) % D.plates.length; render(); pres.step = PL.layers.length; }
+  presentStep();
+}
+$('pbar').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; const d = +b.dataset.p; if (d) presentMove(d); else present(false); });
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && pres) present(false); });
+
+/* ---------------------------------------------------------------- self-audit of the current plate (used by the checks) */
+window.ATLAS.audit = () => {
+  const out = [], vb = svg.viewBox.baseVal, calls = [];
+  PL.spots.forEach(sp => {
+    if (!svg.querySelector(`[data-h="${sp.id}"]:not(.callout)`)) out.push(`${PL.id}/${sp.id}: not drawn`);
+    if (!sp.at) { out.push(`${PL.id}/${sp.id}: no callout position`); return; }
+    const [x, y] = sp.at;
+    if (x < 12 || y < 12 || x > vb.width - 12 || y > vb.height - 12) out.push(`${PL.id}/${sp.id}: callout outside the frame`);
+    calls.push([sp.id, x, y]);
+  });
+  calls.forEach((a, i) => calls.slice(i + 1).forEach(b => { if (Math.hypot(a[1] - b[1], a[2] - b[2]) < 30) out.push(`${PL.id}: callouts ${a[0]} and ${b[0]} overlap`); }));
+  PL.layers.forEach(l => { if (!PL.spots.some(s => s.layer === l.id)) out.push(`${PL.id}: layer ${l.id} has no hotspot`); });
+  PL.spots.forEach(s => { if (!PL.layers.some(l => l.id === s.layer)) out.push(`${PL.id}/${s.id}: unknown layer ${s.layer}`); });
+  return out;
+};
+
+
+/* Atlas plate · the metal
+   Draws in a 1000 × 660 frame. Every hotspot of plates.yml (id 'metal') is drawn with H(id, svg);
+   helpers: T (TeX label), W (word), H (hotspot), arrow, wave, rnd/reseed (repeatable noise), P (the physics). */
+ATLAS.plate('metal', A => {
+  const { T, W, H, arrow, wave, rnd, reseed, P } = A;
+  reseed(7);
+  let s = `<defs><clipPath id="zc"><circle cx="800" cy="300" r="196"/></clipPath><clipPath id="bulk"><rect x="0" y="96" width="600" height="424"/></clipPath>
+    <linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--meta)" stop-opacity=".42"/><stop offset="1" stop-color="var(--meta)" stop-opacity="0"/></linearGradient></defs>`;
+  s += `<rect x="0" y="0" width="600" height="96" fill="var(--surface-2)"/>` + W(590, 20, 'vacuum or gas', { anchor: 'end', size: 12 });
+  s += `<rect x="0" y="96" width="600" height="424" fill="var(--surface)"/>`;
+  // grains
+  const gb = 'M0,250 L120,230 L210,300 L180,420 L0,440 M120,230 L170,96 M210,300 L340,260 L380,96 M340,260 L430,340 L600,300 M430,340 L400,520 M180,420 L260,520 M600,170 L470,200 L380,96 M470,200 L430,340';
+  s += H('grains', `<path d="${gb}" stroke="var(--gas)" stroke-width="2.2" fill="none" clip-path="url(#bulk)"/>` + W(20, 512, 'grains', { color: 'var(--gas)' }));
+  // precipitates
+  let pr = '';
+  [[260, 380, 16, 10], [300, 420, 11, 8], [350, 380, 9, 7], [520, 410, 14, 9], [480, 460, 10, 6], [90, 330, 12, 8], [140, 360, 8, 6], [540, 240, 10, 7], [250, 180, 9, 7]]
+    .forEach(([x, y, a, b]) => pr += `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="var(--gas)" opacity=".85"/>`);
+  s += H('precip', pr + W(358, 448, 'precipitates', { color: 'var(--gas)' }));
+  // oxide islands
+  let ox = ''; [[380, 30], [430, 22], [468, 40], [530, 26]].forEach(([x, w]) => ox += `<path d="M${x},96 q${w * 0.2},-${14 + w / 4} ${w / 2},-${12 + w / 5} t${w / 2},${12 + w / 5}Z" fill="var(--unst)" opacity=".75"/>`);
+  s += H('oxide', ox + W(470, 66, 'oxide scale', { anchor: 'middle', color: 'var(--ink-2)' }));
+  s += `<line x1="0" y1="96" x2="600" y2="96" stroke="var(--ink)" stroke-width="2"/>`;
+  // light
+  s += H('light', `<path d="${wave(70, 0, 200, 92, 7, 0.22)}" stroke="var(--meta)" stroke-width="2.4" fill="none"/>` + arrow(194, 86, 202, 94, 'var(--meta)', 2.4) + T(52, 30, '\\hbar\\omega', { color: 'var(--meta)' }));
+  s += H('hr', `<path d="${wave(250, 94, 360, 6, 5, 0.22)}" stroke="var(--meta)" stroke-width="2" stroke-dasharray="5 3" fill="none"/>` + arrow(356, 12, 362, 4, 'var(--meta)', 2) + T(372, 26, '\\varepsilon_{\\mathrm n}=1-R', { color: 'var(--meta)', size: 15 }));
+  s += H('depth', `<rect x="0" y="97" width="600" height="70" fill="url(#dg)"/>` + `<line x1="30" y1="100" x2="30" y2="164" stroke="var(--meta)" stroke-width="1.6"/><line x1="24" y1="164" x2="36" y2="164" stroke="var(--meta)" stroke-width="1.6"/>` + T(40, 140, '\\delta', { color: 'var(--meta)' }));
+  // magnifier
+  s += `<circle cx="300" cy="300" r="40" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/><line x1="320" y1="265" x2="726" y2="117" stroke="var(--line)" stroke-width="1.2"/><line x1="320" y1="335" x2="726" y2="483" stroke="var(--line)" stroke-width="1.2"/>`;
+  // the zoom: atoms
+  const a = 36, cx = 800, cy = 300, inside = (x, y) => Math.hypot(x - cx, y - cy) < 190;
+  let lat = '', sro = '', mag = '', ph = '';
+  const site = [];
+  for (let j = -6; j <= 6; j++) for (let i = -6; i <= 6; i++) { const x = cx + i * a + (j % 2 ? a / 2 : 0), y = cy + j * a * 0.87; if (inside(x, y)) site.push([x, y, i, j]); }
+  const isSRO = (x, y) => Math.hypot(x - 880, y - 400) < 70, isVac = (x, y) => Math.hypot(x - 668, y - 432) < 12, isSol = (x, y) => Math.hypot(x - 700, y - 300) < 12;
+  const phonRow = (x, y) => Math.abs(y - (cy + 2 * a * 0.87)) < 4;
+  site.forEach(([x, y, i, j]) => {
+    if (isVac(x, y) || isSol(x, y)) return;
+    let X = x, Y = y;
+    if (phonRow(x, y)) { Y += 7 * Math.sin((x - 600) / 46); }
+    if (isSRO(x, y)) { sro += `<circle cx="${X}" cy="${Y}" r="11" fill="${(i + j) % 2 ? 'var(--liq)' : 'var(--gas)'}"/>`; return; }
+    const B = rnd() < 0.5;
+    const c = `<circle cx="${X}" cy="${Y}" r="11" fill="${B ? 'var(--gas)' : 'var(--liq)'}" opacity=".9"/>`;
+    if (phonRow(x, y)) ph += c; else lat += c;
+    if (y < 230 && x < 820 && rnd() < 0.7) { const ang = rnd() * 6.28; mag += arrow(X - 9 * Math.cos(ang), Y - 9 * Math.sin(ang), X + 13 * Math.cos(ang), Y + 13 * Math.sin(ang), 'var(--crit)', 2); }
+  });
+  s += `<g clip-path="url(#zc)">`;
+  s += `<circle cx="800" cy="300" r="196" fill="var(--surface)"/>`;
+  s += H('lattice', lat);
+  s += H('sro', sro + `<circle cx="880" cy="400" r="74" fill="none" stroke="var(--gas)" stroke-width="1.5" stroke-dasharray="2 3"/>`);
+  s += H('solute', `<circle cx="700" cy="300" r="14" fill="var(--meta)" stroke="var(--ink)" stroke-width="1.2"/>`);
+  s += H('vacancy', `<circle cx="668" cy="432" r="11" fill="none" stroke="var(--ink-2)" stroke-width="1.6" stroke-dasharray="3 3"/>`);
+  s += H('phonon', ph + `<path d="${(() => { let d = ''; for (let x = 604; x <= 996; x += 4) d += (x > 604 ? 'L' : 'M') + x + ',' + (cy + 2 * a * 0.87 + 7 * Math.sin((x - 600) / 46)).toFixed(1); return d; })()}" stroke="var(--crit)" stroke-width="1.6" fill="none" opacity=".8"/>`);
+  s += H('magnetic', mag);
+  s += H('sroscat', `<circle cx="880" cy="400" r="84" fill="none" stroke="var(--crit)" stroke-width="2" stroke-dasharray="7 5"/>`);
+  // the electron and its path
+  const pth = [[640, 360], [742, 260], [846, 330], [810, 190], [930, 250], [975, 175]];
+  s += H('mfp', `<polyline points="${pth.map(p => p.join(',')).join(' ')}" fill="none" stroke="var(--accent)" stroke-width="3"/>`
+    + arrow(940, 236, 975, 175, 'var(--accent)', 3) + `<line x1="760" y1="285" x2="828" y2="331" stroke="var(--accent)" stroke-width="1.2"/>` + T(772, 330, '\\Lambda', { color: 'var(--accent)' }));
+  s += H('electron', `<circle cx="640" cy="360" r="9" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>` + T(616, 386, 'e^-', { color: 'var(--accent)', size: 15 }));
+  s += H('collision', pth.slice(1, -1).map(([x, y]) => `<path d="M${x - 10},${y} L${x + 10},${y} M${x},${y - 10} L${x},${y + 10} M${x - 7},${y - 7} L${x + 7},${y + 7} M${x - 7},${y + 7} L${x + 7},${y - 7}" stroke="var(--crit)" stroke-width="2.4"/>`).join(''));
+  s += `</g><circle cx="800" cy="300" r="196" fill="none" stroke="var(--ink-2)" stroke-width="2"/>`;
+  s += W(800, 520, 'a few nanometres, magnified', { anchor: 'middle', size: 12 });
+  // equations strip
+  s += `<line x1="0" y1="534" x2="1000" y2="534" stroke="var(--line)"/>`;
+  s += H('matthiessen', T(30, 566, '\\rho=\\rho_0+\\rho_{\\mathrm p}(T)+\\rho_{\\mathrm m}(T)', { size: 18 }));
+  s += H('drude', T(380, 566, '\\rho=\\dfrac{m}{ne^2\\tau}', { size: 18 }));
+  s += H('saturation', `<polyline points="560,556 566,566 572,552 578,564 584,553 590,566 596,555" fill="none" stroke="var(--crit)" stroke-width="2"/>` + T(606, 566, '\\Lambda\\to a_0', { size: 16, color: 'var(--crit)' }));
+  // lengths ladder
+  const lx = v => 40 + (Math.log10(v) + 10) / 6 * 920, ly = 628;
+  let lad = `<line x1="40" y1="${ly}" x2="960" y2="${ly}" stroke="var(--sc)" stroke-width="1.5"/>`;
+  [[1e-10, '0.1\\,\\mathrm{nm}'], [1e-9, '1\\,\\mathrm{nm}'], [1e-8, '10\\,\\mathrm{nm}'], [1e-7, '100\\,\\mathrm{nm}'], [1e-6, '1\\,\\mu\\mathrm m'], [1e-5, '10\\,\\mu\\mathrm m'], [1e-4, '100\\,\\mu\\mathrm m']]
+    .forEach(([v, t]) => lad += `<line x1="${lx(v)}" x2="${lx(v)}" y1="${ly - 4}" y2="${ly + 4}" stroke="var(--sc)"/>` + T(lx(v), ly + 22, t, { size: 12, anchor: 'middle', color: 'var(--muted)' }));
+  [[2e-10, 5e-10, 'a_0'], [1e-9, 1e-7, '\\Lambda'], [5e-10, 3e-9, '\\xi_{\\mathrm{SRO}}'], [2e-8, 1.2e-7, '\\delta'], [2e-6, 2.5e-5, '\\lambda'], [1e-5, 1e-4, '\\text{grains}']]
+    .forEach(([a1, b1, t], k) => { const y = ly - 12 - (k % 2) * 10; lad += `<rect x="${lx(a1)}" y="${y - 4}" width="${lx(b1) - lx(a1)}" height="7" rx="3" fill="var(--sc)" opacity=".55"/>` + T((lx(a1) + lx(b1)) / 2, y - 8, t, { size: 13, anchor: 'middle', color: 'var(--sc)' }); });
+  s += H('scales', lad);
+  return s;
+});
+
+/* Atlas plate · k-space
+   Draws in a 1000 × 660 frame. Every hotspot of plates.yml (id 'kspace') is drawn with H(id, svg);
+   helpers: T (TeX label), W (word), H (hotspot), arrow, wave, rnd/reseed (repeatable noise), P (the physics). */
+ATLAS.plate('kspace', A => {
+  const { T, W, H, arrow, wave, rnd, reseed, P } = A;
+  const cx = 560, cy = 300, kF = 170, hexR = 236;
+  let s = '';
+  const hex = Array.from({ length: 6 }, (_, i) => { const a = Math.PI / 6 + i * Math.PI / 3; return [cx + hexR * Math.cos(a), cy + hexR * Math.sin(a)]; });
+  s += H('zone', `<polygon points="${hex.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="8 5"/>` + W(cx + 150, cy - 222, 'zone boundary', { color: 'var(--accent)' }));
+  s += H('fermi', `<circle cx="${cx}" cy="${cy}" r="${kF}" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.6"/>` + T(cx - 60, cy - kF - 10, 'k_F', { color: 'var(--accent)' }) + `<circle cx="${cx}" cy="${cy}" r="3" fill="var(--ink)"/>`);
+  const ang = d => d * Math.PI / 180, P1 = [cx + kF * Math.cos(ang(200)), cy + kF * Math.sin(ang(200))], P2 = [cx + kF * Math.cos(ang(235)), cy + kF * Math.sin(ang(235))];
+  s += H('jump', arrow(cx, cy, P1[0], P1[1], 'var(--ink-2)', 2) + arrow(cx, cy, P2[0], P2[1], 'var(--ink-2)', 2) + arrow(P1[0], P1[1], P2[0], P2[1], 'var(--crit)', 3)
+    + T(P1[0] - 22, P1[1] + 6, '\\mathbf k', { size: 16 }) + T(P2[0] - 26, P2[1] - 4, "\\mathbf k'", { size: 16 }) + T((P1[0] + P2[0]) / 2 - 30, (P1[1] + P2[1]) / 2 + 2, '\\mathbf q', { color: 'var(--crit)' }));
+  s += H('angle', `<path d="M${cx + 52 * Math.cos(ang(200))},${cy + 52 * Math.sin(ang(200))} A52,52 0 0,1 ${cx + 52 * Math.cos(ang(235))},${cy + 52 * Math.sin(ang(235))}" fill="none" stroke="var(--meta)" stroke-width="3"/>` + T(cx - 70, cy - 22, '\\theta', { color: 'var(--meta)' }));
+  const D1 = [cx + kF * Math.cos(ang(-10)), cy + kF * Math.sin(ang(-10))];
+  s += H('debye', `<circle cx="${D1[0]}" cy="${D1[1]}" r="74" fill="none" stroke="var(--gas)" stroke-width="2" stroke-dasharray="5 4"/><circle cx="${D1[0]}" cy="${D1[1]}" r="26" fill="var(--gas)" opacity=".22" stroke="var(--gas)"/>`
+    + T(D1[0] + 40, D1[1] - 62, 'q_D', { color: 'var(--gas)', size: 15 }) + T(D1[0] - 12, D1[1] + 48, 'q_DT/\\Theta_D', { color: 'var(--gas)', size: 13 }));
+  const U1 = [cx + kF * Math.cos(ang(20)), cy + kF * Math.sin(ang(20))], U2 = [cx + 300, cy + 140], g = [-hexR * Math.sqrt(3), 0];
+  s += H('umklapp', arrow(U1[0], U1[1], U2[0], U2[1], 'var(--crit)', 2.4, '6 4') + arrow(U2[0], U2[1], U2[0] + g[0] * 0.98, U2[1], 'var(--gas)', 2) + T(U2[0] - 180, U2[1] + 22, '\\mathbf g', { color: 'var(--gas)' }) + W(U2[0] + 4, U2[1] + 26, 'outside the zone', { anchor: 'end', size: 12 }));
+  // the window, as a little graph
+  const gx = q => 50 + q / 2 * 300, gy = v => 600 - v * 140;
+  let inset = `<rect x="20" y="430" width="370" height="200" rx="8" fill="var(--surface-2)"/>` + `<line x1="50" y1="600" x2="370" y2="600" stroke="var(--ink-2)"/><line x1="${gx(2)}" y1="455" x2="${gx(2)}" y2="604" stroke="var(--ink-2)" stroke-dasharray="4 3"/>`
+    + T(gx(2), 622, '2k_F', { anchor: 'middle', size: 14 }) + T(52, 622, '0', { size: 14 }) + T(372, 600, 'q', { size: 14 });
+  let q3 = ''; for (let q = 0; q <= 2; q += 0.02) q3 += (q ? 'L' : 'M') + gx(q).toFixed(1) + ',' + gy(q ** 3 / 8).toFixed(1);
+  s += inset + H('q3', `<path d="${q3} L${gx(2)},600 L${gx(0)},600Z" fill="var(--meta)" opacity=".25"/><path d="${q3}" stroke="var(--meta)" stroke-width="2.4" fill="none"/>` + T(gx(1.55), gy(0.62), 'q^3', { color: 'var(--meta)', size: 15 }));
+  let dfs = ''; for (let q = 0; q <= 2.6; q += 0.02) { const v = 0.15 + 0.5 * Math.exp(-(((q - 1.35) / 0.1) ** 2)) + 0.55 * Math.exp(-(((q - 2.35) / 0.08) ** 2)); dfs += (q ? 'L' : 'M') + gx(Math.min(q, 2.6)).toFixed(1) + ',' + gy(v).toFixed(1); }
+  s += H('diffuse', `<path d="${dfs}" stroke="var(--sc)" stroke-width="2.2" fill="none"/>` + W(gx(1.35), gy(0.72), 'counts', { anchor: 'middle', size: 12, color: 'var(--sc)' }) + W(gx(2.35), gy(0.78), 'beyond the window', { anchor: 'middle', size: 12, color: 'var(--sc)' }));
+  let ff = ''; for (let q = 0.05; q <= 2.6; q += 0.02) { const v = 0.55 * (Math.cos(q * 1.25) * 0.9) ** 2; ff += (q > 0.05 ? 'L' : 'M') + gx(q).toFixed(1) + ',' + gy(v).toFixed(1); }
+  s += H('formfactor', `<path d="${ff}" stroke="var(--sc)" stroke-width="1.8" stroke-dasharray="6 4" fill="none"/>` + T(gx(0.25), gy(0.62), '|w(q)|^2', { color: 'var(--sc)', size: 13 }));
+  return s;
+});
+
+/* Atlas plate · ρ(T)
+   Draws in a 1000 × 660 frame. Every hotspot of plates.yml (id 'rhoT') is drawn with H(id, svg);
+   helpers: T (TeX label), W (word), H (hotspot), arrow, wave, rnd/reseed (repeatable noise), P (the physics). */
+ATLAS.plate('rhoT', A => {
+  const { T, W, H, arrow, wave, rnd, reseed, P } = A;
+  const x0 = 90, x1 = 940, y0 = 590, y1 = 40, tx = t => x0 + t * (x1 - x0), ry = r => y0 - r * (y0 - y1);
+  const th = 0.32, bg = t => t <= 0 ? 0 : 0.58 * (t / th) ** 5 * P.intBG(th / t);    // schematic units: Bloch–Grüneisen shape, ≈ 0.45 at the right edge
+  const curve = (f, a = 0.003, b = 1, n = 220) => { let d = ''; for (let i = 0; i <= n; i++) { const t = a + (b - a) * i / n; d += (i ? 'L' : 'M') + tx(t).toFixed(1) + ',' + ry(f(t)).toFixed(1); } return d; };
+  let s = `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" stroke="var(--ink-2)" stroke-width="1.6"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}" stroke="var(--ink-2)" stroke-width="1.6"/>`
+    + T(x1 - 4, y0 + 26, 'T', { anchor: 'end' }) + T(x0 - 14, y1 + 8, '\\rho', { anchor: 'end' }) + W(x1, y0 + 44, 'schematic: no numbers', { anchor: 'end', size: 12 })
+    + `<line x1="${tx(th)}" y1="${y0}" x2="${tx(th)}" y2="${y0 + 6}" stroke="var(--ink-2)"/>` + T(tx(th), y0 + 24, '\\Theta_D', { anchor: 'middle', size: 15 });
+  const r0 = 0.08;
+  s += H('residual', `<line x1="${x0}" y1="${ry(r0)}" x2="${tx(0.5)}" y2="${ry(r0)}" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="5 4"/>` + T(x0 + 8, ry(r0) - 8, '\\rho_0', { color: 'var(--accent)', size: 16 }));
+  s += H('t5', `<path d="${curve(t => r0 + bg(t), 0.004, 0.11)}" stroke="var(--accent)" stroke-width="5" fill="none" opacity=".9"/>` + T(tx(0.12), ry(r0 + 0.05), 'T^5', { color: 'var(--accent)', size: 15 }));
+  s += H('linear', `<path d="${curve(t => r0 + bg(t), 0.11, 0.98)}" stroke="var(--accent)" stroke-width="3" fill="none"/>` + T(tx(0.78), ry(r0 + bg(0.78)) + 24, '\\propto T', { color: 'var(--accent)', size: 15 }));
+  s += H('matth', `<path d="${curve(t => r0 + 0.1 + bg(t), 0.004, 0.98)}" stroke="var(--meta)" stroke-width="2" stroke-dasharray="8 5" fill="none"/>` + arrow(tx(0.3), ry(r0 + bg(0.3)) - 6, tx(0.3), ry(r0 + 0.1 + bg(0.3)) + 4, 'var(--meta)', 2) + T(tx(0.31) + 6, ry(r0 + 0.05 + bg(0.3)), '+\\Delta\\rho_0', { color: 'var(--meta)', size: 14 }));
+  const Tc = 0.55, mag = t => 0.14 * (t < Tc ? 1 - (1 - t / Tc) ** 0.35 : 1), magT = t => r0 + 0.05 + bg(t) + mag(t);
+  s += H('spin', `<path d="${curve(magT, 0.004, 0.98)}" stroke="var(--gas)" stroke-width="2.6" fill="none"/>` + W(tx(0.9), ry(magT(0.9)) - 12, 'with magnetic order', { anchor: 'end', color: 'var(--gas)', size: 12 }));
+  s += H('critical', `<circle cx="${tx(Tc)}" cy="${ry(magT(Tc))}" r="8" fill="none" stroke="var(--gas)" stroke-width="2.4"/><line x1="${tx(Tc)}" y1="${y0}" x2="${tx(Tc)}" y2="${y0 + 6}" stroke="var(--ink-2)"/>` + T(tx(Tc), y0 + 24, 'T_c', { anchor: 'middle', size: 15 }));
+  const rmax = 0.85, sat = t => 1 / (1 / (0.5 + 4 * bg(t)) + 1 / rmax), mooij = t => 0.95 - 0.05 * t;
+  s += H('sat', `<line x1="${x0}" y1="${ry(rmax)}" x2="${x1}" y2="${ry(rmax)}" stroke="var(--crit)" stroke-width="1.2" stroke-dasharray="3 4"/>` + T(x0 + 10, ry(rmax) - 8, '\\rho_{\\max}', { color: 'var(--crit)', size: 15 })
+    + `<path d="${curve(sat, 0.004, 0.98)}" stroke="var(--crit)" stroke-width="2.4" fill="none"/>`);
+  s += H('mooij', `<path d="${curve(mooij, 0.004, 0.98)}" stroke="var(--crit)" stroke-width="2.4" stroke-dasharray="2 4" fill="none"/>` + W(tx(0.98), ry(mooij(0.98)) - 10, 'another alloy, very high ρ₀', { anchor: 'end', color: 'var(--crit)', size: 12 }));
+  return s;
+});
+
+/* Atlas plate · the bridge
+   Draws in a 1000 × 660 frame. Every hotspot of plates.yml (id 'bridge') is drawn with H(id, svg);
+   helpers: T (TeX label), W (word), H (hotspot), arrow, wave, rnd/reseed (repeatable noise), P (the physics). */
+ATLAS.plate('bridge', A => {
+  const { T, W, H, arrow, wave, rnd, reseed, P } = A;
+  let s = '';
+  const box = (id, x, y, tex, kind) => { const c = kind === 'book' ? 'var(--accent)' : kind === 'gap' ? 'var(--crit)' : 'var(--gas)';
+    return H(id, `<rect x="${x - 78}" y="${y - 34}" width="156" height="68" rx="10" fill="${kind === 'book' ? 'var(--accent-soft)' : 'var(--surface)'}" stroke="${c}" stroke-width="2.2" ${kind === 'gap' ? 'stroke-dasharray="7 5"' : ''}/>` + T(x, y + 7, tex, { anchor: 'middle', size: 17 })); };
+  s += box('b-rho', 100, 200, '\\rho', 'book') + box('b-tau', 300, 200, '\\tau=\\frac{m}{ne^2\\rho}', 'book') + box('b-sigma', 500, 200, '\\frac{\\sigma_0}{1-i\\omega\\tau}', 'bridge')
+    + box('b-eps', 700, 200, 'N=\\sqrt{\\varepsilon(\\omega)}', 'bridge') + box('b-r', 900, 200, '\\varepsilon_{\\mathrm n}=1-R', 'bridge') + box('b-wp', 300, 380, '\\omega_{\\mathrm p}^2=\\frac{ne^2}{\\varepsilon_0m}', 'bridge');
+  s += arrow(178, 200, 222, 200, 'var(--ink-2)') + arrow(378, 200, 422, 200, 'var(--ink-2)') + arrow(578, 200, 622, 200, 'var(--ink-2)') + arrow(778, 200, 822, 200, 'var(--ink-2)') + arrow(360, 346, 450, 236, 'var(--ink-2)');
+  s += box('g-nonlocal', 500, 380, '\\ell_{\\mathrm{eff}}\\gtrsim\\delta', 'gap') + box('g-interband', 700, 380, '\\text{d bands}', 'gap') + box('g-surface', 900, 380, '\\text{oxide, roughness}', 'gap') + box('g-tauw', 300, 540, '\\tau(\\omega)', 'gap');
+  s += arrow(500, 346, 500, 236, 'var(--crit)', 1.8, '5 4') + arrow(700, 346, 700, 236, 'var(--crit)', 1.8, '5 4') + arrow(900, 346, 900, 236, 'var(--crit)', 1.8, '5 4') + arrow(360, 506, 470, 236, 'var(--crit)', 1.8, '5 4');
+  s += W(100, 128, 'THE BOOK', { anchor: 'middle', weight: 700, color: 'var(--accent)', size: 12 }) + W(700, 128, 'THE BRIDGE', { anchor: 'middle', weight: 700, color: 'var(--gas)', size: 12 }) + W(700, 470, 'NOT YET PAVED', { anchor: 'middle', weight: 700, color: 'var(--crit)', size: 12 });
+  return s;
+});
+
+ATLAS.start();
+</script>

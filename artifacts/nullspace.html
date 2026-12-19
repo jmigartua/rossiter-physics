@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What one number cannot tell · Rossiter, the physics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap">
+<style>
+/* lab kit palette "copper" — Rossiter · the physics: copper accent (metals), slate second road.
+   Same names as the other palettes (the kit's rule: change values, not names). Phase names reused as:
+   --liq lit (valid model), --mix penumbra, --unst dark (no model), --gas data points, --sc reference curves. */
+:root{
+  --bg:#efede9; --surface:#fcfbf9; --surface-2:#f4f1ec; --ink:#1d1a17; --ink-2:#3d3630; --muted:#665d55; --faint:#958b81;
+  --line:#dbd4cb; --line-2:#e8e3dc;
+  --accent:#9a4a22; --accent-ink:#ffffff; --accent-soft:#f3e3d6;
+  --gas:#3d5566; --liq:#c98b5e; --mix:#9aa0a6; --meta:#cf7a10; --unst:#3a3f45; --crit:#b3261e; --sc:#5f7d8c;
+  --road-a:#9a4a22; --road-b:#3d5566;
+  --fill-liq:#f3e3d6; --fill-gas:#dfe6ec;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#13110f; --surface:#1b1815; --surface-2:#221e1a; --ink:#ece6df; --ink-2:#cfc6bc; --muted:#a59a8f; --faint:#776d63;
+    --line:#352f29; --line-2:#2a2520;
+    --accent:#e3a27a; --accent-ink:#13110f; --accent-soft:#3a2a20;
+    --gas:#9fb6c6; --liq:#c98b5e; --mix:#6f757b; --meta:#f0a443; --unst:#05070a; --crit:#ff7d70; --sc:#8fb3c4;
+    --road-a:#e3a27a; --road-b:#9fb6c6;
+    --fill-liq:#3a2a20; --fill-gas:#22303a;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#13110f; --surface:#1b1815; --surface-2:#221e1a; --ink:#ece6df; --ink-2:#cfc6bc; --muted:#a59a8f; --faint:#776d63;
+  --line:#352f29; --line-2:#2a2520;
+  --accent:#e3a27a; --accent-ink:#13110f; --accent-soft:#3a2a20;
+  --gas:#9fb6c6; --liq:#c98b5e; --mix:#6f757b; --meta:#f0a443; --unst:#05070a; --crit:#ff7d70; --sc:#8fb3c4;
+  --road-a:#e3a27a; --road-b:#9fb6c6;
+  --fill-liq:#3a2a20; --fill-gas:#22303a;
+  color-scheme:dark;
+}
+
+/* lab kit — the fase-trantsizioak style (Lehen tanta), made reusable.
+   Structure, type and components only; every colour comes from a palette file (kit/palettes/*.css). */
+:root{
+  --sans:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --serif:"Crimson Pro",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.45;margin:0}
+.wrap{max-width:1560px;margin:0 auto;padding-inline:16px;padding-block:14px 40px}
+.wrap.read{max-width:1240px}
+
+/* header */
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;padding-block:6px 14px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.brand h1{font-family:var(--sans);font-weight:600;font-size:clamp(28px,3.2vw,40px);letter-spacing:-.01em;line-height:1.05;margin:0;text-wrap:balance}
+.brand h1 span{color:var(--accent)}
+.brand p{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--muted);margin:4px 0 0}
+.modebox{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.modebox small{color:var(--muted);font-size:12.5px;max-width:420px;text-align:right}
+
+/* segmented control, buttons, chips, sliders */
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:transparent;color:var(--ink-2);font:500 14px var(--sans);padding:8px 12px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.seg button:focus-visible,.btn:focus-visible,.chip:focus-visible,input[type=range]:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:500 14px var(--sans);padding:7px 11px;border-radius:7px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.btn:hover{border-color:var(--faint)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.ic{min-width:38px;justify-content:center}
+.btn.on{box-shadow:0 0 0 2px var(--accent)}
+.btn[disabled]{opacity:.4;cursor:default}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink-2);font:500 13px var(--sans);padding:5px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{background:var(--accent-soft);border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+.ctrl{display:grid;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.slider{min-width:0}
+.slider label{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;color:var(--ink-2)}
+.slider label b{font-weight:500;color:var(--ink);white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--accent);margin:4px 0 0}
+select{font:14px var(--sans);background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:6px 8px}
+.chk{display:inline-flex;gap:5px;align-items:center;font-size:13.5px;color:var(--ink-2);white-space:nowrap}
+
+/* panels */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.panel h2{font:600 14px var(--sans);letter-spacing:.06em;text-transform:uppercase;margin:0;color:var(--ink-2)}
+.panel h2 em{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:0;font-weight:400;font-size:16px;color:var(--muted);margin-left:6px}
+.ph{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.ph .ref{font:12px var(--mono);color:var(--faint);white-space:nowrap}
+.cap{font-family:var(--serif);font-size:15px;color:var(--muted);margin:6px 0 0;line-height:1.35}
+svg.chart{display:block;width:100%;touch-action:none;user-select:none}
+svg.fig{display:block;width:100%;height:auto}
+
+/* layouts */
+.cols{display:grid;gap:16px;align-items:start}
+.cols.c2{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.cols.c2e{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cols.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.sechead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:30px 0 10px}
+.sechead h2{font:600 22px var(--sans);margin:0;text-wrap:balance}
+.sechead h2 .n{color:var(--accent);margin-right:6px}
+.sechead p{margin:0;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:17px}
+.subhead{font:600 17px var(--sans);margin:22px 0 8px;color:var(--ink)}
+
+/* prose: serif, the voice of the page */
+.prose p,p.prose{font-family:var(--serif);font-size:18px;line-height:1.45;margin:0 0 .7em;max-width:70ch;color:var(--ink)}
+.prose p:last-child{margin-bottom:0}
+.prose ol,.prose ul{font-family:var(--serif);font-size:17px;line-height:1.4;max-width:72ch;padding-left:1.3em;margin:0 0 .8em}
+.prose li{margin-bottom:.45em}
+.prose a{color:var(--accent)}
+.prose .note{font:13px/1.45 var(--sans);color:var(--muted)}
+
+/* readouts */
+.readout{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:13.5px;align-items:baseline}
+.readout dt{color:var(--muted)}
+.readout dd{margin:0;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{display:inline-block;font:600 12px var(--sans);letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;white-space:nowrap}
+.bar{display:flex;height:12px;border-radius:3px;overflow:hidden;background:var(--line-2)}
+.bar i{display:block;height:100%}
+.barlab{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--muted)}
+
+/* feature cards */
+.features{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.feat{border:1px solid var(--line);border-radius:9px;padding:10px 11px;background:var(--surface);display:flex;flex-direction:column;gap:4px}
+.feat h4{margin:0;font:600 14.5px var(--sans);display:flex;justify-content:space-between;gap:6px}
+.feat h4 .st{font:500 11px var(--mono);color:var(--faint);white-space:nowrap}
+.feat p{margin:0;font-family:var(--serif);font-size:15px;line-height:1.3;color:var(--ink-2)}
+.feat .where{font:11.5px var(--mono);color:var(--faint);margin-top:auto}
+
+/* transport bar (one per animated figure; sticky only when the page has a single one) */
+.transport{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 16px;align-items:center}
+.transport.sticky{position:sticky;bottom:0;z-index:20;border-radius:12px 12px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.14);padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+.transport .tb,.transport .topt{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tscrub{min-width:0}
+.tpath{font:12px var(--mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scrub{display:block;width:100%;height:46px;touch-action:none;cursor:pointer}
+.tstatus{grid-column:1/-1;font-family:var(--serif);font-size:17px;line-height:1.35;color:var(--ink-2);min-height:2.7em}
+.tstatus b{font-family:var(--sans);color:var(--accent);margin-right:6px}
+@media (max-width:1100px){.transport{grid-template-columns:minmax(0,1fr)}}
+
+footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);font-family:var(--serif);font-size:15.5px;color:var(--muted);display:grid;gap:6px;max-width:110ch}
+footer code{font:12.5px var(--mono)}
+.tx{white-space:nowrap}
+.tx svg{overflow:visible;vertical-align:middle}
+mjx-container{font-size:105%}
+.kbd{font:12px var(--mono);border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--muted)}
+
+/* svg classes */
+.ax{stroke:var(--faint);stroke-width:1}
+.grid{stroke:var(--line-2);stroke-width:1}
+.note{fill:var(--muted);font:11.5px var(--sans)}
+.ptlab{fill:var(--ink);font:600 12px var(--sans)}
+.partlab{fill:var(--muted);font:11px var(--sans);letter-spacing:.03em}
+
+@media (max-width:1280px){ .features{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:860px){
+  .cols.c2,.cols.c2e,.cols.c3{grid-template-columns:minmax(0,1fr)}
+  .features{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .modebox{align-items:flex-start}.modebox small{text-align:left}
+}
+@media (max-width:480px){ .features{grid-template-columns:minmax(0,1fr)} .prose p,p.prose{font-size:17px} }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], macros: { degC: '{\\,{}^{\\circ}\\mathrm{C}}', un: ['{\\,\\mathrm{#1}}', 1] } },
+  svg: { fontCache: 'none' },
+  options: { enableMenu: false },
+  startup: { typeset: false, ready() { MathJax.startup.defaultReady(); MathJax.startup.promise.then(() => { window.__texReady = true; if (window.__labTexReady) window.__labTexReady(); }); } },
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+
+<style>
+.back{font:13px var(--sans);color:var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink-2);margin-top:6px}
+.legend i{display:inline-block;width:20px;height:0;border-top:2.5px solid;vertical-align:middle;margin-right:6px}
+.legend i.d{border-top-style:dashed}
+.ask{font:15.5px/1.5 var(--serif);color:var(--ink-2);border-left:4px solid var(--accent);background:var(--surface);padding:10px 14px;margin-top:14px;border-radius:0 8px 8px 0}
+.ask ol{margin:6px 0 0 18px;padding:0}
+</style>
+
+<div class="wrap read">
+<header class="top">
+  <div class="brand"><h1>What one number <span>cannot tell</span></h1><p>two shells of short-range order, one resistivity, every wavelength alike</p></div>
+  <div class="modebox"><small>Rossiter · the physics · objective: short-range order · first lesson (audit 1)</small><a class="back" href="../artifacts.html">← all artifacts</a></div>
+</header>
+<style>
+details.about{margin:6px 0 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:6px 12px;font:14px/1.45 var(--sans);color:var(--ink-2)}
+details.about summary{cursor:pointer;font-weight:600;color:var(--accent)}
+details.about dl{margin:6px 0 2px;display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:3px 12px}
+details.about dt{font:600 11.5px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+details.about dd{margin:0}
+@media (max-width:640px){details.about dl{grid-template-columns:minmax(0,1fr)}}
+</style><details class="about"><summary>About this page: Can one resistivity, or a whole emission spectrum, tell the order of an alloy?</summary><dl><dt>You see</dt><dd>Two shells of short-range order, the book's shell projection (5.203), the line of equal ρ, and two states with opposite Δα₁ and identical spectra.</dd><dt>Try</dt><dd>Walk from state A to state B; then move 2k<sub>F</sub>R₁ and watch a shell's weight change sign.</dd><dt>It cannot tell you</dt><dd>Realistic potentials, displacements, magnetism, or the five-component case (ten pair parameters per shell).</dd></dl></details>
+<div class="prose"><p data-md>For a homogeneous binary alloy the book writes the order contribution to \(\rho\) as a sum over neighbour shells (5.20), (5.203): \(\Delta\rho=\sum_i w_i\,\Delta\alpha_i\), with \(w_i\propto c_Ac_B\,z_i\,Y_i\), \(z_i\) the shell's coordination and \(Y_i=\int_0^{2k_F}|v(q)|^2\,q^3\,\frac{\sin qR_i}{qR_i}\,\mathrm dq\). The self term \(\alpha_0=1\) is the random alloy's own scattering; here every change is measured against it. The weights are fixed by the shell distances; the resistivity sees only the combination \(w\cdot\Delta\alpha\). Any change of order perpendicular to \(w\) leaves \(\rho\), and through the bridge every wavelength of the emission, unchanged.</p></div>
+
+<div class="cols c2e" style="margin-top:12px">
+  <div class="ctrl">
+    <div class="slider"><label for="x1"><span data-md>First shell, \(2k_FR_1\)</span><b id="x1v"></b></label><input id="x1" type="range" min="2" max="7" step="0.01"></div>
+    <div class="slider"><label for="a1"><span data-md>State A: \(\Delta\alpha_1\)</span><b id="a1v"></b></label><input id="a1" type="range" min="-0.15" max="0.15" step="0.001"></div>
+  </div>
+  <div class="ctrl">
+    <div class="slider"><label for="a2"><span data-md>State A: \(\Delta\alpha_2\)</span><b id="a2v"></b></label><input id="a2" type="range" min="-0.15" max="0.15" step="0.001"></div>
+    <div class="slider"><label for="lam"><span data-md>Wavelength for the readout \(\lambda\)</span><b id="lamv"></b></label><input id="lam" type="range" min="2" max="25" step="0.1"></div>
+  </div>
+</div>
+
+<div class="cols c2" style="margin-top:14px">
+  <div class="panel">
+    <div class="ph"><h2>The order plane <em>lines of equal ρ</em></h2><span class="ref">(5.20) · (5.203)</span></div>
+    <svg class="chart" id="cP"></svg>
+    <div class="legend" data-md><span><i style="border-color:var(--accent)"></i>the line of \(\rho_A\)</span><span><i class="d" style="border-color:var(--faint)"></i>other values of \(\rho\)</span><span><i style="border-color:var(--road-b)"></i>\(w\), the only direction \(\rho\) sees</span></div>
+  </div>
+  <div class="panel">
+    <div class="ph"><h2>The emission <em>state A against state B</em></h2><span class="ref">bridge · local Drude</span></div>
+    <svg class="chart" id="cE"></svg>
+    <div class="legend" data-md><span><i style="border-color:var(--accent)"></i>A</span><span><i class="d" style="border-color:var(--road-b)"></i>B, the same \(\rho\)</span></div>
+  </div>
+</div>
+<div class="cols c2e" style="margin-top:12px">
+  <div class="panel"><div class="ph"><h2>Here</h2></div><dl class="readout" id="read"></dl></div>
+  <div class="ask" data-md><b>Questions.</b><ol><li>Derive (5.203) from (5.20) by exchanging the sum and the integral. Predict the sign of each shell's weight before moving \(2k_FR_1\).</li><li>Construct two states with the same \(\rho\) and opposite \(\Delta\alpha_1\). Why does a second wavelength not separate them?</li><li>Which second measurement has a sensitivity vector not parallel to \(w\)? (Diffuse X-ray or neutron intensity weights the shells differently.)</li><li>Which assumption fails first for the Cantor alloy: binary, homogeneous, constant form factor, Born, no displacements, no magnetism?</li></ol></div>
+</div>
+<div id="trW"></div>
+<footer><span data-md>A teaching model: constant form factor, fcc shells \(R_2=\sqrt2\,R_1\) with \(z_1=12\), \(z_2=6\), the analytic \(Y_i\) normalised to the self term, \(\Delta\rho\) as a fraction of the random alloy's \(\rho\), taken as the total (residual-dominated). Emission: the Cantor-level scenario of the bridge (provisional). Realistic potentials: the book's Figs. 5.38, 5.43, 5.44. The multicomponent case has 10 pair parameters per shell for Cantor.</span></footer>
+</div>
+
+<script>
+/* lab kit — the fase-trantsizioak machinery (Lehen tanta), made reusable:
+   LaTeX everywhere (MathJax SVG, one cached render per formula), responsive charts with LaTeX ticks,
+   and the transport bar (play forward/back, steps, next stop, speed, pause at events, slow-down near stops),
+   all driven by one animation loop with a clamped time step. Exposes window.LAB. */
+(function () {
+'use strict';
+const LAB = window.LAB = {};
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const approach = (x, t, s) => (Math.abs(t - x) <= s ? t : x + Math.sign(t - x) * s);
+LAB.clamp = clamp; LAB.approach = approach;
+LAB.reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+LAB.lang = 'eu';
+
+/* ---------- numbers for TeX: thin-space thousands, decimal comma in Basque ---------- */
+LAB.num = (x, d = 0) => {
+  if (!Number.isFinite(x)) return '\\infty';
+  const s = Math.abs(x).toFixed(d), [i, f] = s.split('.');
+  const ii = i.length > 4 ? i.replace(/\B(?=(\d{3})+(?!\d))/g, '\\,') : i;
+  return (x < 0 ? '-' : '') + (f !== undefined ? ii + (LAB.lang === 'eu' ? '{,}' : '.') + f : ii);
+};
+
+/* ---------- LaTeX: MathJax SVG, one cached render per formula ---------- */
+const TEX = LAB.TEX = { ready: false, cache: new Map(), hooks: [] };
+function texGlyph(tex) {
+  if (!TEX.ready) return null;
+  let g = TEX.cache.get(tex);
+  if (g) return g;
+  try {
+    const node = MathJax.tex2svg(tex, { display: false }), svg = node.querySelector('svg');
+    if (!svg || node.querySelector('[data-mjx-error]')) throw new Error('tex: ' + tex);
+    g = { vb: svg.getAttribute('viewBox').split(/[\s,]+/).map(Number), inner: svg.innerHTML, html: svg.outerHTML };
+  } catch (e) { console.warn(e.message || e); g = { err: true }; }
+  if (TEX.cache.size > 5000) TEX.cache.clear();
+  TEX.cache.set(tex, g);
+  return g;
+}
+const GREEK = { mu: 'μ', kappa: 'κ', Delta: 'Δ', rho: 'ρ', ell: 'ℓ', phi: 'φ', infty: '∞', to: '→', cdot: '·', approx: '≈', le: '≤', ge: '≥', circ: '°', degC: ' °C', times: '×', sum: 'Σ', ln: 'ln' };
+const plain = tex => tex.replace(/\\(?:text|mathrm|un)\{([^}]*)\}/g, ' $1').replace(/\\([A-Za-z]+)/g, (m, w) => GREEK[w] ?? '').replace(/\\[,;: ]|\\quad/g, ' ').replace(/[{}^_]/g, '');
+LAB.plain = plain;
+/* inline TeX in HTML text */
+LAB.mx = tex => { const g = texGlyph(tex); return g && !g.err ? `<span class="tx">${g.html}</span>` : `<i>${plain(tex)}</i>`; };
+/* HTML text with \( … \) marking mathematics */
+LAB.md = str => String(str).replace(/\\\(([\s\S]+?)\\\)/g, (_, t) => LAB.mx(t));
+/* TeX label inside an SVG figure: baseline at (x, y), anchored like <text>; o.rot rotates about (x, y) */
+LAB.tl = function (x, y, tex, o = {}) {
+  const size = o.size || 13, col = o.color || 'var(--ink-2)', an = o.anchor || 'start', g = texGlyph(tex);
+  const X = o.rot ? 0 : x, Y = o.rot ? 0 : y;
+  let out;
+  if (g && !g.err) {
+    const k = size / 1000, w = g.vb[2] * k, h = g.vb[3] * k, dx = an === 'middle' ? -w / 2 : an === 'end' ? -w : 0;
+    out = `<svg x="${(X + dx).toFixed(1)}" y="${(Y + g.vb[1] * k).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" viewBox="${g.vb.join(' ')}" overflow="visible" style="color:${col}">${g.inner}</svg>`;
+  } else out = `<text x="${X}" y="${Y}" text-anchor="${an}" style="font:italic ${size}px var(--serif);fill:${col}">${plain(tex)}</text>`;
+  return o.rot ? `<g transform="translate(${x} ${y}) rotate(${o.rot})">${out}</g>` : out;
+};
+/* plain words inside a figure (region names, captions): sans, like the original */
+LAB.word = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.anchor || 'start'}" style="font:${o.weight || 400} ${o.size || 12}px var(--sans);fill:${o.color || 'var(--muted)'}">${s}</text>`;
+LAB.onTex = fn => { TEX.hooks.push(fn); if (TEX.ready) fn(); };
+function texReady() { if (TEX.ready) return; TEX.ready = true; TEX.cache.clear(); TEX.hooks.forEach(f => f()); }
+window.__labTexReady = texReady;
+if (window.__texReady) texReady();
+
+/* ---------- colours from the palette (for canvas and computed fills) ---------- */
+LAB.token = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+/* ---------- charts ---------- */
+LAB.ticks = function (a, b, n) {
+  const s0 = (b - a) / n, mag = 10 ** Math.floor(Math.log10(s0)), e = s0 / mag;
+  const st = (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1) * mag, out = [];
+  for (let t = Math.ceil(a / st - 1e-9) * st; t <= b + 1e-9; t += st) out.push(+t.toFixed(10));
+  return out;
+};
+LAB.decades = (a, b) => { const out = []; for (let e = Math.ceil(Math.log10(a) - 1e-9); e <= Math.log10(b) + 1e-9; e++) out.push(10 ** e); return out; };
+class Chart {
+  /* o: { aspect, minH, maxH, m:{l,r,t,b}, xlog, ylog } */
+  constructor(svg, o) { this.svg = typeof svg === 'string' ? document.getElementById(svg) : svg; this.o = o; this.id = this.svg.id || ('c' + Math.random().toString(36).slice(2)); }
+  layout() {
+    const w = Math.max(240, Math.round(this.svg.getBoundingClientRect().width || this.svg.parentNode.clientWidth));
+    const h = Math.round(clamp(w * this.o.aspect, this.o.minH, this.o.maxH));
+    this.W = w; this.H = h;
+    this.svg.setAttribute('viewBox', `0 0 ${w} ${h}`); this.svg.style.height = h + 'px';
+    const m = this.o.m; this.x0 = m.l; this.x1 = w - m.r; this.y0 = h - m.b; this.y1 = m.t;
+    return this;
+  }
+  dom(xa, xb, ya, yb) { this.xa = xa; this.xb = xb; this.ya = ya; this.yb = yb; return this; }
+  fx(x) { return this.o.xlog ? Math.log10(x) : x; }
+  fy(y) { return this.o.ylog ? Math.log10(y) : y; }
+  sx(x) { return this.x0 + (this.fx(x) - this.fx(this.xa)) / (this.fx(this.xb) - this.fx(this.xa)) * (this.x1 - this.x0); }
+  sy(y) { return this.y0 - (this.fy(y) - this.fy(this.ya)) / (this.fy(this.yb) - this.fy(this.ya)) * (this.y0 - this.y1); }
+  ix(px) { const f = this.fx(this.xa) + (px - this.x0) / (this.x1 - this.x0) * (this.fx(this.xb) - this.fx(this.xa)); return this.o.xlog ? 10 ** f : f; }
+  path(pts) {
+    let d = '', pen = false;
+    for (const [x, y] of pts) {
+      if (!Number.isFinite(x) || !Number.isFinite(y) || (this.o.ylog && y <= 0)) { pen = false; continue; }
+      d += (pen ? 'L' : 'M') + this.sx(x).toFixed(1) + ' ' + this.sy(y).toFixed(1); pen = true;
+    }
+    return d;
+  }
+  clip() { return `url(#${this.id}clip)`; }
+  /* grid, axes, LaTeX ticks and axis titles; xt/yt: tick values (or [value, tex] pairs) */
+  frame(xl, yl, opt = {}) {
+    const c = this, T = LAB.tl;
+    const xt = opt.xt || (c.o.xlog ? LAB.decades(c.xa, c.xb) : LAB.ticks(c.xa, c.xb, opt.nx || 6));
+    const yt = opt.yt || (c.o.ylog ? LAB.decades(c.ya, c.yb) : LAB.ticks(c.ya, c.yb, opt.ny || 5));
+    const tk = { size: 11.5, color: 'var(--muted)' };
+    const lab = (v, f) => Array.isArray(v) ? v[1] : (f ? f(v) : LAB.num(v, Math.max(0, -Math.floor(Math.log10(Math.abs(v) || 1)))));
+    const val = v => Array.isArray(v) ? v[0] : v;
+    let s = `<defs><clipPath id="${c.id}clip"><rect x="${c.x0}" y="${c.y1}" width="${c.x1 - c.x0}" height="${c.y0 - c.y1}"/></clipPath></defs>`;
+    for (const t of yt) { const y = c.sy(val(t)); if (opt.grid !== false) s += `<line class="grid" x1="${c.x0}" x2="${c.x1}" y1="${y}" y2="${y}"/>`; s += T(c.x0 - 6, y + 4, lab(t, opt.yf), { ...tk, anchor: 'end' }); }
+    for (const t of xt) { const x = c.sx(val(t)); if (opt.grid !== false) s += `<line class="grid" y1="${c.y1}" y2="${c.y0}" x1="${x}" x2="${x}"/>`; s += T(x, c.y0 + 16, lab(t, opt.xf), { ...tk, anchor: 'middle' }); }
+    s += `<line class="ax" x1="${c.x0}" x2="${c.x1}" y1="${c.y0}" y2="${c.y0}"/><line class="ax" x1="${c.x0}" x2="${c.x0}" y1="${c.y1}" y2="${c.y0}"/>`;
+    if (xl) s += T(c.x1, c.y0 + 33, xl, { size: 14.5, anchor: 'end' });
+    if (yl) s += opt.yTop ? T(c.x0, c.y1 - 9, yl, { size: 13.5, anchor: 'start' }) : T(c.x0 - (opt.yOff || 36), c.y1 + 2, yl, { size: 14.5, anchor: 'end', rot: -90 });
+    return s;
+  }
+}
+LAB.Chart = Chart;
+
+/* ---------- one animation loop for the whole page ---------- */
+const LOOP = { fns: [], tPrev: null, running: false };
+LAB.onFrame = fn => { LOOP.fns.push(fn); startLoop(); };
+function frame(now) {
+  if (LOOP.tPrev === null) LOOP.tPrev = now;
+  const dt = Math.min(0.05, Math.max(0, (now - LOOP.tPrev) / 1000)); LOOP.tPrev = now;   // clamped: never negative, never a jump
+  for (const f of LOOP.fns) { try { f(dt, now); } catch (e) { console.error(e); } }
+  requestAnimationFrame(frame);
+}
+function startLoop() { if (LOOP.running) return; LOOP.running = true; requestAnimationFrame(frame); }
+
+/* ---------- transport bar ---------- */
+const I18N = {
+  eu: { start: 'Bidearen hasierara (Home)', back: '◀ Atzera', pause: 'Gelditu (espazioa)', fwd: 'Aurrera ▶', stepB: 'Pauso bat atzera (←)', stepF: 'Pauso bat aurrera (→)',
+    next: 'Hurrengo geldialdia ⇥', nextT: 'Hurrengo geldialdiraino joan eta gelditu (N)', auto: 'Gelditu gertaeretan', speed: 'Abiadura', scrub: 'Bidea: arrastatu egoera mugitzeko',
+    idle: 'Geldirik', idleTxt: '▶ aurrera · ◀ atzera · ‹ › pausoka · ⇥ hurrengo geldialdia · edo arrastatu bidea.', stop: 'Geldialdia', explain: 'Azaldu, eta sakatu ▶ jarraitzeko.',
+    end: 'Amaiera', endTxt: 'Bidearen muturrean. ◀ atzera, edo aukeratu beste bide bat.', playing: 'gertaera bakoitzean geldituko da.', playingNo: 'gelditu gabe.', toNext: 'hurrengo geldialdiraino…',
+    begin: '\\text{hasiera}', finish: '\\text{amaiera}' },
+  en: { start: 'To the start of the road (Home)', back: '◀ Back', pause: 'Pause (space)', fwd: 'Forward ▶', stepB: 'One step back (←)', stepF: 'One step forward (→)',
+    next: 'Next stop ⇥', nextT: 'Go to the next stop and pause (N)', auto: 'Pause at events', speed: 'Speed', scrub: 'The road: drag to move the state',
+    idle: 'Stopped', idleTxt: '▶ forward · ◀ back · ‹ › step by step · ⇥ next stop · or drag along the road.', stop: 'Stop', explain: 'Explain it, then press ▶ to go on.',
+    end: 'End', endTxt: 'At the end of the road. ◀ to go back, or choose another road.', playing: 'it will pause at every event.', playingNo: 'without pausing.', toNext: 'to the next stop…',
+    begin: '\\text{start}', finish: '\\text{end}' },
+};
+LAB.I18N = I18N;
+const TRANSPORTS = [];
+let ACTIVE = null;
+class Transport {
+  /* o: { rate (path fraction per second at ×1), slowNear, slowFactor, label(): text above the track,
+          stops: [{ s, tex, txt() }], seg(s) -> CSS colour of the track at s, dot(s) -> colour of the state,
+          onMove(s), fwd(), back(): button texts (optional) } */
+  constructor(el, o) {
+    this.el = typeof el === 'string' ? document.getElementById(el) : el;
+    this.o = Object.assign({ rate: 1 / 14, slowNear: 0.03, slowFactor: 0.35, stops: [], seg: () => 'var(--accent)', dot: null, onMove: () => {}, label: () => '' }, o);
+    this.s = 0; this.sT = 0; this.play = 0; this.lastPlay = 1; this.playTo = null; this.pauseMsg = null;
+    this.speed = 1; this.autoPause = true; this.dirty = true; this.key = ''; this.statusKey = '';
+    this.build(); TRANSPORTS.push(this); if (!ACTIVE) ACTIVE = this;
+    LAB.onFrame(dt => { this.step(dt); this.render(); });
+  }
+  t(k) { return I18N[LAB.lang][k]; }
+  build() {
+    const id = this.el.id || ('tr' + TRANSPORTS.length);
+    this.el.classList.add('transport');
+    this.el.innerHTML = `<div class="tb">
+      <button class="btn ic" data-a="start">⏮</button><button class="btn" data-a="back"></button>
+      <button class="btn ic" data-a="pause">❚❚</button><button class="btn primary" data-a="fwd"></button>
+      <button class="btn ic" data-a="stepB">‹</button><button class="btn ic" data-a="stepF">›</button>
+      <button class="btn" data-a="next"></button></div>
+      <div class="tscrub"><div class="tpath"></div><svg class="scrub"></svg></div>
+      <div class="topt"><select data-a="speed"><option value="0.25">×0.25</option><option value="0.5">×0.5</option><option value="1" selected>×1</option><option value="2">×2</option></select>
+      <label class="chk"><input type="checkbox" data-a="auto" checked> <span data-a="autoL"></span></label></div>
+      <div class="tstatus" aria-live="polite"></div>`;
+    const $ = a => this.el.querySelector(`[data-a="${a}"]`);
+    this.$ = $; this.svg = this.el.querySelector('.scrub'); this.statusEl = this.el.querySelector('.tstatus'); this.pathEl = this.el.querySelector('.tpath');
+    $('fwd').onclick = () => (this.play > 0 ? this.pause() : this.go(1));
+    $('back').onclick = () => (this.play < 0 ? this.pause() : this.go(-1));
+    $('pause').onclick = () => this.pause();
+    $('start').onclick = () => this.goTo(0, true);
+    $('stepB').onclick = () => this.goTo(this.s - 0.01);
+    $('stepF').onclick = () => this.goTo(this.s + 0.01);
+    $('next').onclick = () => this.nextStop();
+    $('speed').onchange = e => { this.speed = +e.target.value; };
+    $('auto').onchange = e => { this.autoPause = e.target.checked; this.dirty = true; };
+    this.el.addEventListener('pointerdown', () => { ACTIVE = this; });
+    this.el.addEventListener('focusin', () => { ACTIVE = this; });
+    let scr = false;
+    const pick = e => { const r = this.svg.getBoundingClientRect(); this.goTo(clamp((e.clientX - r.left - 16) / (r.width - 32), 0, 1)); };
+    this.svg.addEventListener('pointerdown', e => { scr = true; this.svg.setPointerCapture(e.pointerId); pick(e); });
+    this.svg.addEventListener('pointermove', e => { if (scr) pick(e); });
+    this.svg.addEventListener('pointerup', () => { scr = false; });
+    this.relabel();
+  }
+  relabel() {
+    const $ = this.$;
+    $('start').title = this.t('start'); $('pause').title = this.t('pause'); $('stepB').title = this.t('stepB'); $('stepF').title = this.t('stepF');
+    $('next').textContent = this.t('next'); $('next').title = this.t('nextT'); $('speed').title = this.t('speed'); $('autoL').textContent = this.t('auto');
+    this.svg.setAttribute('aria-label', this.t('scrub'));
+    this.key = ''; this.statusKey = ''; this.dirty = true;
+  }
+  setPath(o) { Object.assign(this.o, o); this.s = this.sT = 0; this.play = 0; this.playTo = null; this.pauseMsg = null; this.key = ''; this.dirty = true; this.o.onMove(0); }
+  set(s) { this.s = this.sT = clamp(s, 0, 1); this.dirty = true; this.o.onMove(this.s); }
+  go(dir) { ACTIVE = this; if ((dir > 0 && this.s >= 1) || (dir < 0 && this.s <= 0)) this.set(dir > 0 ? 0 : 1); this.play = dir; this.lastPlay = dir; this.playTo = null; this.pauseMsg = null; this.dirty = true; }
+  pause(msg) { this.play = 0; this.playTo = null; this.pauseMsg = msg || null; this.sT = this.s; this.dirty = true; }
+  goTo(s, now) { ACTIVE = this; this.play = 0; this.playTo = null; this.pauseMsg = null; this.sT = clamp(s, 0, 1); if (now) this.set(this.sT); this.dirty = true; }
+  nextStop() {
+    const dir = this.play || this.lastPlay || 1, s0 = this.s;
+    const mk = this.o.stops.map(m => m.s).filter(x => (x - s0) * dir > 0.002).sort((a, b) => dir * (a - b));
+    this.go(dir); this.playTo = mk.length ? mk[0] : (dir > 0 ? 1 : 0);
+  }
+  step(dt) {
+    if (this.play) this.sT = this.playTo !== null ? this.playTo : (this.play > 0 ? 1 : 0);
+    const near = this.play && this.o.stops.some(m => Math.abs(m.s - this.s) < this.o.slowNear);
+    const rate = this.play ? this.speed * (near ? this.o.slowFactor : 1) * this.o.rate : 1.5;   // slow down near each stop
+    const prev = this.s, s = approach(prev, this.sT, rate * dt);
+    if (s === prev) { if (this.play && s === this.sT) this.pause(this.playTo === null ? 'end' : null); return; }
+    let next = s, hit = null;
+    if (this.play && this.autoPause && this.playTo === null)
+      for (const m of this.o.stops) if (m.s !== prev && (m.s - prev) * (m.s - s) <= 0) { next = m.s; hit = m; break; }
+    this.s = next; this.dirty = true; this.o.onMove(next);
+    if (hit) this.pause(hit);
+    else if (this.play && this.s === this.sT) this.pause(this.playTo === null ? 'end' : (this.o.stops.find(m => Math.abs(m.s - this.s) < 1e-9) || null));
+  }
+  render() {
+    if (!this.dirty) return; this.dirty = false;
+    const $ = this.$, f = this.o.fwd ? this.o.fwd() : this.t('fwd'), b = this.o.back ? this.o.back() : this.t('back');
+    if ($('fwd').textContent !== f) $('fwd').textContent = f;
+    if ($('back').textContent !== b) $('back').textContent = b;
+    $('fwd').classList.toggle('on', this.play > 0); $('back').classList.toggle('on', this.play < 0);
+    const lab = this.o.label(), lk = lab + TEX.ready; if (this.pathEl.dataset.k !== lk) { this.pathEl.innerHTML = LAB.md(lab); this.pathEl.dataset.k = lk; }
+    this.drawScrub();
+    const T = k => this.t(k), md = LAB.md;
+    let msg;
+    if (this.pauseMsg && this.pauseMsg.s !== undefined) msg = `<b>${T('stop')} · ${LAB.mx(this.pauseMsg.tex)}</b>${md(this.pauseMsg.txt())} ${T('explain')}`;
+    else if (this.pauseMsg === 'end') msg = `<b>${T('end')}</b>${md(this.o.endTxt ? this.o.endTxt() : T('endTxt'))}`;
+    else if (this.play) msg = `<b>${this.play > 0 ? f : b}</b>${this.playTo !== null ? T('toNext') : (this.autoPause ? T('playing') : T('playingNo'))}`;
+    else msg = `<b>${T('idle')}</b>${T('idleTxt')}`;
+    if (msg !== this.statusKey) { this.statusEl.innerHTML = msg; this.statusKey = msg; }
+  }
+  drawScrub() {
+    const svg = this.svg, W = Math.max(200, Math.round(svg.getBoundingClientRect().width)), H = 46, X0 = 16, x1 = W - X0, X = s => X0 + s * (x1 - X0), y = 30;
+    const key = [W, TEX.ready, LAB.lang, this.o.stops.map(m => m.s + m.tex).join(), this.o.segKey || ''].join('|');
+    if (key !== this.key) {
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      let s = `<rect x="${X0}" y="${y - 4}" width="${x1 - X0}" height="8" rx="4" fill="var(--line-2)"/>`;
+      const n = 200; let start = 0, prev = null;
+      for (let i = 0; i <= n; i++) {
+        const u = i / n, c = i < n ? this.o.seg(u) : null;
+        if (c !== prev) { if (prev) s += `<rect x="${X(start).toFixed(1)}" y="${y - 4}" width="${Math.max(1, X(u) - X(start)).toFixed(1)}" height="8" fill="${prev}" opacity=".85"/>`; start = u; prev = c; }
+      }
+      for (const m of this.o.stops) s += `<line x1="${X(m.s)}" x2="${X(m.s)}" y1="${y - 10}" y2="${y + 6}" stroke="var(--ink)" stroke-width="1.4"/>` + LAB.tl(X(m.s), y - 13, m.tex, { size: 13, anchor: 'middle', color: 'var(--ink)' });
+      const near = e => this.o.stops.some(m => Math.abs(X(m.s) - e) < 40);   // an end label never sits on a marker
+      if (!near(X0)) s += LAB.tl(X0, y - 13, this.o.begin || this.t('begin'), { size: 12.5, color: 'var(--muted)' });
+      if (!near(x1)) s += LAB.tl(x1, y - 13, this.o.finish || this.t('finish'), { size: 12.5, anchor: 'end', color: 'var(--muted)' });
+      this.base = s; this.key = key;
+    }
+    const col = (this.o.dot || this.o.seg)(this.s);
+    svg.innerHTML = this.base + `<circle cx="${X(this.s).toFixed(1)}" cy="${y}" r="8" fill="${col}" stroke="var(--surface)" stroke-width="2.5"/>`;
+  }
+}
+LAB.Transport = Transport;
+LAB.relabelTransports = () => TRANSPORTS.forEach(t => t.relabel());
+/* keys act on the transport used last: space play/pause, ← → step (Shift: ×5), N next stop, Home start */
+document.addEventListener('keydown', e => {
+  const tr = ACTIVE; if (!tr) return;
+  const tag = document.activeElement && document.activeElement.tagName;
+  if (/INPUT|SELECT|TEXTAREA/.test(tag)) return;
+  if (e.code === 'Space' && tag !== 'BUTTON') { e.preventDefault(); tr.play ? tr.pause() : tr.go(tr.lastPlay || 1); }
+  else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); tr.goTo(tr.s + (e.key === 'ArrowRight' ? 1 : -1) * (e.shiftKey ? 0.05 : 0.01)); }
+  else if (e.key === 'n' || e.key === 'N') tr.nextStop();
+  else if (e.key === 'Home') tr.goTo(0, true);
+});
+})();
+</script>
+
+<script>
+/* Rossiter · the physics — the executable atoms of slice S1, in JavaScript for the artifacts.
+   A mirror of physics/models/rossiter_physics.py (same equations, same citations); tools/test_physics_js.cjs
+   checks the two against each other. SI units; resistivities in Ω m (1 μΩ cm = 1e-8 Ω m). Exposes window.PHYS. */
+(function () {
+'use strict';
+const P = (typeof window !== 'undefined' ? window : globalThis).PHYS = {};
+const HBAR = 1.054571817e-34, ME = 9.1093837015e-31, E = 1.602176634e-19, EPS0 = 8.8541878128e-12, C = 299792458, UOHMCM = 1e-8;
+Object.assign(P, { HBAR, ME, E, EPS0, C, UOHMCM });
+
+/* (A.24) k_F^3 = 3π² n ; (1.11) E_F = ħ²k_F²/2m ; v_F = ħk_F/m */
+/* Domain check (audit 1, P04): physical inputs positive and finite, else an error, never a silent number. */
+const pos = (o) => { for (const k in o) if (!(Number.isFinite(o[k]) && o[k] > 0)) throw new RangeError(`${k} must be positive and finite, got ${o[k]}`); };
+P.kfFromN = n => (pos({ n }), Math.cbrt(3 * Math.PI ** 2 * n));
+P.nFromKf = kf => kf ** 3 / (3 * Math.PI ** 2);
+P.vF = (kf, m = ME) => HBAR * kf / m;
+/* bridge: ω_p = sqrt(n e²/ε0 m) ; and back */
+P.omegaP = (n, m = ME) => Math.sqrt(n * E * E / (EPS0 * m));
+P.nFromOmegaP = (wp, m = ME) => wp * wp * EPS0 * m / (E * E);
+/* (1.5) ρ = m/(n e² τ) */
+P.tauFromRho = (rho, n, m = ME) => (pos({ rho, n, m }), m / (n * E * E * rho));   // ρ total
+
+/* Phonon resistivity. Integrals by Simpson's rule (n even). */
+function simpson(f, a, b, n = 400) {
+  if (b <= a) return 0;
+  const h = (b - a) / n; let s = f(a) + f(b);
+  for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * f(a + i * h);
+  return s * h / 3;
+}
+/* (A.21) as printed: I(x) = ∫_0^x ζ⁴/(e^ζ−1) dζ ; standard Bloch–Grüneisen: J5(x) = ∫_0^x ζ⁵e^ζ/(e^ζ−1)² dζ
+   = 5 I(x) − x⁵/(e^x−1). Both cut at XMAX = 60 (tail < 1e-17), exactly as the Python models. */
+const XMAX = 60;
+const fBook = z => (z < 1e-8 ? z ** 3 : z ** 4 * Math.exp(-z) / (-Math.expm1(-z)));
+const fBG = z => (z < 1e-8 ? z ** 3 : z ** 5 * Math.exp(-z) / (-Math.expm1(-z)) ** 2);
+P.intBook = x => simpson(fBook, 0, Math.min(x, XMAX), 800);
+P.intBG = x => simpson(fBG, 0, Math.min(x, XMAX), 800);
+P.rhoBG = (T, A, theta) => (pos({ T, theta }), A * (T / theta) ** 5 * P.intBG(theta / T));    // A in μΩ cm → μΩ cm
+/* c: coefficient of Θ/T in the upper limit, required (printed: k_F/q_D; (A.19)+(A.20) give 2k_F/q_D) */
+P.rhoBook = (T, A, theta, c) => (pos({ T, theta, c }), A * (T / theta) ** 5 * P.intBook(c * theta / T));
+
+/* Complex helpers */
+const cx = (re, im = 0) => ({ re, im });
+const cdiv = (a, b) => { const d = b.re * b.re + b.im * b.im; return cx((a.re * b.re + a.im * b.im) / d, (a.im * b.re - a.re * b.im) / d); };
+const csqrt = z => { const r = Math.hypot(z.re, z.im), re = Math.sqrt((r + z.re) / 2), im = Math.sign(z.im || 1) * Math.sqrt((r - z.re) / 2); return cx(re, im); };
+P.omegaFromLambda = lam => 2 * Math.PI * C / lam;
+
+/* Drude: σ(ω) = σ0/(1 − iωτ) ; ε(ω) = ε∞ + iσ/(ε0 ω) ; Fresnel normal reflectance ; ε_n = 1 − R */
+P.drudeEps = (omega, rho, tau, epsInf = 1) => {
+  const s = cdiv(cx(1 / rho, 0), cx(1, -omega * tau));                 // σ
+  return cx(epsInf - s.im / (EPS0 * omega), s.re / (EPS0 * omega));      // ε∞ + iσ/(ε0ω)
+};
+P.refractive = eps => { let N = csqrt(eps); if (N.im < 0) N = cx(-N.re, -N.im); return N; };
+P.reflectance = eps => { const N = P.refractive(eps); const num = cx(N.re - 1, N.im), den = cx(N.re + 1, N.im); return (num.re ** 2 + num.im ** 2) / (den.re ** 2 + den.im ** 2); };
+P.emissivity = (lam, rho, tau, epsInf = 1) => 1 - P.reflectance(P.drudeEps(P.omegaFromLambda(lam), rho, tau, epsInf));
+P.hagenRubens = (lam, rho) => 2 * Math.sqrt(2 * EPS0 * P.omegaFromLambda(lam) * rho);   // needs ωτ ≪ 1 AND ε0ωρ ≪ 1
+P.hrExcess = (lam, rho, tau) => P.hagenRubens(lam, rho) / P.emissivity(lam, rho, tau) - 1;
+P.sensitivity = (lam, rho, tau, h = 1e-3) => {
+  const up = P.emissivity(lam, rho * (1 + h), tau / (1 + h)), dn = P.emissivity(lam, rho * (1 - h), tau / (1 - h));
+  return (Math.log(up) - Math.log(dn)) / (Math.log(1 + h) - Math.log(1 - h));
+};
+/* Regimes: ωτ ; skin depth δ = c/(ωκ) ; Λ = v_F τ ; ℓ_eff = Λ/|1 − iωτ| (Reuter–Sondheimer's complex path: to read) */
+P.regime = (lam, rho, n, kf, m = ME) => {
+  const tau = P.tauFromRho(rho, n, m), w = P.omegaFromLambda(lam), N = P.refractive(P.drudeEps(w, rho, tau));
+  const mfp = P.vF(kf, m) * tau, delta = C / (w * Math.abs(N.im)), leff = mfp / Math.hypot(1, w * tau);
+  return { tau, omegaTau: w * tau, mfp, delta, leff, leffOverDelta: leff / delta, kfMfp: kf * mfp, hrExcess: P.hrExcess(lam, rho, tau) };
+};
+/* Screening zones of the atlas (heuristic flags, not validated boundaries): 0 Hagen–Rubens within the tolerance
+   tol of local Drude, 1 local Drude, 2 penumbra, 3 anomalous skin, 4 Ioffe–Regel. ℓ_eff/δ equals the streaming
+   diagnostic |q|v_F/|γ − iω| with |q| ≈ 1/δ (audit 1, F3). Zone 0 is decided by the actual HR error, not by ωτ. */
+P.zone = (r, tol = 0.05) => (r.kfMfp < 3 ? 4 : r.leffOverDelta >= 1 ? 3 : r.leffOverDelta >= 0.3 ? 2 : Math.abs(r.hrExcess) <= tol ? 0 : 1);
+})();
+</script>
+
+<script>
+const D = {"presets": {"Na": {"rho": 4.3, "wp": 6.036173923230471, "src": "ρ(273 K) = 4.3 μΩ cm: Table 5.5 (total, units assumed μΩ cm). ω_p: free electrons with a = 4.23 Å (provisional, S-provisional-na)."}, "Al": {"rho": 2.7, "wp": 15.798064078309293, "src": "ω_p: free electrons from the book's k_F = 1.75 Å⁻¹ (Table 5.12 note). ρ(RT) ≈ 2.7 μΩ cm: from memory, no source read (S-memory-al)."}, "Cr": {"rho": 12.5, "wp": 5.0, "src": "A custom scenario at pure-Cr levels: ρ and ħω_p provisional (provisional); a room-temperature total, not a residual."}, "HEA": {"rho": 100.0, "wp": 5.0, "src": "A custom scenario at Cantor-alloy levels: every value provisional (provisional)."}}};
+LAB.lang = 'en';
+const P = window.PHYS, $ = id => document.getElementById(id);
+const S = { x1: 3.0, a1: -0.08, a2: 0, lam: 10, t: 0 };
+/* Y(x)/Y(0) for a constant form factor: 4[−x²cos x + 2x sin x + 2cos x − 2]/x⁴, x = 2k_F R (→ 1 as x → 0) */
+const Yn = x => x < 1e-3 ? 1 : 4 * (-x * x * Math.cos(x) + 2 * x * Math.sin(x) + 2 * Math.cos(x) - 2) / x ** 4;
+const w = () => [12 * Yn(S.x1), 6 * Yn(Math.SQRT2 * S.x1)];
+const drho = (a1, a2) => { const [w1, w2] = w(); return w1 * a1 + w2 * a2; };
+/* State B: same ρ, Δα1 of opposite sign, along the null direction (w2, −w1) */
+function stateB() { const [w1, w2] = w(), n = Math.hypot(w1, w2), u = [w2 / n, -w1 / n]; const s = (-2 * S.a1) / (u[0] || 1e-9); return [S.a1 + s * u[0], S.a2 + s * u[1]]; }
+const rho0 = D.presets.HEA.rho * P.UOHMCM, n0 = P.nFromOmegaP(D.presets.HEA.wp * P.E / P.HBAR);
+const eps = (lamUm, frac) => { const r = rho0 * (1 + frac); return P.emissivity(lamUm * 1e-6, r, P.tauFromRho(r, n0)); };
+const dEps = (lamUm, a1, a2) => 100 * (eps(lamUm, drho(a1, a2)) / eps(lamUm, 0) - 1);
+const cP = new LAB.Chart('cP', { aspect: 0.86, minH: 280, maxH: 440, m: { l: 52, r: 14, t: 14, b: 42 } });
+const cE = new LAB.Chart('cE', { aspect: 0.86, minH: 280, maxH: 440, m: { l: 58, r: 14, t: 14, b: 42 }, xlog: true });
+const R = 0.3;
+let bP = '';
+function draw() {
+  $('x1v').innerHTML = LAB.mx(LAB.num(S.x1, 2) + `\\;(2k_FR_2=${LAB.num(Math.SQRT2 * S.x1, 2)})`);
+  $('a1v').innerHTML = LAB.mx(LAB.num(S.a1, 3)); $('a2v').innerHTML = LAB.mx(LAB.num(S.a2, 3)); $('lamv').innerHTML = LAB.mx(`${LAB.num(S.lam, 1)}\\,\\mu\\mathrm m`);
+  const [w1, w2] = w(), B = stateB();
+  cP.layout().dom(-R, R, -R, R);
+  const iso = v => { const pts = []; if (Math.abs(w2) > Math.abs(w1)) { for (const a of [-R, R]) pts.push([a, (v - w1 * a) / w2]); } else { for (const b of [-R, R]) pts.push([(v - w2 * b) / w1, b]); } return cP.path(pts); };
+  let lines = ''; for (let k = -6; k <= 6; k++) if (k) lines += `<path d="${iso(k * 0.25 * Math.max(Math.abs(w1), Math.abs(w2)) * R / 3)}" stroke="var(--faint)" stroke-dasharray="4 4" fill="none"/>`;
+  const sc = 0.22 / Math.hypot(w1, w2);
+  bP = cP.frame('\\Delta\\alpha_1', '\\Delta\\alpha_2', { xt: [[-0.3, '-0.3'], [-0.15, '-0.15'], [0, '0'], [0.15, '0.15'], [0.3, '0.3']], yt: [[-0.3, '-0.3'], [-0.15, '-0.15'], [0, '0'], [0.15, '0.15'], [0.3, '0.3']], yOff: 42 })
+    + `<g clip-path="${cP.clip()}">${lines}<path d="${iso(drho(S.a1, S.a2))}" stroke="var(--accent)" stroke-width="2.4" fill="none"/>`
+    + `<line x1="${cP.sx(0)}" y1="${cP.sy(0)}" x2="${cP.sx(w1 * sc)}" y2="${cP.sy(w2 * sc)}" stroke="var(--road-b)" stroke-width="2.2"/>`
+    + `<circle cx="${cP.sx(B[0])}" cy="${cP.sy(B[1])}" r="6" fill="var(--surface)" stroke="var(--road-b)" stroke-width="2.5"/></g>`
+    + LAB.tl(cP.sx(w1 * sc) + 6, cP.sy(w2 * sc) - 6, 'w', { size: 14, color: 'var(--road-b)' })
+    + LAB.tl(cP.sx(B[0]) + 9, cP.sy(B[1]) + 4, 'B', { size: 14, color: 'var(--road-b)' });
+  const ys = [2, 25].flatMap(l => [dEps(l, S.a1, S.a2)]), lim = Math.max(0.2, ...ys.map(Math.abs)) * 1.3;
+  cE.layout().dom(2e-6, 25e-6, -lim, lim);
+  const curve = (a1, a2) => { const pts = []; for (let i = 0; i <= 80; i++) { const l = 2 * (12.5) ** (i / 80); pts.push([l * 1e-6, dEps(l, a1, a2)]); } return cE.path(pts); };
+  $('cE').innerHTML = cE.frame('\\lambda\\;(\\mu\\mathrm m)', '\\Delta\\varepsilon/\\varepsilon\\;(\\%)', { xt: [[2e-6, '2'], [5e-6, '5'], [1e-5, '10'], [2.5e-5, '25']], yOff: 44 })
+    + `<g clip-path="${cE.clip()}"><line x1="${cE.x0}" x2="${cE.x1}" y1="${cE.sy(0)}" y2="${cE.sy(0)}" stroke="var(--line)"/><path d="${curve(S.a1, S.a2)}" stroke="var(--accent)" stroke-width="3" fill="none"/>`
+    + `<path d="${curve(B[0], B[1])}" stroke="var(--road-b)" stroke-width="2" stroke-dasharray="7 5" fill="none"/></g>`;
+  read(); mark();
+}
+function mark() { const p = along(S.t); $('cP').innerHTML = bP + `<circle cx="${cP.sx(p[0])}" cy="${cP.sy(p[1])}" r="7" fill="var(--accent)" stroke="var(--surface)" stroke-width="2.5"/>`; }
+function read() {
+  const [w1, w2] = w(), B = stateB();
+  $('read').innerHTML = [['\\(w_1\\) (12 neighbours)', LAB.num(w1, 3)], ['\\(w_2\\) (6 neighbours)', LAB.num(w2, 3)],
+    ['A: \\((\\Delta\\alpha_1,\\Delta\\alpha_2)\\)', `(${LAB.num(S.a1, 3)},\\;${LAB.num(S.a2, 3)})`], ['B: \\((\\Delta\\alpha_1,\\Delta\\alpha_2)\\)', `(${LAB.num(B[0], 3)},\\;${LAB.num(B[1], 3)})`],
+    ['\\(\\Delta\\rho/\\rho\\), A and B', `${LAB.num(100 * drho(S.a1, S.a2), 2)}\\,\\%`], [`\\(\\Delta\\varepsilon/\\varepsilon\\) at ${LAB.num(S.lam, 1)} μm, A and B`, `${LAB.num(dEps(S.lam, S.a1, S.a2), 3)}\\,\\%`]]
+    .map(([k, v]) => `<dt>${LAB.md(k)}</dt><dd>${LAB.mx(v)}</dd>`).join('');
+}
+/* the walk from A to B along the line of equal ρ */
+const along = s => { const B = stateB(); return [S.a1 + s * (B[0] - S.a1), S.a2 + s * (B[1] - S.a2)]; };
+let tr;
+function stops() {
+  const B = stateB(), st = [];
+  const s0 = S.a1 / (S.a1 - B[0]);
+  if (s0 > 0.05 && s0 < 0.95) st.push({ s: s0, tex: '\\Delta\\alpha_1=0', txt: () => `No change in the first shell at all, every change in the second: \\(\\rho\\) is the same, and so is the emission at every wavelength.` });
+  if (Math.abs(S.a2 - B[1]) > 1e-6) { const s2 = S.a2 / (S.a2 - B[1]); if (s2 > 0.05 && s2 < 0.95 && Math.abs(s2 - s0) > 0.08) st.push({ s: s2, tex: '\\Delta\\alpha_2=0', txt: () => `Here only the first shell has changed.` }); }
+  return st.sort((a, b) => a.s - b.s);
+}
+function setStops(reset) {
+  const o = { stops: stops(), segKey: [S.x1, S.a1, S.a2].join(), seg: () => 'var(--accent)', label: () => 'from state A to state B along the line of equal ρ',
+    onMove: s => { S.t = s; mark(); }, begin: '\\text{A}', finish: '\\text{B}',
+    endTxt: () => `State B: \\(\\Delta\\alpha_1\\) has the opposite sign of A's, yet \\(\\rho\\) and the whole spectrum are identical. A single resistivity, or an emission spectrum that depends only on it, cannot tell them apart.` };
+  if (!tr) tr = new LAB.Transport('trW', Object.assign({ rate: 1 / 14 }, o));
+  else if (reset) tr.setPath(o); else { Object.assign(tr.o, o); tr.key = ''; tr.dirty = true; }
+}
+const bind = (id, k) => { $(id).value = S[k]; $(id).oninput = e => { S[k] = +e.target.value; draw(); setStops(false); }; };
+[['x1', 'x1'], ['a1', 'a1'], ['a2', 'a2'], ['lam', 'lam']].forEach(([i, k]) => bind(i, k));
+function texts() { document.querySelectorAll('[data-md]').forEach(el => { el.dataset.src = el.dataset.src || el.innerHTML; el.innerHTML = LAB.md(el.dataset.src); }); }
+LAB.onTex(() => { LAB.relabelTransports(); texts(); draw(); setStops(false); });
+let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 150); });
+draw(); setStops(true);
+</script>

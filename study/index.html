@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Equation maps · slice S1 – Rossiter · the physics</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<link href="../assets/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-html-afe927e19676d0e50b1726048be49fb1.min.css" rel="stylesheet" append-hash="true" data-mode="light">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<style>html{ scroll-behavior: smooth; }</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<!-- KaTeX auto-render: publication titles carry TeX inside generated HTML that
+     Quarto's own math pipeline never sees (same approach as thermomat). -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+/* The header ribbon is sticky; the side columns and anchor targets need its height. */
+(function () {
+  function headH() {
+    var t = document.querySelector(".topline"), h = document.querySelector(".site-head");
+    var px = (t ? t.offsetHeight : 0) + (h ? h.offsetHeight : 0);
+    if (px) document.documentElement.style.setProperty("--head-h", px + "px");
+  }
+  document.addEventListener("DOMContentLoaded", headH);
+  window.addEventListener("load", headH);
+  window.addEventListener("resize", headH);
+})();
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }, { left: "\\(", right: "\\)", display: false }],
+      throwOnError: false
+    });
+  }
+  /* Quarto's KaTeX pipeline writes <span class="math inline">TeX</span> without delimiters and renders
+     them in a loop that reads firstChild.data; that loop dies at the first span the auto-render above
+     has already turned into KaTeX markup, leaving every later formula raw. Render the rest here. */
+  if (window.katex) {
+    document.querySelectorAll(".math").forEach(function (el) {
+      if (!el.querySelector(".katex")) {
+        var t = el.textContent.replace(/^\s*\\[\(\[]/, "").replace(/\\[\)\]]\s*$/, "");
+        try { katex.render(t, el, { displayMode: el.classList.contains("display"), throwOnError: false }); } catch (e) {}
+      }
+      /* Quarto's loop would still visit this span and wipe it (firstChild is now an element, not text):
+         take it out of its sight. No stylesheet of the site depends on the class; KaTeX's own output carries the layout. */
+      el.classList.remove("math"); el.classList.add("math-done");
+    });
+  }
+});
+</script>
+
+
+<link rel="stylesheet" href="../assets/styles/theme.css">
+<link rel="stylesheet" href="../assets/styles/site.css">
+<link rel="stylesheet" href="../assets/styles/book.css">
+<link rel="stylesheet" href="../assets/styles/project.css">
+</head>
+
+<body class="book-page">
+
+<div class="topline"></div>
+<header class="site-head">
+  <div class="site-head__inner">
+    <a href="../index.html" class="wordmark">Rossiter <span class="accent">· the physics</span>
+      <span class="wordmark-sub">studying <i>The electrical resistivity of metals and alloys</i> (1987) in layers, towards the optical response of metals</span>
+    </a>
+    <nav class="site-nav">
+      <a href="../index.html">Overview</a>
+      <a href="../atlas.html">Atlas</a>
+      <a href="../artifacts.html">Artifacts</a>
+      <a href="../study/index.html">Study</a>
+      <a href="../gapmap.html">Gaps</a>
+    </nav>
+  </div>
+</header>
+<!-- generated by tools/build.py -->
+<div class="docs">
+<nav class="docs-nav" aria-label="Site sections">
+<button class="docs-fold" type="button" data-fold="nav" aria-label="Hide the navigation" title="Hide the navigation">‹</button>
+<details class="group" open=""><summary class="t">Overview</summary><ul><li><a href="../index.html">Overview</a></li></ul></details>
+<details class="group" open=""><summary class="t">See</summary><ul><li><a href="../atlas.html">The atlas</a></li><li><a href="../artifacts.html">All artifacts</a></li><li><a href="../artifacts/phonon.html">Phonon scattering</a></li><li><a href="../artifacts/bridge.html">From scattering to emission</a></li><li><a href="../artifacts/ladder.html">The ladder of lengths</a></li><li><a href="../artifacts/nullspace.html">What one number cannot tell</a></li><li><a href="../artifacts/sro.html">Short-range order seen in the emission</a></li></ul></details>
+<details class="group" open=""><summary class="t">Study</summary><ul><li><a href="../study/index.html">Equation maps</a></li><li><a href="../gapmap.html">Where the gaps are</a></li><li><a href="../gaps.html">The list of gaps</a></li><li><a href="../atoms.html">The atoms</a></li></ul></details>
+</nav>
+<div class="docs-main">
+
+<header id="title-block-header">
+<h1 class="title">Equation maps · slice S1</h1>
+
+</header>
+
+
+<p>Each equation of slice S1 on one page, as a map: <strong>where it holds</strong>, what it <strong>comes from</strong>, what it <strong>leads to and explains</strong>, what it <strong>does not explain</strong>, and how it <strong>extends</strong>, assuming what. The gaps around it come from the <a href="../gaps.html">list of gaps</a>, which stays the reference. Ten equations carry a study note written from the book; the others are computed from the two readings and will grow as notes are added.</p>
+<p><a href="../gapmap.html">Where the gaps are</a>: all the gaps on one map.</p>
+<h2 id="chapter-1">Chapter 1</h2>
+<div class="eqidx">
+<p><a class="eqi" href="eq-1-1.html"><span class="l">(1.1)</span><span class="n">Definition of resistivity from measured v, i, a, l (or resistance r)</span><span class="g"></span></a> <a class="eqi" href="eq-1-2.html"><span class="l">(1.2)</span><span class="n">Fermi golden rule scattering probability k → k’ with final DOS N(E_F)</span><span class="g">1 gap</span></a> <a class="eqi has" href="eq-1-3.html"><span class="l">(1.3)</span><span class="n">The angle-weighted scattering rate</span><span class="g">5 gaps · note</span></a> <a class="eqi" href="eq-1-3b.html"><span class="l">(1.3b)</span><span class="n">Unnumbered alternative of (1.3) with sin theta d theta</span><span class="g"></span></a> <a class="eqi" href="eq-1-4.html"><span class="l">(1.4)</span><span class="n">Geometry: k_x and k’_x in terms of α, θ, φ; φ-average gives (k_x−k’_x)/k_x = …</span><span class="g">1 gap</span></a> <a class="eqi has" href="eq-1-5.html"><span class="l">(1.5)</span><span class="n">The Drude resistivity</span><span class="g">6 gaps · note</span></a> <a class="eqi has" href="eq-1-6.html"><span class="l">(1.6)</span><span class="n">The mean free path</span><span class="g">7 gaps · note</span></a> <a class="eqi" href="eq-1-7.html"><span class="l">(1.7)</span><span class="n">Matthiessen’s rule for dilute alloys ρ_tot = ρ_0 + ρ_h(T)</span><span class="g">1 gap</span></a> <a class="eqi" href="eq-1-8.html"><span class="l">(1.8)</span><span class="n">Matthiessen-type decomposition for concentrated alloys ρ_tot = ρ_0 + ρ_p(T)</span><span class="g"></span></a> <a class="eqi has" href="eq-1-9.html"><span class="l">(1.9)</span><span class="n">Matthiessen’s rule with a magnetic term</span><span class="g">4 gaps · note</span></a> <a class="eqi" href="eq-1-10.html"><span class="l">(1.10)</span><span class="n">Free-electron energy E = ħ²k²/2m</span><span class="g"></span></a> <a class="eqi" href="eq-1-11.html"><span class="l">(1.11)</span><span class="n">Fermi energy of N s-like electrons in volume Ω</span><span class="g"></span></a> <a class="eqi" href="eq-1-12.html"><span class="l">(1.12)</span><span class="n">Density of states as a surface integral of 1/|∇E(k)| (factor 1/4π³, both spins)</span><span class="g">1 gap</span></a> <a class="eqi" href="eq-1-13.html"><span class="l">(1.13)</span><span class="n">Free-electron density of states N(E) = mk/(π²ħ²)</span><span class="g">1 gap</span></a> <a class="eqi" href="eq-1-14.html"><span class="l">(1.14)</span><span class="n">Plane-wave free-electron wavefunction normalised in Ω</span><span class="g">1 gap</span></a> <a class="eqi has" href="eq-1-15.html"><span class="l">(1.15)</span><span class="n">Crystal-momentum conservation in scattering</span><span class="g">6 gaps · note</span></a> <a class="eqi" href="eq-1-16.html"><span class="l">(1.16)</span><span class="n">Exchange energy between conduction-electron spin and other spins</span><span class="g"></span></a> <a class="eqi" href="eq-1-17.html"><span class="l">(1.17)</span><span class="n">Gaussian wavepacket centred on k_0</span><span class="g">1 gap</span></a> <a class="eqi" href="eq-1-18.html"><span class="l">(1.18)</span><span class="n">Group velocity v(k) = (1/ħ) dE/dk</span><span class="g"></span></a> <a class="eqi" href="eq-1-19.html"><span class="l">(1.19)</span><span class="n">Rate of energy gain under a force F</span><span class="g"></span></a> <a class="eqi" href="eq-1-20.html"><span class="l">(1.20)</span><span class="n">Semiclassical equation of motion ħ dk/dt = F (external forces only)</span><span class="g"></span></a> <a class="eqi" href="eq-1-21.html"><span class="l">(1.21)</span><span class="n">Equation of motion in an electric field ħ dk/dt = eE</span><span class="g">1 gap</span></a> <a class="eqi" href="eq-1-22.html"><span class="l">(1.22)</span><span class="n">Normalisation of f: number of electrons in dr dk is (4π³)⁻¹ f dk dr</span><span class="g"></span></a> <a class="eqi" href="eq-1-23.html"><span class="l">(1.23)</span><span class="n">Equilibrium Fermi-Dirac distribution f_0(k,r) with local T(r)</span><span class="g">2 gaps</span></a> <a class="eqi" href="eq-1-24.html"><span class="l">(1.24)</span><span class="n">Transport equation: total time derivative of f equals collision term</span><span class="g"></span></a> <a class="eqi" href="eq-1-25.html"><span class="l">(1.25)</span><span class="n">Expanded total derivative (∂_t, drift in r, drift in k)</span><span class="g"></span></a> <a class="eqi" href="eq-1-26.html"><span class="l">(1.26)</span><span class="n">Boltzmann equation with electric field E and magnetic field H</span><span class="g">1 gap</span></a> <a class="eqi" href="eq-1-27.html"><span class="l">(1.27)</span><span class="n">Definition of Q_kk’: rate of scattering into dk’ (empty) = Q dk’ Ω/(2π)³</span><span class="g">1 gap</span></a> <a class="eqi" href="eq-1-28.html"><span class="l">(1.28)</span><span class="n">Out-scattering rate with Pauli blocking (1−f_k’)</span><span class="g"></span></a> <a class="eqi" href="eq-1-29.html"><span class="l">(1.29)</span><span class="n">In-scattering rate with (1−f_k) and f_k’</span><span class="g"></span></a> <a class="eqi" href="eq-1-30.html"><span class="l">(1.30)</span><span class="n">Full non-linear collision integral (in − out)</span><span class="g"></span></a> <a class="eqi" href="eq-1-31.html"><span class="l">(1.31)</span><span class="n">Split f = f_0 + g (deviation from equilibrium)</span><span class="g"></span></a> <a class="eqi" href="eq-1-32.html"><span class="l">(1.32)</span><span class="n">Linearised collision integral ∫(g_k’−g_k)Q dk’</span><span class="g"></span></a> <a class="eqi" href="eq-1-33.html"><span class="l">(1.33)</span><span class="n">Linearised Boltzmann equation with thermal gradient and electric field, no H</span><span class="g"></span></a> <a class="eqi" href="eq-1-34.html"><span class="l">(1.34)</span><span class="n">Chain rule ∂f_0/∂k = (∂f_0/∂E) ħ v(k)</span><span class="g"></span></a> <a class="eqi" href="eq-1-35.html"><span class="l">(1.35)</span><span class="n">Spatial gradient of f approximated through ∂f_0/∂T ∇T</span><span class="g"></span></a> <a class="eqi" href="eq-1-36.html"><span class="l">(1.36)</span><span class="n">Relaxation time approximation −(f_k−f_0)/τ_k = −g_k/τ_k</span><span class="g"></span></a> <a class="eqi" href="eq-1-37.html"><span class="l">(1.37)</span><span class="n">Current density as integral of e v(k) f over k (both spins, 1/4π³)</span><span class="g"></span></a> <a class="eqi" href="eq-1-38.html"><span class="l">(1.38)</span><span class="n">Current from the deviation g only (no equilibrium current)</span><span class="g"></span></a> <a class="eqi" href="eq-1-39.html"><span class="l">(1.39)</span><span class="n">RTA solution g_k = eτ_k(−∂f_0/∂E) v·E</span><span class="g">2 gaps</span></a> <a class="eqi" href="eq-1-40.html"><span class="l">(1.40)</span><span class="n">Current as energy and constant-energy-surface integral</span><span class="g"></span></a> <a class="eqi" href="eq-1-41.html"><span class="l">(1.41)</span><span class="n">Current as Fermi-surface integral after −∂f_0/∂E → δ</span><span class="g"></span></a> <a class="eqi" href="eq-1-42.html"><span class="l">(1.42)</span><span class="n">Ohm’s law J = σ·E (tensor)</span><span class="g"></span></a> <a class="eqi" href="eq-1-43.html"><span class="l">(1.43)</span><span class="n">Ohm’s law in components J_i = σ_ij E_j</span><span class="g"></span></a> <a class="eqi" href="eq-1-44.html"><span class="l">(1.44)</span><span class="n">Conductivity tensor components as Fermi-surface integral of τ v_i v_j/|v|</span><span class="g"></span></a> <a class="eqi" href="eq-1-45.html"><span class="l">(1.45)</span><span class="n">Resistivity of a rod at angles α_i to principal axes</span><span class="g"></span></a> <a class="eqi has" href="eq-1-46.html"><span class="l">(1.46)</span><span class="n">Cubic conductivity in the relaxation-time approximation</span><span class="g">5 gaps · note</span></a> <a class="eqi" href="eq-1-47.html"><span class="l">(1.47)</span><span class="n">General collision probability 1/τ(k) as integral over k’ including (1−f_k’), …</span><span class="g">1 gap</span></a> <a class="eqi" href="eq-1-48.html"><span class="l">(1.48)</span><span class="n">Kohler definition f_k = f_0 − Φ_k ∂f_0/∂E</span><span class="g"></span></a> <a class="eqi" href="eq-1-49.html"><span class="l">(1.49)</span><span class="n">Trial function as linear combination of standard functions</span><span class="g"></span></a> <a class="eqi" href="eq-1-50.html"><span class="l">(1.50)</span><span class="n">Identity −∂f_0/∂E = f_0(1−f_0)/k_BT</span><span class="g">1 gap</span></a> <a class="eqi" href="eq-1-51.html"><span class="l">(1.51)</span><span class="n">Linearised Boltzmann equation in terms of Φ_k and equilibrium transition rates …</span><span class="g">1 gap</span></a> <a class="eqi" href="eq-1-52.html"><span class="l">(1.52)</span><span class="n">Definition of actual transition rate P_kk’ = f_k(1−f_k’)Q_kk’</span><span class="g">2 gaps</span></a> <a class="eqi" href="eq-1-53.html"><span class="l">(1.53)</span><span class="n">Variational resistivity: minimum of ratio of ∬(Φ_k−Φ_k’)²P over [e∫vΦ ∂f_0/∂E …</span><span class="g">1 gap</span></a> <a class="eqi" href="eq-1-54.html"><span class="l">(1.54)</span><span class="n">General solution of linearised Boltzmann equation via vector mean free path Λ(k)</span><span class="g">1 gap</span></a> <a class="eqi" href="eq-1-55.html"><span class="l">(1.55)</span><span class="n">Boltzmann equation for Λ(k) (Taylor 1963)</span><span class="g">2 gaps</span></a> <a class="eqi" href="eq-1-56.html"><span class="l">(1.56)</span><span class="n">Separable kernel allowing closed-form solution (Sondheimer)</span><span class="g"></span></a> <a class="eqi" href="eq-1-57.html"><span class="l">(1.57)</span><span class="n">Anisotropic relaxation time defined by Λ = τ(k)v(k) (criticised by Ziman)</span><span class="g">1 gap</span></a> <a class="eqi" href="eq-1-58.html"><span class="l">(1.58)</span><span class="n">Sorbello definition of τ(k) from the collision term −g_k/τ(k)</span><span class="g">1 gap</span></a> <a class="eqi" href="eq-1-59.html"><span class="l">(1.59)</span><span class="n">Deviation g in terms of the field-direction relaxation time τ_z</span><span class="g">1 gap</span></a> <a class="eqi" href="eq-1-60.html"><span class="l">(1.60)</span><span class="n">Integral equation for τ_z(k) (k, k’ on FS)</span><span class="g"></span></a> <a class="eqi" href="eq-1-61.html"><span class="l">(1.61)</span><span class="n">σ_zz from τ_z (Sorbello)</span><span class="g"></span></a> <a class="eqi" href="eq-1-62.html"><span class="l">(1.62)</span><span class="n">Component vector mean free path Λ_i = v_i τ_i</span><span class="g">1 gap</span></a> <a class="eqi" href="eq-1-63.html"><span class="l">(1.63)</span><span class="n">Taylor/Coleridge relaxation time τ = v·Λ/(v·v)</span><span class="g">2 gaps</span></a> <a class="eqi" href="eq-1-64.html"><span class="l">(1.64)</span><span class="n">Cubic conductivity in terms of v·Λ</span><span class="g"></span></a> <a class="eqi" href="eq-1-65.html"><span class="l">(1.65)</span><span class="n">Relation between Taylor/Coleridge τ and Sorbello τ_i</span><span class="g">1 gap</span></a> <a class="eqi" href="eq-1-66.html"><span class="l">(1.66)</span><span class="n">Iterative form of the vector mean free path equation (Coleridge)</span><span class="g">1 gap</span></a> <a class="eqi" href="eq-1-67.html"><span class="l">(1.67)</span><span class="n">True mean collision time τ_0(k) = (Σ_k’ Q_kk’)⁻¹</span><span class="g">2 gaps</span></a> <a class="eqi" href="eq-1-68.html"><span class="l">(1.68)</span><span class="n">Ziman approximation for anisotropic 1/τ(k) with velocity-angle weighting</span><span class="g">1 gap</span></a> <a class="eqi" href="eq-1-69.html"><span class="l">(1.69)</span><span class="n">What Matthiessen’s rule requires: inverse averaged τ additive</span><span class="g">2 gaps</span></a> <a class="eqi" href="eq-1-70.html"><span class="l">(1.70)</span><span class="n">What eq. 1.3-type averages give: averaged 1/τ additive</span><span class="g"></span></a> <a class="eqi has" href="eq-1-71.html"><span class="l">(1.71)</span><span class="n">Matthiessen’s inequality</span><span class="g">6 gaps · note</span></a> <a class="eqi" href="eq-1-72.html"><span class="l">(1.72)</span><span class="n">Kubo formula: σ from current-current time correlation</span><span class="g">1 gap</span></a> <a class="eqi" href="eq-1-73.html"><span class="l">(1.73)</span><span class="n">Force-force correlation expression for ρ</span><span class="g">2 gaps</span></a> <a class="eqi" href="eq-1-74.html"><span class="l">(1.74)</span><span class="n">Optical theorem: total transition probability 1/τ_0 from Im of forward T-matrix</span><span class="g">1 gap</span></a></p>
+</div>
+<h2 id="chapter-5">Chapter 5</h2>
+<div class="eqidx">
+<p><a class="eqi" href="eq-5-1.html"><span class="l">(5.1)</span><span class="n">Linearised collision term written with Φ_k</span><span class="g"></span></a> <a class="eqi" href="eq-5-2.html"><span class="l">(5.2)</span><span class="n">1/τ_k by comparison with the RTA, weighted by (1 − Φ_k’/Φ_k)</span><span class="g">2 gaps</span></a> <a class="eqi" href="eq-5-3.html"><span class="l">(5.3)</span><span class="n">General trial function Φ_k = αk·x̂</span><span class="g">1 gap</span></a> <a class="eqi" href="eq-5-4.html"><span class="l">(5.4)</span><span class="n">1/τ_k with (1−cosθ) weighting</span><span class="g">1 gap</span></a> <a class="eqi" href="eq-5-5.html"><span class="l">(5.5)</span><span class="n">Golden rule Q = (2π/ħ)|⟨k+q|W|k⟩|²</span><span class="g">2 gaps</span></a> <a class="eqi" href="eq-5-6.html"><span class="l">(5.6)</span><span class="n">1/τ_k as integral over the constant-energy surface</span><span class="g">1 gap</span></a> <a class="eqi" href="eq-5-7.html"><span class="l">(5.7)</span><span class="n">1/τ_k for spherical FS (ring dS’ = 2πk’² sinθ dθ, dE/dk = ħ²k_F/m)</span><span class="g"></span></a> <a class="eqi" href="eq-5-8.html"><span class="l">(5.8)</span><span class="n">1/τ_k as integral over scattering vector q from 0 to 2k_F with q³ weighting</span><span class="g">1 gap</span></a> <a class="eqi" href="eq-5-9a.html"><span class="l">(5.9a)</span><span class="n">Ziman equation in terms of the total matrix element of W</span><span class="g">1 gap</span></a> <a class="eqi" href="eq-5-9b.html"><span class="l">(5.9b)</span><span class="n">Ziman equation factorised into structure factor and form factor</span><span class="g">2 gaps</span></a> <a class="eqi" href="eq-5-10.html"><span class="l">(5.10)</span><span class="n">Constant C = 3πm²Ω_0/(4ħ³e²k_F⁶)</span><span class="g">1 gap</span></a> <a class="eqi" href="eq-5-135.html"><span class="l">(5.135)</span><span class="n">Ionic displacements as sum over vibration modes Q, j</span><span class="g">2 gaps</span></a> <a class="eqi" href="eq-5-136.html"><span class="l">(5.136)</span><span class="n">Structure factor of the displaced lattice to first order in displacements</span><span class="g"></span></a> <a class="eqi" href="eq-5-137.html"><span class="l">(5.137)</span><span class="n">First-order electron-phonon terms: lattice sums at q∓Q</span><span class="g">2 gaps</span></a> <a class="eqi" href="eq-5-138.html"><span class="l">(5.138)</span><span class="n">Normal-process phonon matrix element (g = 0, q = Q)</span><span class="g">1 gap</span></a> <a class="eqi" href="eq-5-139.html"><span class="l">(5.139)</span><span class="n">Umklapp-process phonon matrix element (g ≠ 0)</span><span class="g">2 gaps</span></a> <a class="eqi" href="eq-5-140.html"><span class="l">(5.140)</span><span class="n">High-T mean-square N|q·u|² from Debye/Einstein model, ∝ T and independent of q</span><span class="g">1 gap</span></a> <a class="eqi" href="eq-5-141.html"><span class="l">(5.141)</span><span class="n">Low-T N|q·u|² with Bose factor (ħω/k_BT)/(exp(ħω/k_BT)−1)</span><span class="g">3 gaps</span></a> <a class="eqi" href="eq-5-142.html"><span class="l">(5.142)</span><span class="n">Ziman variational phonon resistivity with trial function 5.3 (Fermi-surface …</span><span class="g">3 gaps</span></a> <a class="eqi" href="eq-5-143.html"><span class="l">(5.143)</span><span class="n">OPW electron-phonon matrix element V_Q,q = −i(e_Q·q)C(q)</span><span class="g"></span></a> <a class="eqi has" href="eq-5-144.html"><span class="l">(5.144)</span><span class="n">Ziman’s phonon resistivity of a free-electron metal</span><span class="g">9 gaps · note</span></a> <a class="eqi" href="eq-5-145.html"><span class="l">(5.145)</span><span class="n">Phonon resistivity in Ziman form with thermal structure factor |S(q)|²</span><span class="g">3 gaps</span></a> <a class="eqi" href="eq-5-146.html"><span class="l">(5.146)</span><span class="n">Angular average of the one-phonon structure function gives |S(q)|²; unnumbered …</span><span class="g">3 gaps</span></a> <a class="eqi" href="eq-5-146b.html"><span class="l">(5.146b)</span><span class="n">Unnumbered definition of the structure function with the thermal factor …</span><span class="g">1 gap</span></a> <a class="eqi" href="eq-5-147.html"><span class="l">(5.147)</span><span class="n">Dynamical structure factor 𝒮(q,ω) (van Hove); unnumbered δ_i(t) follows</span><span class="g">1 gap</span></a> <a class="eqi" href="eq-5-147b.html"><span class="l">(5.147b)</span><span class="n">Unnumbered time-dependent displacement delta_i(t) = u exp[i(Q.r_i - omega t)]</span><span class="g"></span></a> <a class="eqi" href="eq-5-148.html"><span class="l">(5.148)</span><span class="n">Baym resistivity with frequency integral of 𝒮’(q,ω)</span><span class="g">2 gaps</span></a> <a class="eqi" href="eq-5-149.html"><span class="l">(5.149)</span><span class="n">Structure factor from the dynamical matrix 𝒮(q) = (k_BT/M) q·D⁻¹(q)·q</span><span class="g">3 gaps</span></a></p>
+</div>
+<h2 id="appendix-d-e">Appendix D–E</h2>
+<div class="eqidx">
+<p><a class="eqi" href="eq-a-19.html"><span class="l">(A.19)</span><span class="n">Phonon (normal-process) resistivity integral combining 5.9a with 5.138/5.139</span><span class="g">3 gaps</span></a> <a class="eqi" href="eq-a-20.html"><span class="l">(A.20)</span><span class="n">Reduced variable ζ = ħω_Q/k_BT = qΘ_D/(q_D T) (Debye dispersion)</span><span class="g">2 gaps</span></a> <a class="eqi has" href="eq-a-21.html"><span class="l">(A.21)</span><span class="n">Bloch’s T⁵ law in Debye form</span><span class="g">9 gaps · note</span></a> <a class="eqi" href="eq-a-22.html"><span class="l">(A.22)</span><span class="n">Allowed wavevectors in a periodic cube k = (2π/L)M</span><span class="g">1 gap</span></a> <a class="eqi" href="eq-a-23.html"><span class="l">(A.23)</span><span class="n">Counting occupied states: (8π/3)M_F³ = nL³</span><span class="g">1 gap</span></a> <a class="eqi has" href="eq-a-24.html"><span class="l">(A.24)</span><span class="n">The free-electron Fermi wavenumber</span><span class="g">5 gaps · note</span></a> <a class="eqi" href="eq-a-25.html"><span class="l">(A.25)</span><span class="n">Electron density n = Nη/a_0³</span><span class="g">1 gap</span></a> <a class="eqi" href="eq-a-26.html"><span class="l">(A.26)</span><span class="n">(k_F a_0)³ = 3π²Nη</span><span class="g">1 gap</span></a> <a class="eqi" href="eq-a-27.html"><span class="l">(A.27)</span><span class="n">2k_F R_i in terms of valence, atoms per cell and shell integers</span><span class="g">2 gaps</span></a> <a class="eqi" href="eq-a-28.html"><span class="l">(A.28)</span><span class="n">Energy of state M: E_M = (ħ²/2m)(2π/L)²M²</span><span class="g"></span></a> <a class="eqi" href="eq-a-29.html"><span class="l">(A.29)</span><span class="n">Fermi velocity v_F = ħ(3π²n)^{1/3}/m</span><span class="g"></span></a></p>
+</div>
+
+
+<!-- Closes the reading column opened by _gen/docs-nav.html, adds the right
+     "On this page" list, and wires: current-page marking in the left nav,
+     breadcrumbs, the page TOC (from h2/h3 in the reading column) and a
+     scroll-spy. Pure DOM, no library. -->
+  </div>
+  <aside class="docs-toc"><button class="docs-fold" type="button" data-fold="toc" aria-label="Hide the page outline" title="Hide the page outline">›</button><div class="t">On this page</div><ol></ol></aside>
+</div>
+<script>
+(function () {
+  /* 0. The two side panels fold on their chevrons; the choice is remembered in this browser. */
+  var docs = document.querySelector('.docs');
+  if (docs) {
+    var store = {};
+    try { store = JSON.parse(localStorage.getItem('docs-fold') || '{}'); } catch (e) { store = {}; }
+    function apply() {
+      docs.classList.toggle('nav-folded', !!store.nav);
+      docs.classList.toggle('toc-folded', !!store.toc);
+      document.querySelectorAll('.docs-fold').forEach(function (b) {
+        var which = b.getAttribute('data-fold'), folded = !!store[which];
+        b.innerHTML = (which === 'nav') === folded ? '&rsaquo;' : '&lsaquo;';
+        var what = which === 'nav' ? 'the navigation' : 'the page outline';
+        b.title = (folded ? 'Show ' : 'Hide ') + what; b.setAttribute('aria-label', b.title);
+      });
+    }
+    document.querySelectorAll('.docs-fold').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var which = b.getAttribute('data-fold'); store[which] = !store[which];
+        try { localStorage.setItem('docs-fold', JSON.stringify(store)); } catch (e) {}
+        apply();
+      });
+    });
+    apply();
+  }
+  /* 0b. The header ribbon: mark the entry whose section holds this page. Quarto rewrites the hrefs to
+     relative paths, so folders are read from the resolved URLs; the Overview link gives the site root. */
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.site-nav a'));
+    if (!links.length) return;
+    /* a served URL may end in '/' (GitHub Pages: …/about/); read it as …/about/index.html */
+    function folder(path) { if (/\/$/.test(path)) path += 'index.html'; var s = path.split('/').filter(Boolean); return s.length > 1 ? s[s.length - 2] : ''; }
+    var wm = document.querySelector('a.wordmark');            // the wordmark links to the site root
+    var root = folder((wm || links[0]).pathname);
+    var map = { about: "log" };
+    function key(path) { var f = folder(path); if (f === root) return 'overview'; return map[f] || f; }
+    var here = key(location.pathname);
+    links.forEach(function (a) { a.classList.toggle('current', key(a.pathname) === here); });
+  })();
+
+  var main = document.querySelector('.docs-main');
+  var nav = document.querySelector('.docs-nav');
+  var toc = document.querySelector('.docs-toc ol');
+  if (!main || !nav || !toc) return;
+
+  /* 1. Left nav: mark the current page (and section, if the hash matches). */
+  var here = location.pathname.replace(/\/index\.html$/, '/');
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var pageLink = null, hashLink = null;
+  links.forEach(function (a) {
+    var p = a.pathname.replace(/\/index\.html$/, '/');
+    if (p !== here) return;
+    if (!a.hash && !pageLink) pageLink = a;
+    if (a.hash && a.hash === location.hash) hashLink = a;
+  });
+  var cur = hashLink || pageLink;
+  if (cur) {
+    cur.classList.add('current');
+    var det = cur.closest('details.group');
+    if (det) { det.open = true; det.classList.add('has-current'); }
+    /* Breadcrumbs: group title › page (› section). */
+    var crumbs = document.createElement('div');
+    crumbs.className = 'docs-crumbs';
+    var g = det ? det.querySelector('summary.t') : null;
+    var parts = [];
+    function push(t) { if (t && parts[parts.length - 1] !== t) parts.push(t); }
+    if (g) push(g.textContent.trim());
+    if (pageLink && pageLink !== cur) push(pageLink.textContent.trim());
+    push(cur.textContent.trim());
+    crumbs.innerHTML = parts.map(function (t, i) {
+      return (i ? '<span class="sep">›</span>' : '') + '<span>' + t.replace(/</g, '&lt;') + '</span>';
+    }).join('');
+    main.insertBefore(crumbs, main.firstChild);
+  }
+
+  /* 2. Right "On this page": h2 and h3 of the reading column. */
+  var used = {};
+  var heads = Array.prototype.slice.call(main.querySelectorAll('h2, h3')).filter(function (h) {
+    if (h.closest('.site-foot, .featured-band, .msg-grid, [data-toc="no"]')) return false;
+    if (h.classList.contains('unnumbered') || h.id === 'contenido') return false;
+    return h.textContent.trim().length > 0;
+  });
+  heads.forEach(function (h) {
+    if (!h.id) {
+      var s = h.textContent.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+        .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'sec';
+      while (used[s] || document.getElementById(s)) s += '-';
+      h.id = s;
+    }
+    used[h.id] = true;
+    var li = document.createElement('li');
+    if (h.tagName === 'H3') li.className = 'l3';
+    var a = document.createElement('a');
+    a.href = '#' + h.id;
+    /* This runs before KaTeX has rendered the headings, so a heading with mathematics still holds TeX
+       source: copy its markup, including the math spans, and let the page's KaTeX pass render the copy. */
+    var copy = h.cloneNode(true);
+    copy.querySelectorAll('.katex-mathml, annotation, .anchorjs-link').forEach(function (n) { n.remove(); });
+    var label = copy.textContent.trim().replace(/\s+/g, ' ');
+    if (copy.querySelector('.math, .math-done, .katex')) a.innerHTML = copy.innerHTML.trim();
+    else a.textContent = label.length > 72 ? label.slice(0, 70).replace(/[\s,;:]+\S*$/, '') + '…' : label;
+    a.title = label;
+    li.appendChild(a);
+    toc.appendChild(li);
+  });
+  if (!heads.length) { document.querySelector('.docs-toc').hidden = true; return; }
+
+  /* 3. Scroll-spy. */
+  var items = Array.prototype.slice.call(toc.querySelectorAll('a'));
+  function spy() {
+    var y = window.scrollY + 120, best = null;
+    heads.forEach(function (h) { if (h.getBoundingClientRect().top + window.scrollY <= y) best = h; });
+    items.forEach(function (a) { a.classList.toggle('current', best && a.getAttribute('href') === '#' + best.id); });
+  }
+  window.addEventListener('scroll', spy, { passive: true });
+  window.addEventListener('hashchange', spy);
+  spy();
+})();
+</script>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <h4>What this is</h4>
+        <p>A study of the physics of P. L. Rossiter's book (Cambridge University Press, 1987) in layers: an atlas of the physical system, interactive pages that compute, a map of every equation of the first slice and a map of the gaps. The book itself is not reproduced; equations are cited by their number.</p>
+        <div class="cite-block">Josu M. Igartua · Fisika Saila, EHU</div>
+      </div>
+      <div><h4>See</h4><ul><li><a href="../atlas.html">The atlas</a></li><li><a href="../artifacts.html">Interactive pages</a></li></ul></div>
+      <div><h4>Study</h4><ul><li><a href="../study/index.html">Equation maps</a></li><li><a href="../gapmap.html">Where the gaps are</a></li><li><a href="../gaps.html">The list of gaps</a></li></ul></div>
+      <div><h4>Status</h4><ul><li>Exploratory, for study: readings paired by machine, notes to be checked</li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Josu M. Igartua</span>
+      <span>Quarto · family design kit, book layer</span>
+    </div>
+  </div>
+</footer>
+<!-- Family design kit, BOOK LAYER v1.0: the book's behaviour. Pure DOM, no library.
+     1. the chapter tab of this page is marked current;
+     2. tables: header names copied onto each cell (the phone layout stacks rows);
+     3. nothing scrolls sideways: a display equation (with its number) or a table wider than
+        the column is scaled down until it fits; runs again after KaTeX and on resize;
+     4. the search box: book-search.json (one record per section) loaded on first use. -->
+<script>
+(function () {
+  /* 1. Current chapter tab */
+  var here = location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.book-tabs a').forEach(function (a) {
+    a.classList.toggle('current', (a.pathname.split('/').pop() || 'index.html') === here);
+  });
+  var cur = document.querySelector('.book-menu__list a.current'), sum = document.querySelector('.book-menu > summary');
+  if (cur && sum && here !== 'index.html') sum.textContent = cur.textContent;
+  document.addEventListener('click', function (e) {
+    var m = document.querySelector('.book-menu');
+    if (m && m.open && !e.target.closest('.book-menu')) m.open = false;
+  });
+
+  /* The sticky part of the page is the ribbon and the chapter bar (the title header scrolls away): the kit's
+     --head-h (side panels, anchor targets) must measure those. Runs after the kit's own measure. */
+  function barH() {
+    var t = document.querySelector('.topline'), b = document.querySelector('.book-tabs');
+    var px = (t ? t.offsetHeight : 0) + (b ? b.offsetHeight : 0);
+    if (px) document.documentElement.style.setProperty('--head-h', px + 'px');
+  }
+  barH();
+  document.addEventListener('DOMContentLoaded', barH);
+  window.addEventListener('load', barH);
+  window.addEventListener('resize', barH);
+
+  /* 2. Table labels for the stacked phone layout */
+  function label() {
+    document.querySelectorAll('.docs-main table').forEach(function (t) {
+      var hs = Array.prototype.map.call(t.querySelectorAll('thead th'), function (h) {
+        var c = h.cloneNode(true);
+        c.querySelectorAll('.katex-mathml, annotation').forEach(function (m) { m.remove(); });
+        return c.textContent.replace(/\s+/g, ' ').trim();
+      });
+      t.querySelectorAll('tbody tr').forEach(function (r) {
+        Array.prototype.forEach.call(r.children, function (c, i) {
+          if (hs[i]) c.setAttribute('data-l', hs[i]);
+          c.classList.toggle('cell-empty', !c.textContent.trim() && !c.querySelector('img'));
+        });
+      });
+    });
+  }
+
+  /* 3. Fit to the column */
+  /* Reads and writes are batched: on a chapter with 1,700 formulas, reading a width right after changing
+     another forces a full layout each time. */
+  function needOf(k) {
+    var n = k.scrollWidth, h = k.querySelector('.katex-html'), tag = h && h.querySelector(':scope > .tag');
+    if (tag) {
+      /* A numbered equation is centred with its number pinned right: it fits only when half the formula
+         plus the number fit in half the column. KaTeX places the number absolutely, so measure it. */
+      var bw = 0;
+      h.querySelectorAll(':scope > .base').forEach(function (b) { bw += b.getBoundingClientRect().width; });
+      n = Math.max(n, bw + 2 * tag.getBoundingClientRect().width + 16);
+    }
+    return n;
+  }
+  function fitEquations() {
+    var items = [];
+    document.querySelectorAll('.docs-main .katex-display').forEach(function (d) {
+      var k = d.querySelector(':scope > .katex');
+      if (k) { k.style.fontSize = ''; items.push({ d: d, k: k }); }
+    });
+    items.forEach(function (it) { it.avail = it.d.clientWidth; it.need = needOf(it.k); });          // read
+    var over = items.filter(function (it) { return it.avail > 0 && it.need > it.avail; });
+    over.forEach(function (it) { it.f = 1.21 * it.avail / it.need * 0.98; it.k.style.fontSize = it.f.toFixed(3) + 'em'; });  // write
+    /* Glyph widths do not scale exactly linearly (minimum sizes, struts): tighten the few that still overflow. */
+    for (var pass = 0; pass < 8 && over.length; pass++) {
+      over = over.filter(function (it) { return needOf(it.k) > it.avail + 1; });                   // read
+      over.forEach(function (it) { it.f *= 0.95; it.k.style.fontSize = it.f.toFixed(3) + 'em'; }); // write
+    }
+  }
+  function fitTables() {
+    var phone = window.innerWidth <= 760;
+    var els = [];
+    document.querySelectorAll('.docs-main table').forEach(function (t) {
+      if (phone) Array.prototype.push.apply(els, t.querySelectorAll('td')); else els.push(t);
+    });
+    els.forEach(function (el) { el.style.fontSize = ''; });
+    var over = els.filter(function (el) {                                                         // read
+      return el.scrollWidth > (phone ? el.clientWidth : el.parentElement.clientWidth) + 1;
+    }).map(function (el) { return { el: el, size: parseFloat(getComputedStyle(el).fontSize) }; });
+    for (var pass = 0; pass < 14 && over.length; pass++) {
+      over.forEach(function (o) { o.size -= 0.5; o.el.style.fontSize = o.size + 'px'; });           // write
+      over = over.filter(function (o) {                                                           // read
+        return o.size > (phone ? 8 : 10) && o.el.scrollWidth > (phone ? o.el.clientWidth : o.el.parentElement.clientWidth) + 1;
+      });
+    }
+  }
+  /* The browser jumps to #eq-5-21 before KaTeX and the fit have run; the formulas above then change height
+     and the target drifts. Land on it again once the layout has settled (unless the reader has scrolled). */
+  var landed = false, userScrolled = false;
+  window.addEventListener('wheel', function () { userScrolled = true; }, { passive: true });
+  window.addEventListener('touchmove', function () { userScrolled = true; }, { passive: true });
+  function reland() {
+    if (userScrolled || !location.hash) return;
+    var t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    /* instant: the kit scrolls smoothly, and a smooth jump across a long chapter is cut short by the next fit */
+    if (t) { t.scrollIntoView({ block: 'start', behavior: 'instant' }); landed = true; }
+  }
+  function fit() { label(); fitEquations(); fitTables(); reland(); }
+  window.addEventListener('load', function () { fit(); setTimeout(fit, 400); setTimeout(fit, 1500); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(fit, 50); });
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(fit, 150); });
+
+  /* 4. Search */
+  var q = document.getElementById('book-q'), box = document.getElementById('book-r');
+  if (!q || !box) return;
+  var data = null, sel = -1;
+  var base = (document.querySelector('a.wordmark') || {}).href || '';
+  base = base.replace(/index\.html$/, '');
+  function load(cb) {
+    if (data) return cb();
+    fetch(base + 'book-search.json').then(function (r) { return r.json(); }).then(function (j) {
+      data = j.map(function (r) { r.l = (r.t + ' ' + r.x).toLowerCase(); return r; }); cb();
+    }).catch(function () { box.hidden = false; box.innerHTML = '<div class="none">The search index could not be loaded.</div>'; });
+  }
+  function escH(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function snippet(r, terms) {
+    var i = r.x.toLowerCase().indexOf(terms[0]);
+    var s = i < 0 ? r.x.slice(0, 150) : (i > 60 ? '… ' : '') + r.x.slice(Math.max(0, i - 60), i + 110);
+    s = escH(s);
+    terms.forEach(function (t) { s = s.replace(new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<mark>$1</mark>'); });
+    return s + (s.length > 160 ? ' …' : '');
+  }
+  function run() {
+    var terms = q.value.toLowerCase().trim().split(/\s+/).filter(function (t) { return t.length > 1; });
+    sel = -1;
+    if (!terms.length) { box.hidden = true; return; }
+    var hits = data.filter(function (r) { return terms.every(function (t) { return r.l.indexOf(t) >= 0; }); });
+    hits.sort(function (a, b) {
+      var ta = terms.every(function (t) { return a.t.toLowerCase().indexOf(t) >= 0; }) ? 0 : 1;
+      var tb = terms.every(function (t) { return b.t.toLowerCase().indexOf(t) >= 0; }) ? 0 : 1;
+      return ta - tb;
+    });
+    box.innerHTML = hits.length
+      ? hits.slice(0, 14).map(function (r) {
+          return '<a href="' + base + r.u + '"><span class="w">' + escH(r.c) + '</span>' + escH(r.t) +
+                 '<span class="s">' + snippet(r, terms) + '</span></a>';
+        }).join('') + (hits.length > 14 ? '<div class="none">' + (hits.length - 14) + ' more sections; add a word to narrow.</div>' : '')
+      : '<div class="none">Nothing found.</div>';
+    box.hidden = false;
+  }
+  q.addEventListener('input', function () { load(run); });
+  q.addEventListener('focus', function () { load(function () { if (q.value) run(); }); });
+  q.addEventListener('keydown', function (e) {
+    var links = box.querySelectorAll('a');
+    if (e.key === 'Escape') { box.hidden = true; q.blur(); return; }
+    if (!links.length) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length;
+      links.forEach(function (a, i) { a.classList.toggle('sel', i === sel); });
+      links[sel].scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'Enter') { location.href = links[Math.max(sel, 0)].href; }
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.book-search')) box.hidden = true; });
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+    tabsets.forEach(function(tabset) {
+      const tabby = new Tabby('#' + tabset.id);
+    });
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'light-border',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

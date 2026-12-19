@@ -1,0 +1,165 @@
+<!-- Family design kit, BOOK LAYER v1.0: the book's behaviour. Pure DOM, no library.
+     1. the chapter tab of this page is marked current;
+     2. tables: header names copied onto each cell (the phone layout stacks rows);
+     3. nothing scrolls sideways: a display equation (with its number) or a table wider than
+        the column is scaled down until it fits; runs again after KaTeX and on resize;
+     4. the search box: book-search.json (one record per section) loaded on first use. -->
+<script>
+(function () {
+  /* 1. Current chapter tab */
+  var here = location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.book-tabs a').forEach(function (a) {
+    a.classList.toggle('current', (a.pathname.split('/').pop() || 'index.html') === here);
+  });
+  var cur = document.querySelector('.book-menu__list a.current'), sum = document.querySelector('.book-menu > summary');
+  if (cur && sum && here !== 'index.html') sum.textContent = cur.textContent;
+  document.addEventListener('click', function (e) {
+    var m = document.querySelector('.book-menu');
+    if (m && m.open && !e.target.closest('.book-menu')) m.open = false;
+  });
+
+  /* The sticky part of the page is the ribbon and the chapter bar (the title header scrolls away): the kit's
+     --head-h (side panels, anchor targets) must measure those. Runs after the kit's own measure. */
+  function barH() {
+    var t = document.querySelector('.topline'), b = document.querySelector('.book-tabs');
+    var px = (t ? t.offsetHeight : 0) + (b ? b.offsetHeight : 0);
+    if (px) document.documentElement.style.setProperty('--head-h', px + 'px');
+  }
+  barH();
+  document.addEventListener('DOMContentLoaded', barH);
+  window.addEventListener('load', barH);
+  window.addEventListener('resize', barH);
+
+  /* 2. Table labels for the stacked phone layout */
+  function label() {
+    document.querySelectorAll('.docs-main table').forEach(function (t) {
+      var hs = Array.prototype.map.call(t.querySelectorAll('thead th'), function (h) {
+        var c = h.cloneNode(true);
+        c.querySelectorAll('.katex-mathml, annotation').forEach(function (m) { m.remove(); });
+        return c.textContent.replace(/\s+/g, ' ').trim();
+      });
+      t.querySelectorAll('tbody tr').forEach(function (r) {
+        Array.prototype.forEach.call(r.children, function (c, i) {
+          if (hs[i]) c.setAttribute('data-l', hs[i]);
+          c.classList.toggle('cell-empty', !c.textContent.trim() && !c.querySelector('img'));
+        });
+      });
+    });
+  }
+
+  /* 3. Fit to the column */
+  /* Reads and writes are batched: on a chapter with 1,700 formulas, reading a width right after changing
+     another forces a full layout each time. */
+  function needOf(k) {
+    var n = k.scrollWidth, h = k.querySelector('.katex-html'), tag = h && h.querySelector(':scope > .tag');
+    if (tag) {
+      /* A numbered equation is centred with its number pinned right: it fits only when half the formula
+         plus the number fit in half the column. KaTeX places the number absolutely, so measure it. */
+      var bw = 0;
+      h.querySelectorAll(':scope > .base').forEach(function (b) { bw += b.getBoundingClientRect().width; });
+      n = Math.max(n, bw + 2 * tag.getBoundingClientRect().width + 16);
+    }
+    return n;
+  }
+  function fitEquations() {
+    var items = [];
+    document.querySelectorAll('.docs-main .katex-display').forEach(function (d) {
+      var k = d.querySelector(':scope > .katex');
+      if (k) { k.style.fontSize = ''; items.push({ d: d, k: k }); }
+    });
+    items.forEach(function (it) { it.avail = it.d.clientWidth; it.need = needOf(it.k); });          // read
+    var over = items.filter(function (it) { return it.avail > 0 && it.need > it.avail; });
+    over.forEach(function (it) { it.f = 1.21 * it.avail / it.need * 0.98; it.k.style.fontSize = it.f.toFixed(3) + 'em'; });  // write
+    /* Glyph widths do not scale exactly linearly (minimum sizes, struts): tighten the few that still overflow. */
+    for (var pass = 0; pass < 8 && over.length; pass++) {
+      over = over.filter(function (it) { return needOf(it.k) > it.avail + 1; });                   // read
+      over.forEach(function (it) { it.f *= 0.95; it.k.style.fontSize = it.f.toFixed(3) + 'em'; }); // write
+    }
+  }
+  function fitTables() {
+    var phone = window.innerWidth <= 760;
+    var els = [];
+    document.querySelectorAll('.docs-main table').forEach(function (t) {
+      if (phone) Array.prototype.push.apply(els, t.querySelectorAll('td')); else els.push(t);
+    });
+    els.forEach(function (el) { el.style.fontSize = ''; });
+    var over = els.filter(function (el) {                                                         // read
+      return el.scrollWidth > (phone ? el.clientWidth : el.parentElement.clientWidth) + 1;
+    }).map(function (el) { return { el: el, size: parseFloat(getComputedStyle(el).fontSize) }; });
+    for (var pass = 0; pass < 14 && over.length; pass++) {
+      over.forEach(function (o) { o.size -= 0.5; o.el.style.fontSize = o.size + 'px'; });           // write
+      over = over.filter(function (o) {                                                           // read
+        return o.size > (phone ? 8 : 10) && o.el.scrollWidth > (phone ? o.el.clientWidth : o.el.parentElement.clientWidth) + 1;
+      });
+    }
+  }
+  /* The browser jumps to #eq-5-21 before KaTeX and the fit have run; the formulas above then change height
+     and the target drifts. Land on it again once the layout has settled (unless the reader has scrolled). */
+  var landed = false, userScrolled = false;
+  window.addEventListener('wheel', function () { userScrolled = true; }, { passive: true });
+  window.addEventListener('touchmove', function () { userScrolled = true; }, { passive: true });
+  function reland() {
+    if (userScrolled || !location.hash) return;
+    var t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    /* instant: the kit scrolls smoothly, and a smooth jump across a long chapter is cut short by the next fit */
+    if (t) { t.scrollIntoView({ block: 'start', behavior: 'instant' }); landed = true; }
+  }
+  function fit() { label(); fitEquations(); fitTables(); reland(); }
+  window.addEventListener('load', function () { fit(); setTimeout(fit, 400); setTimeout(fit, 1500); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(fit, 50); });
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(fit, 150); });
+
+  /* 4. Search */
+  var q = document.getElementById('book-q'), box = document.getElementById('book-r');
+  if (!q || !box) return;
+  var data = null, sel = -1;
+  var base = (document.querySelector('a.wordmark') || {}).href || '';
+  base = base.replace(/index\.html$/, '');
+  function load(cb) {
+    if (data) return cb();
+    fetch(base + 'book-search.json').then(function (r) { return r.json(); }).then(function (j) {
+      data = j.map(function (r) { r.l = (r.t + ' ' + r.x).toLowerCase(); return r; }); cb();
+    }).catch(function () { box.hidden = false; box.innerHTML = '<div class="none">The search index could not be loaded.</div>'; });
+  }
+  function escH(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function snippet(r, terms) {
+    var i = r.x.toLowerCase().indexOf(terms[0]);
+    var s = i < 0 ? r.x.slice(0, 150) : (i > 60 ? '… ' : '') + r.x.slice(Math.max(0, i - 60), i + 110);
+    s = escH(s);
+    terms.forEach(function (t) { s = s.replace(new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<mark>$1</mark>'); });
+    return s + (s.length > 160 ? ' …' : '');
+  }
+  function run() {
+    var terms = q.value.toLowerCase().trim().split(/\s+/).filter(function (t) { return t.length > 1; });
+    sel = -1;
+    if (!terms.length) { box.hidden = true; return; }
+    var hits = data.filter(function (r) { return terms.every(function (t) { return r.l.indexOf(t) >= 0; }); });
+    hits.sort(function (a, b) {
+      var ta = terms.every(function (t) { return a.t.toLowerCase().indexOf(t) >= 0; }) ? 0 : 1;
+      var tb = terms.every(function (t) { return b.t.toLowerCase().indexOf(t) >= 0; }) ? 0 : 1;
+      return ta - tb;
+    });
+    box.innerHTML = hits.length
+      ? hits.slice(0, 14).map(function (r) {
+          return '<a href="' + base + r.u + '"><span class="w">' + escH(r.c) + '</span>' + escH(r.t) +
+                 '<span class="s">' + snippet(r, terms) + '</span></a>';
+        }).join('') + (hits.length > 14 ? '<div class="none">' + (hits.length - 14) + ' more sections; add a word to narrow.</div>' : '')
+      : '<div class="none">Nothing found.</div>';
+    box.hidden = false;
+  }
+  q.addEventListener('input', function () { load(run); });
+  q.addEventListener('focus', function () { load(function () { if (q.value) run(); }); });
+  q.addEventListener('keydown', function (e) {
+    var links = box.querySelectorAll('a');
+    if (e.key === 'Escape') { box.hidden = true; q.blur(); return; }
+    if (!links.length) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length;
+      links.forEach(function (a, i) { a.classList.toggle('sel', i === sel); });
+      links[sel].scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'Enter') { location.href = links[Math.max(sel, 0)].href; }
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.book-search')) box.hidden = true; });
+})();
+</script>
