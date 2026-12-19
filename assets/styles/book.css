@@ -1,28 +1,6 @@
-/* ============================================================
-   Family design kit — BOOK LAYER v1.1 (19 December 2026; v1.1: code wraps)
-   For a whole book in the kit: loaded after theme.css and site.css
-   (both unchanged), before project.css. First used for Rossiter,
-   The electrical resistivity of metals and alloys (web edition).
 
-   What a book needs that a project site does not:
-   - chapter tabs under the header; a left navigation with one
-     folding group per chapter (the current one opens);
-   - a chapter head (kicker + title) and numbered section headings
-     whose number is a label of its own;
-   - running text set in the serif, at a reading measure;
-   - figures, table captions and display equations with their
-     numbers, every one an anchor that highlights when reached;
-   - tables and equations that always fit the column (book.html
-     scales them; nothing scrolls sideways), tables stacked on a phone;
-   - table notes, references with a hanging indent, endnotes;
-   - a previous/next chapter pager and a search box in the header.
-   Same tokens as the kit; colours only through var(--…).
-   ============================================================ */
 
-/* ---------- The chapter bar: stays on screen while the page scrolls (the title header scrolls away).
-   Tabs and the search box on a wide screen (tabs wrap, never scroll sideways); a "Chapters" menu and
-   the search box on a phone. book.html sets --head-h to the ribbon + this bar, so the side panels and
-   every anchor land below it. */
+
 .book-page .site-head { position: static; }
 .book-tabs { position: sticky; top: 4px; z-index: 40; }
 .book-tabs .docs-tabs__inner { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; overflow: visible; max-width: 1680px; }
@@ -45,13 +23,13 @@
   .book-tabs .book-search input { width: 100%; }
 }
 
-/* ---------- Left navigation: chapter groups, section numbers as labels */
+
 .book-page .docs-nav details.group > summary.t { font-size: 14px; line-height: 1.35; }
 .book-page .docs-nav li a { font-size: 13.5px; }
 .docs-nav .sn, .book-contents .sn { font-family: var(--mono); font-size: 11.5px; color: var(--ink-faint); letter-spacing: 0.02em; white-space: nowrap; margin-right: 2px; }
 .docs-nav li a.current .sn { color: var(--teal); }
 
-/* ---------- Chapter head */
+
 .chapter-head { margin: 4px 0 30px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
 .chapter-head .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); margin: 0 0 8px; }
 .chapter-head h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
@@ -59,7 +37,7 @@
 .book-title .aff, .book-title .pub { font-size: 14.5px; color: var(--ink-soft); margin: 2px 0; max-width: 70ch; }
 .book-title .ded { font-family: var(--serif); font-style: italic; color: var(--ink-soft); margin: 18px 0 0; }
 
-/* ---------- Headings: the number is a label; (a)-items and run-in heads never uppercased */
+
 .book-page .docs-main > h2 { font-size: 24px; line-height: 1.3; }
 .book-page .docs-main > h3 { font-size: 19px; line-height: 1.35; }
 .secnum { font-family: var(--mono); font-weight: 500; font-size: 0.62em; letter-spacing: 0.03em; color: var(--teal); white-space: nowrap; margin-right: 0.55em; vertical-align: 0.12em; }
@@ -67,7 +45,7 @@
 .book-page .docs-main > h4 .secnum { font-style: normal; font-size: 0.75em; }
 .book-page .docs-main > h5 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 16.5px; color: var(--ink-soft); margin: 20px 0 6px; }
 
-/* ---------- Running text: serif, reading measure */
+
 .book-page .docs-main > p, .book-page .docs-main > ul, .book-page .docs-main > ol,
 .book-page .docs-main .ref, .book-page .docs-main .callout p {
   font-family: var(--serif); font-size: 17px; line-height: 1.68;
@@ -76,20 +54,20 @@
 .book-page .docs-main a[href*="#eq-"], .book-page .docs-main a[href*="#fig-"],
 .book-page .docs-main a[href*="#table-"], .book-page .docs-main a[href*="#sec-"] { white-space: nowrap; }
 
-/* ---------- Anchors land under the sticky header and flash once */
+
 .book-page .docs-main [id] { scroll-margin-top: calc(var(--head-h) + 20px); }
 .eq-anchor { height: 0; }
 @keyframes book-flash { from { background: var(--tint); box-shadow: -6px 0 0 var(--teal); } to { background: transparent; box-shadow: -6px 0 0 transparent; } }
 .eq-anchor:target + p, .eq-anchor:target + .eq-anchor + p, .eq-anchor:target + .eq-anchor + .eq-anchor + p,
 figure:target, .tabla-caption:target, h2:target, h3:target, h4:target, .ref:target { animation: book-flash 2.4s ease-out 1; }
 
-/* ---------- Display equations: number in the margin, always inside the column */
+
 .book-page .katex-display { overflow: visible !important; margin: 14px 0; padding: 0; }
 .book-page .katex-display > .katex { white-space: nowrap; }
 .book-page .katex-display .tag { color: var(--ink-soft); }
 .book-page .docs-main > p:has(> .math.display:only-child), .book-page .docs-main > p:has(> .katex-display:only-child) { max-width: none; }
 
-/* ---------- Figures: the scan on white in both schemes, caption under a hairline */
+
 .figura { width: fit-content; max-width: 100%; min-width: min(100%, 440px); margin: 28px auto; padding: 14px 16px 12px; border: 1px solid var(--line); background: var(--paper); text-align: center; }
 .figura img { display: block; margin: 0 auto; max-width: 100%; height: auto; background: #fff; border: 0; }
 .figura figcaption { text-align: left; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line-soft); font-size: 13.5px; line-height: 1.55; color: var(--ink-soft); max-width: 72ch; }
@@ -98,7 +76,7 @@ figure:target, .tabla-caption:target, h2:target, h3:target, h4:target, .ref:targ
 .figura.sin-pie, .figura.tabla-plate { margin-top: 6px; }
 @media (prefers-color-scheme: dark) { .figura img { filter: brightness(0.92); } }
 
-/* ---------- Tables: caption above, fit the column, notes below, stacked on a phone */
+
 .tabla-caption { font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); margin: 30px 0 8px; max-width: 80ch; }
 .book-page .docs-main table { width: 100%; max-width: 100%; table-layout: auto; margin: 4px 0 10px; font-size: 14px; }
 .book-page .docs-main th { text-transform: none; letter-spacing: 0.01em; font-size: 12.5px; white-space: normal; vertical-align: bottom; }
@@ -116,14 +94,14 @@ figure:target, .tabla-caption:target, h2:target, h3:target, h4:target, .ref:targ
   .book-page .docs-main td[data-l]:not([data-l=""])::before { content: attr(data-l) ": "; font: 600 11.5px var(--sans); color: var(--ink-faint); }
 }
 
-/* ---------- References, endnotes, the edition note */
+
 .book-page .ref { padding-left: 1.8em; text-indent: -1.8em; margin: 0 0 6px; }
 .book-page .ref p { margin: 0; font-size: 15px; line-height: 1.55; max-width: 92ch; }
 .book-page section.footnotes { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 10px; font-size: 14.5px; color: var(--ink-soft); }
 .book-page .callout { margin: 0 0 28px; }
 .book-page .callout p { font-size: 15.5px !important; margin: 0; }
 
-/* ---------- Home: contents in the kit's numbered-row style */
+
 .book-contents { border-top: 1px solid var(--ink); margin: 0 0 24px; }
 .toc-row { padding: 16px 0 14px; border-bottom: 1px solid var(--line-soft); }
 .toc-row .num { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal); }
@@ -134,14 +112,14 @@ figure:target, .tabla-caption:target, h2:target, h3:target, h4:target, .ref:targ
 .toc-row .caps a { color: var(--ink-soft); white-space: normal !important; }
 .toc-row .caps a:hover { color: var(--teal); }
 
-/* ---------- Previous / next chapter */
+
 .book-pager { align-items: stretch; }
 .book-pager a { display: flex; flex-direction: column; gap: 2px; font-family: var(--serif); font-size: 17px; color: var(--ink); max-width: 48%; }
 .book-pager a.next { text-align: right; margin-left: auto; }
 .book-pager .lbl { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal); }
 .book-pager a:hover { text-decoration: none; color: var(--teal); }
 
-/* ---------- Search in the header */
+
 .book-search { position: relative; display: inline-block; }
 .book-search input { font: 14px var(--sans); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 2px; padding: 5px 10px; width: 220px; max-width: 60vw; }
 .book-search input:focus { outline: none; border-color: var(--teal); }
@@ -154,10 +132,7 @@ figure:target, .tabla-caption:target, h2:target, h3:target, h4:target, .ref:targ
 .book-search__results .none { padding: 10px 12px; font-size: 13.5px; color: var(--ink-faint); }
 
 
-/* ---------- Phone: the book reads first
-   The kit's site.css makes the side panels sticky at every width; on a phone the navigation sits above the
-   text in one column and must scroll away with the page. Only the current chapter's sections are listed
-   there (Contents in the header and the pager reach the others); the header ribbon is not sticky. */
+
 @media (max-width: 760px) {
   .book-page .docs-nav { position: static !important; max-height: none; overflow: visible; }
   .book-page .docs-nav details.group:not(.has-current) { display: none; }
@@ -167,16 +142,16 @@ figure:target, .tabla-caption:target, h2:target, h3:target, h4:target, .ref:targ
   .book-page .site-head__inner { padding-top: 12px; padding-bottom: 12px; gap: 10px; }
 }
 
-/* ---------- A note box (Quarto turns callouts into blockquotes under theme: none) */
+
 .book-note { border: 1px solid var(--line); border-left: 4px solid var(--teal); background: var(--tint); padding: 14px 20px; margin: 0 0 30px; }
 .book-note .t { display: block; font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--teal); margin: 0 0 6px; }
 .book-note p { font-family: var(--sans) !important; font-size: 15px !important; line-height: 1.6; color: var(--ink-soft); margin: 0 0 6px; max-width: 80ch; }
 .book-note p:last-child { margin-bottom: 0; }
 
-/* The page outline copies a heading's markup when it holds maths: its number reads like the others there. */
+
 .docs-toc .secnum { font: inherit; color: inherit; letter-spacing: 0; vertical-align: baseline; margin-right: 0.3em; }
 
-/* ---------- Code wraps, never scrolls sideways (YAML records, commands) */
+
 .book-page .docs-main pre, .book-page .docs-main pre code, .book-page .docs-main div.sourceCode {
   white-space: pre-wrap !important; overflow-wrap: anywhere; overflow-x: visible !important; }
 .book-page .docs-main pre code span { white-space: pre-wrap !important; }

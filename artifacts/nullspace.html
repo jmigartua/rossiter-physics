@@ -180,12 +180,13 @@ window.MathJax = {
 .legend i.d{border-top-style:dashed}
 .ask{font:15.5px/1.5 var(--serif);color:var(--ink-2);border-left:4px solid var(--accent);background:var(--surface);padding:10px 14px;margin-top:14px;border-radius:0 8px 8px 0}
 .ask ol{margin:6px 0 0 18px;padding:0}
+.refuse{font:14px/1.45 var(--sans);color:var(--ink);background:var(--fill-liq);border-left:4px solid var(--crit);padding:8px 12px;margin-top:10px;border-radius:0 8px 8px 0;display:none}
 </style>
 
 <div class="wrap read">
 <header class="top">
   <div class="brand"><h1>What one number <span>cannot tell</span></h1><p>two shells of short-range order, one resistivity, every wavelength alike</p></div>
-  <div class="modebox"><small>Rossiter · the physics · objective: short-range order · first lesson (audit 1)</small><a class="back" href="../artifacts.html">← all artifacts</a></div>
+  <div class="modebox"><small>Rossiter · the physics · objective: short-range order · first lesson (audits 1 and 2)</small><a class="back" href="../artifacts.html">← all artifacts</a></div>
 </header>
 <style>
 details.about{margin:6px 0 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:6px 12px;font:14px/1.45 var(--sans);color:var(--ink-2)}
@@ -195,24 +196,27 @@ details.about dt{font:600 11.5px var(--sans);letter-spacing:.05em;text-transform
 details.about dd{margin:0}
 @media (max-width:640px){details.about dl{grid-template-columns:minmax(0,1fr)}}
 </style><details class="about"><summary data-md>About this page: Can one resistivity, or a whole emission spectrum, tell the order of an alloy?</summary><dl><dt>You see</dt><dd data-md>Two shells of short-range order, the book's shell projection (5.203), the line of equal \(\rho\), and two states with opposite \(\Delta\alpha_1\) and identical spectra.</dd><dt>Try</dt><dd data-md>Walk from state A to state B; then move \(2k_FR_1\) and watch a shell's weight change sign.</dd><dt>It cannot tell you</dt><dd data-md>Realistic potentials, displacements, magnetism, or the five-component case (ten pair parameters per shell).</dd></dl></details>
-<div class="prose"><p data-md>For a homogeneous binary alloy the book writes the order contribution to \(\rho\) as a sum over neighbour shells (5.20), (5.203): \(\Delta\rho=\sum_i w_i\,\Delta\alpha_i\), with \(w_i\propto c_Ac_B\,z_i\,Y_i\), \(z_i\) the shell's coordination and \(Y_i=\int_0^{2k_F}|v(q)|^2\,q^3\,\frac{\sin qR_i}{qR_i}\,\mathrm dq\). The self term \(\alpha_0=1\) is the random alloy's own scattering; here every change is measured against it. The weights are fixed by the shell distances; the resistivity sees only the combination \(w\cdot\Delta\alpha\). Any change of order perpendicular to \(w\) leaves \(\rho\), and through the bridge every wavelength of the emission, unchanged.</p></div>
+<div class="prose"><p data-md>For a homogeneous binary alloy the book writes the order contribution to \(\rho\) as a sum over neighbour shells (5.20), (5.203): with \(x_i=2k_FR_i\), \(w_i=4z_i\int_0^1t^3\,\mathrm{sinc}(x_it)\,\mathrm dt\) and \(\rho/\rho_{\mathrm{random}}=1+w_1\alpha_1+w_2\alpha_2\). The self term \(\alpha_0=1\) is the random alloy's own scattering. The resistivity sees only the combination \(w\cdot\alpha\): any change of order along the line of equal \(\rho\) is invisible to it, and through the bridge to every wavelength of the emission. A second, independent probe, the powder diffuse intensity \(S(Q)=1+z_1\alpha_1\,\mathrm{sinc}(QR_1)+z_2\alpha_2\,\mathrm{sinc}(QR_2)\), weighs the shells differently and can separate the two states, or fail to.</p></div>
+<div class="prose"><p data-md><b>Only realizable states.</b> A 50–50 fcc binary built from independent dimers on the two shells, mixed with random occupation, reaches every pair \((\alpha_1,\alpha_2)\) with \(12|\alpha_1|+6|\alpha_2|\le1\) and no other pair correlations: a sufficient, conservative set (audit 2). The necessary bounds are \(-1\le\alpha_i\le1\) and a nonnegative diffuse intensity; they alone do not guarantee realizability. State B is the far end of the line of equal \(\rho\) inside this set.</p></div>
 
 <div class="cols c2e" style="margin-top:12px">
   <div class="ctrl">
     <div class="slider"><label for="x1"><span data-md>First shell, \(2k_FR_1\)</span><b id="x1v"></b></label><input id="x1" type="range" min="2" max="7" step="0.01"></div>
-    <div class="slider"><label for="a1"><span data-md>State A: \(\Delta\alpha_1\)</span><b id="a1v"></b></label><input id="a1" type="range" min="-0.15" max="0.15" step="0.001"></div>
+    <div class="slider"><label for="a1"><span data-md>State A: \(\alpha_1\)</span><b id="a1v"></b></label><input id="a1" type="range" min="-0.0833" max="0.0833" step="0.0005"></div>
+    <div class="slider"><label for="a2"><span data-md>State A: \(\alpha_2\) (its range follows \(\alpha_1\))</span><b id="a2v"></b></label><input id="a2" type="range" min="-0.1666" max="0.1666" step="0.0005"></div>
   </div>
   <div class="ctrl">
-    <div class="slider"><label for="a2"><span data-md>State A: \(\Delta\alpha_2\)</span><b id="a2v"></b></label><input id="a2" type="range" min="-0.15" max="0.15" step="0.001"></div>
+    <div class="slider"><label for="qr"><span data-md>Second probe: \(QR_1\)</span><b id="qrv"></b></label><input id="qr" type="range" min="0.5" max="9" step="0.01"></div>
     <div class="slider"><label for="lam"><span data-md>Wavelength for the readout \(\lambda\)</span><b id="lamv"></b></label><input id="lam" type="range" min="2" max="25" step="0.1"></div>
   </div>
 </div>
+<div class="refuse" id="refuse"></div>
 
 <div class="cols c2" style="margin-top:14px">
   <div class="panel">
-    <div class="ph"><h2>The order plane <em data-md>lines of equal \(\rho\)</em></h2><span class="ref">(5.20) · (5.203)</span></div>
+    <div class="ph"><h2>The order plane <em data-md>realizable states, lines of equal \(\rho\)</em></h2><span class="ref">(5.20) · (5.203)</span></div>
     <svg class="chart" id="cP"></svg>
-    <div class="legend" data-md><span><i style="border-color:var(--accent)"></i>the line of \(\rho_A\)</span><span><i class="d" style="border-color:var(--faint)"></i>other values of \(\rho\)</span><span><i style="border-color:var(--road-b)"></i>\(w\), the only direction \(\rho\) sees</span></div>
+    <div class="legend" data-md><span><i style="border-color:var(--accent)"></i>the line of \(\rho_A\) inside the set</span><span><i class="d" style="border-color:var(--faint)"></i>other values of \(\rho\)</span><span><i style="border-color:var(--road-b)"></i>\(w\), the only direction \(\rho\) sees</span></div>
   </div>
   <div class="panel">
     <div class="ph"><h2>The emission <em>state A against state B</em></h2><span class="ref">bridge · local Drude</span></div>
@@ -220,12 +224,17 @@ details.about dd{margin:0}
     <div class="legend" data-md><span><i style="border-color:var(--accent)"></i>A</span><span><i class="d" style="border-color:var(--road-b)"></i>B, the same \(\rho\)</span></div>
   </div>
 </div>
-<div class="cols c2e" style="margin-top:12px">
+<div class="cols c2" style="margin-top:14px">
+  <div class="panel">
+    <div class="ph"><h2>The second probe <em data-md>powder diffuse intensity \(S(Q)\)</em></h2><span class="ref">§2.4 · §5.2.1</span></div>
+    <svg class="chart" id="cS"></svg>
+    <div class="legend" data-md><span><i style="border-color:var(--accent)"></i>A</span><span><i class="d" style="border-color:var(--road-b)"></i>B</span><span><i style="border-color:var(--ink)"></i>the chosen \(QR_1\)</span></div>
+  </div>
   <div class="panel"><div class="ph"><h2>Here</h2></div><dl class="readout" id="read"></dl></div>
-  <div class="ask" data-md><b>Questions.</b><ol><li>Derive (5.203) from (5.20) by exchanging the sum and the integral. Predict the sign of each shell's weight before moving \(2k_FR_1\).</li><li>Construct two states with the same \(\rho\) and opposite \(\Delta\alpha_1\). Why does a second wavelength not separate them?</li><li>Which second measurement has a sensitivity vector not parallel to \(w\)? (Diffuse X-ray or neutron intensity weights the shells differently.)</li><li>Which assumption fails first for the Cantor alloy: binary, homogeneous, constant form factor, Born, no displacements, no magnetism?</li></ol></div>
 </div>
+<div class="ask" data-md><b>Questions.</b><ol><li>Derive (5.203) from (5.20) by exchanging the sum and the integral. Predict the sign of each shell's weight before moving \(2k_FR_1\).</li><li>Why do A and B give the same spectrum at every wavelength? Why does a second wavelength not help?</li><li>Move \(QR_1\) until the diffuse probe stops separating them. What is the determinant of the two sensitivity rows there?</li><li>Which assumption fails first for the Cantor alloy: binary, homogeneous, constant form factor, Born, no displacements, no magnetism? A five-component alloy has 10 pair parameters per shell.</li></ol></div>
 <div id="trW"></div>
-<footer><span data-md>A teaching model: constant form factor, fcc shells \(R_2=\sqrt2\,R_1\) with \(z_1=12\), \(z_2=6\), the analytic \(Y_i\) normalised to the self term, \(\Delta\rho\) as a fraction of the random alloy's \(\rho\), taken as the total (residual-dominated). Emission: the Cantor-level scenario of the bridge (provisional). Realistic potentials: the book's Figs. 5.38, 5.43, 5.44. The multicomponent case has 10 pair parameters per shell for Cantor.</span></footer>
+<footer><span data-md>A teaching model: constant form factor, fcc shells \(R_2=\sqrt2\,R_1\), \(z_1=12\), \(z_2=6\), a 50–50 binary, \(\rho\) relative to the random alloy and taken as the total (residual-dominated). Emission: the Cantor-level scenario of the bridge (provisional). The realizable set and the second probe follow audit 2 (R2.11). Realistic potentials: the book's Figs. 5.38, 5.43, 5.44.</span></footer>
 </div>
 
 <script>
@@ -576,72 +585,115 @@ P.zone = (r, tol = 0.05) => (r.kfMfp < 3 ? 4 : r.leffOverDelta >= 1 ? 3 : r.leff
 <script>
 const D = {"presets": {"Na": {"rho": 4.3, "wp": 6.036173923230471, "src": "\\(\\rho(273\\,\\mathrm{K})=4.3\\,\\mu\\Omega\\,\\mathrm{cm}\\): Table 5.5 (total, units assumed \\(\\mu\\Omega\\,\\mathrm{cm}\\)). \\(\\omega_\\mathrm{p}\\): free electrons with \\(a=4.23\\,\\text{Å}\\) (provisional, S-provisional-na)."}, "Al": {"rho": 2.7, "wp": 15.798064078309293, "src": "\\(\\omega_\\mathrm{p}\\): free electrons from the book's \\(k_F=1.75\\,\\text{Å}^{-1}\\) (Table 5.12 note). \\(\\rho(\\mathrm{RT})\\approx2.7\\,\\mu\\Omega\\,\\mathrm{cm}\\): from memory, no source read (S-memory-al)."}, "Cr": {"rho": 12.5, "wp": 5.0, "src": "A custom scenario at pure-Cr levels: \\(\\rho\\) and \\(\\hbar\\omega_\\mathrm{p}\\) provisional (provisional); a room-temperature total, not a residual."}, "HEA": {"rho": 100.0, "wp": 5.0, "src": "A custom scenario at Cantor-alloy levels: every value provisional (provisional)."}}};
 LAB.lang = 'en';
-const P = window.PHYS, $ = id => document.getElementById(id);
-const S = { x1: 3.0, a1: -0.08, a2: 0, lam: 10, t: 0 };
-/* Y(x)/Y(0) for a constant form factor: 4[−x²cos x + 2x sin x + 2cos x − 2]/x⁴, x = 2k_F R (→ 1 as x → 0) */
-const Yn = x => x < 1e-3 ? 1 : 4 * (-x * x * Math.cos(x) + 2 * x * Math.sin(x) + 2 * Math.cos(x) - 2) / x ** 4;
-const w = () => [12 * Yn(S.x1), 6 * Yn(Math.SQRT2 * S.x1)];
-const drho = (a1, a2) => { const [w1, w2] = w(); return w1 * a1 + w2 * a2; };
-/* State B: same ρ, Δα1 of opposite sign, along the null direction (w2, −w1) */
-function stateB() { const [w1, w2] = w(), n = Math.hypot(w1, w2), u = [w2 / n, -w1 / n]; const s = (-2 * S.a1) / (u[0] || 1e-9); return [S.a1 + s * u[0], S.a2 + s * u[1]]; }
-const rho0 = D.presets.HEA.rho * P.UOHMCM, n0 = P.nFromOmegaP(D.presets.HEA.wp * P.E / P.HBAR);
-const eps = (lamUm, frac) => { const r = rho0 * (1 + frac); return P.emissivity(lamUm * 1e-6, r, P.tauFromRho(r, n0)); };
-const dEps = (lamUm, a1, a2) => 100 * (eps(lamUm, drho(a1, a2)) / eps(lamUm, 0) - 1);
-const cP = new LAB.Chart('cP', { aspect: 0.86, minH: 280, maxH: 440, m: { l: 52, r: 14, t: 14, b: 42 } });
-const cE = new LAB.Chart('cE', { aspect: 0.86, minH: 280, maxH: 440, m: { l: 58, r: 14, t: 14, b: 42 }, xlog: true });
-const R = 0.3;
-let bP = '';
-function draw() {
-  $('x1v').innerHTML = LAB.mx(LAB.num(S.x1, 2) + `\\;(2k_FR_2=${LAB.num(Math.SQRT2 * S.x1, 2)})`);
-  $('a1v').innerHTML = LAB.mx(LAB.num(S.a1, 3)); $('a2v').innerHTML = LAB.mx(LAB.num(S.a2, 3)); $('lamv').innerHTML = LAB.mx(`${LAB.num(S.lam, 1)}\\,\\mu\\mathrm m`);
-  const [w1, w2] = w(), B = stateB();
-  cP.layout().dom(-R, R, -R, R);
-  const iso = v => { const pts = []; if (Math.abs(w2) > Math.abs(w1)) { for (const a of [-R, R]) pts.push([a, (v - w1 * a) / w2]); } else { for (const b of [-R, R]) pts.push([(v - w2 * b) / w1, b]); } return cP.path(pts); };
-  let lines = ''; for (let k = -6; k <= 6; k++) if (k) lines += `<path d="${iso(k * 0.25 * Math.max(Math.abs(w1), Math.abs(w2)) * R / 3)}" stroke="var(--faint)" stroke-dasharray="4 4" fill="none"/>`;
-  const sc = 0.22 / Math.hypot(w1, w2);
-  bP = cP.frame('\\Delta\\alpha_1', '\\Delta\\alpha_2', { xt: [[-0.3, '-0.3'], [-0.15, '-0.15'], [0, '0'], [0.15, '0.15'], [0.3, '0.3']], yt: [[-0.3, '-0.3'], [-0.15, '-0.15'], [0, '0'], [0.15, '0.15'], [0.3, '0.3']], yOff: 42 })
-    + `<g clip-path="${cP.clip()}">${lines}<path d="${iso(drho(S.a1, S.a2))}" stroke="var(--accent)" stroke-width="2.4" fill="none"/>`
-    + `<line x1="${cP.sx(0)}" y1="${cP.sy(0)}" x2="${cP.sx(w1 * sc)}" y2="${cP.sy(w2 * sc)}" stroke="var(--road-b)" stroke-width="2.2"/>`
-    + `<circle cx="${cP.sx(B[0])}" cy="${cP.sy(B[1])}" r="6" fill="var(--surface)" stroke="var(--road-b)" stroke-width="2.5"/></g>`
-    + LAB.tl(cP.sx(w1 * sc) + 6, cP.sy(w2 * sc) - 6, 'w', { size: 14, color: 'var(--road-b)' })
-    + LAB.tl(cP.sx(B[0]) + 9, cP.sy(B[1]) + 4, 'B', { size: 14, color: 'var(--road-b)' });
-  const ys = [2, 25].flatMap(l => [dEps(l, S.a1, S.a2)]), lim = Math.max(0.2, ...ys.map(Math.abs)) * 1.3;
-  cE.layout().dom(2e-6, 25e-6, -lim, lim);
-  const curve = (a1, a2) => { const pts = []; for (let i = 0; i <= 80; i++) { const l = 2 * (12.5) ** (i / 80); pts.push([l * 1e-6, dEps(l, a1, a2)]); } return cE.path(pts); };
-  $('cE').innerHTML = cE.frame('\\lambda\\;(\\mu\\mathrm m)', '\\Delta\\varepsilon/\\varepsilon\\;(\\%)', { xt: [[2e-6, '2'], [5e-6, '5'], [1e-5, '10'], [2.5e-5, '25']], yOff: 44 })
-    + `<g clip-path="${cE.clip()}"><line x1="${cE.x0}" x2="${cE.x1}" y1="${cE.sy(0)}" y2="${cE.sy(0)}" stroke="var(--line)"/><path d="${curve(S.a1, S.a2)}" stroke="var(--accent)" stroke-width="3" fill="none"/>`
-    + `<path d="${curve(B[0], B[1])}" stroke="var(--road-b)" stroke-width="2" stroke-dasharray="7 5" fill="none"/></g>`;
-  read(); mark();
+const P = window.PHYS, $ = id => document.getElementById(id), RT = Math.SQRT2;
+const S = { x1: 3.0, a1: -0.04, a2: 0, qr: Math.PI, lam: 10, t: 0 };
+const sinc = u => (Math.abs(u) < 1e-9 ? 1 : Math.sin(u) / u);
+/* w_i = 4 z_i ∫_0^1 t^3 sinc(x_i t) dt, analytic: 4z[−x²cos x + 2x sin x + 2cos x − 2]/x⁴ */
+const Yn = x => (x < 1e-3 ? 1 : 4 * (-x * x * Math.cos(x) + 2 * x * Math.sin(x) + 2 * Math.cos(x) - 2) / x ** 4);
+const w = () => [12 * Yn(S.x1), 6 * Yn(RT * S.x1)];
+const v = () => [12 * sinc(S.qr), 6 * sinc(RT * S.qr)];
+const ratio = a => { const [w1, w2] = w(); return 1 + w1 * a[0] + w2 * a[1]; };
+const Sq = (a, qr) => 1 + 12 * a[0] * sinc(qr) + 6 * a[1] * sinc(RT * qr);
+
+/* The chord of the line of equal ρ through A inside the diamond 12|a1| + 6|a2| ≤ 1: its two ends. */
+function chord() {
+  const [w1, w2] = w(), nw = Math.hypot(w1, w2);
+  if (nw < 1e-9) return { blind: true };
+  const d = [w2 / nw, -w1 / nw], A = [S.a1, S.a2];
+  const f = t => 12 * Math.abs(A[0] + t * d[0]) + 6 * Math.abs(A[1] + t * d[1]) - 1;   // convex in t
+  const edge = s => { let lo = 0, hi = 1; while (f(s * hi) <= 0 && hi < 64) hi *= 2; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (f(s * m) <= 0) lo = m; else hi = m; } return s * lo; };
+  const tp = edge(1), tm = edge(-1), P1 = [A[0] + tp * d[0], A[1] + tp * d[1]], P2 = [A[0] + tm * d[0], A[1] + tm * d[1]];
+  if (Math.abs(tp - tm) < 1e-6) return { collapsed: true };
+  // prefer the end where α1 has the opposite sign to A's; else the farther end
+  const flip = [[P1, tp], [P2, tm]].filter(([p]) => Math.sign(p[0]) !== Math.sign(A[0]) && Math.abs(p[0]) > 1e-6);
+  const [B] = flip.length ? flip.sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))[0] : (Math.abs(tp) > Math.abs(tm) ? [P1, tp] : [P2, tm]);
+  return { B, ends: [P1, P2], flip: flip.length > 0 };
 }
-function mark() { const p = along(S.t); $('cP').innerHTML = bP + `<circle cx="${cP.sx(p[0])}" cy="${cP.sy(p[1])}" r="7" fill="var(--accent)" stroke="var(--surface)" stroke-width="2.5"/>`; }
-function read() {
-  const [w1, w2] = w(), B = stateB();
-  $('read').innerHTML = [['\\(w_1\\) (12 neighbours)', LAB.num(w1, 3)], ['\\(w_2\\) (6 neighbours)', LAB.num(w2, 3)],
-    ['A: \\((\\Delta\\alpha_1,\\Delta\\alpha_2)\\)', `(${LAB.num(S.a1, 3)},\\;${LAB.num(S.a2, 3)})`], ['B: \\((\\Delta\\alpha_1,\\Delta\\alpha_2)\\)', `(${LAB.num(B[0], 3)},\\;${LAB.num(B[1], 3)})`],
-    ['\\(\\Delta\\rho/\\rho\\), A and B', `${LAB.num(100 * drho(S.a1, S.a2), 2)}\\,\\%`], [`\\(\\Delta\\varepsilon/\\varepsilon\\) at \\(${LAB.num(S.lam, 1)}\\,\\mu\\mathrm{m}\\), A and B`, `${LAB.num(dEps(S.lam, S.a1, S.a2), 3)}\\,\\%`]]
-    .map(([k, v]) => `<dt>${LAB.md(k)}</dt><dd>${LAB.mx(v)}</dd>`).join('');
+const rhoTot = a => D.presets.HEA.rho * ratio(a) * P.UOHMCM, n0 = P.nFromOmegaP(D.presets.HEA.wp * P.E / P.HBAR);
+const eps = (lamUm, a) => { const r = rhoTot(a); return P.emissivity(lamUm * 1e-6, r, P.tauFromRho(r, n0)); };
+
+const cP = new LAB.Chart('cP', { aspect: 0.86, minH: 280, maxH: 440, m: { l: 58, r: 14, t: 14, b: 42 } });
+const cE = new LAB.Chart('cE', { aspect: 0.86, minH: 280, maxH: 440, m: { l: 58, r: 14, t: 14, b: 42 }, xlog: true });
+const cS = new LAB.Chart('cS', { aspect: 0.7, minH: 250, maxH: 380, m: { l: 52, r: 14, t: 14, b: 42 } });
+let bP = '', C = null;
+function refuse(msg) { const r = $('refuse'); r.style.display = msg ? 'block' : 'none'; r.innerHTML = msg ? LAB.md(msg) : ''; }
+function syncA2() {   // the range of α2 follows α1: the state always stays in the realizable set
+  const m = Math.max(0, (1 - 12 * Math.abs(S.a1)) / 6); $('a2').min = (-m).toFixed(4); $('a2').max = m.toFixed(4);
+  S.a2 = Math.max(-m, Math.min(m, S.a2)); $('a2').value = S.a2;
+}
+function draw() {
+  $('x1v').innerHTML = LAB.mx(LAB.num(S.x1, 2) + `\\;(2k_FR_2=${LAB.num(RT * S.x1, 2)})`);
+  $('a1v').innerHTML = LAB.mx(LAB.num(S.a1, 4)); $('a2v').innerHTML = LAB.mx(LAB.num(S.a2, 4));
+  $('qrv').innerHTML = LAB.mx(LAB.num(S.qr, 2)); $('lamv').innerHTML = LAB.mx(`${LAB.num(S.lam, 1)}\\,\\mu\\mathrm m`);
+  const [w1, w2] = w(), A = [S.a1, S.a2];
+  C = chord();
+  cP.layout().dom(-0.1, 0.1, -0.19, 0.19);
+  const iso = val => { const pts = []; if (Math.abs(w2) > Math.abs(w1) * 1e-3) { for (const x of [-0.1, 0.1]) pts.push([x, (val - w1 * x) / w2]); } else { for (const y of [-0.19, 0.19]) pts.push([val / w1, y]); } return cP.path(pts); };
+  let lines = ''; for (let k = -5; k <= 5; k++) if (k) lines += `<path d="${iso(k * 0.06 * Math.max(Math.abs(w1), Math.abs(w2)) / 6)}" stroke="var(--faint)" stroke-dasharray="4 4" fill="none"/>`;
+  const dia = [[1 / 12, 0], [0, 1 / 6], [-1 / 12, 0], [0, -1 / 6]].map(([x, y]) => `${cP.sx(x)},${cP.sy(y)}`).join(' ');
+  const sc = 0.07 / Math.max(1e-9, Math.hypot(w1, w2));
+  bP = cP.frame('\\alpha_1', '\\alpha_2', { xt: [[-0.1, '-0.1'], [-0.05, '-0.05'], [0, '0'], [0.05, '0.05'], [0.1, '0.1']], yt: [[-0.15, '-0.15'], [0, '0'], [0.15, '0.15']], yOff: 42 })
+    + `<g clip-path="${cP.clip()}"><polygon points="${dia}" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" opacity=".8"/>${lines}`
+    + (C.ends ? `<line x1="${cP.sx(C.ends[0][0])}" y1="${cP.sy(C.ends[0][1])}" x2="${cP.sx(C.ends[1][0])}" y2="${cP.sy(C.ends[1][1])}" stroke="var(--accent)" stroke-width="2.6"/>` : '')
+    + `<line x1="${cP.sx(0)}" y1="${cP.sy(0)}" x2="${cP.sx(w1 * sc)}" y2="${cP.sy(w2 * sc)}" stroke="var(--road-b)" stroke-width="2.2"/>`
+    + (C.B ? `<circle cx="${cP.sx(C.B[0])}" cy="${cP.sy(C.B[1])}" r="6" fill="var(--surface)" stroke="var(--road-b)" stroke-width="2.5"/>` : '') + '</g>'
+    + LAB.tl(cP.sx(w1 * sc) + 6, cP.sy(w2 * sc) - 6, 'w', { size: 14, color: 'var(--road-b)' })
+    + (C.B ? LAB.tl(cP.sx(C.B[0]) + 9, cP.sy(C.B[1]) + 4, '\\mathrm{B}', { size: 13, color: 'var(--road-b)' }) : '');
+  // refusals, explained (never an exception)
+  const okA = ratio(A) > 0;
+  refuse(!okA ? `Refused: \\(\\rho/\\rho_{\\mathrm{random}}=${LAB.num(ratio(A), 3)}\\le0\\) for state A at this \\(2k_FR_1\\); this toy kernel cannot hold that state. Move \\(\\alpha\\) or \\(2k_FR_1\\).`
+    : C.blind ? 'At this \\(2k_FR_1\\) both weights vanish: every state is invisible to \\(\\rho\\). There is no B to construct.'
+    : C.collapsed ? 'The line of equal \\(\\rho\\) touches the realizable set only at A: no second state with the same \\(\\rho\\) exists here.'
+    : !C.flip ? 'No state with the opposite sign of \\(\\alpha_1\\) and the same \\(\\rho\\) is realizable here; B is the far end of the line instead.' : '');
+  const B = okA && C.B ? C.B : null;
+  // emission
+  const top = Math.max(0.25, 1.3 * Math.abs(100 * (ratio(A) - 1)));
+  const curve = a => { const pts = []; for (let i = 0; i <= 80; i++) { const l = 2 * (12.5) ** (i / 80); pts.push([l * 1e-6, 100 * (eps(l, a) / eps(l, [0, 0]) - 1)]); } return cE.path(pts); };
+  cE.layout().dom(2e-6, 25e-6, -top, top);
+  $('cE').innerHTML = cE.frame('\\lambda\\;(\\mu\\mathrm m)', '\\Delta\\varepsilon/\\varepsilon\\;(\\%)', { xt: [[2e-6, '2'], [5e-6, '5'], [1e-5, '10'], [2.5e-5, '25']], yOff: 44 })
+    + (okA ? `<g clip-path="${cE.clip()}"><line x1="${cE.x0}" x2="${cE.x1}" y1="${cE.sy(0)}" y2="${cE.sy(0)}" stroke="var(--line)"/><path d="${curve(A)}" stroke="var(--accent)" stroke-width="3" fill="none"/>`
+      + (B ? `<path d="${curve(B)}" stroke="var(--road-b)" stroke-width="2" stroke-dasharray="7 5" fill="none"/>` : '') + '</g>' : '');
+  // the second probe
+  cS.layout().dom(0.5, 9, 0, 2.2);
+  const sc2 = a => { const pts = []; for (let i = 0; i <= 200; i++) { const q = 0.5 + 8.5 * i / 200; pts.push([q, Sq(a, q)]); } return cS.path(pts); };
+  $('cS').innerHTML = cS.frame('QR_1', 'S(Q)', { xt: [[1, '1'], [Math.PI, '\\pi'], [2 * Math.PI, '2\\pi'], [9, '9']], yt: [[0, '0'], [1, '1'], [2, '2']], yOff: 38 })
+    + `<g clip-path="${cS.clip()}"><line x1="${cS.sx(S.qr)}" x2="${cS.sx(S.qr)}" y1="${cS.y1}" y2="${cS.y0}" stroke="var(--ink)" opacity=".5"/>`
+    + `<path d="${sc2(A)}" stroke="var(--accent)" stroke-width="2.6" fill="none"/>` + (B ? `<path d="${sc2(B)}" stroke="var(--road-b)" stroke-width="2" stroke-dasharray="7 5" fill="none"/>` : '') + '</g>';
+  read(A, B); mark();
+}
+function read(A, B) {
+  const [w1, w2] = w(), [v1, v2] = v(), det = w1 * v2 - w2 * v1;
+  const rows = [['\\(w_1\\), \\(w_2\\)', `${LAB.num(w1, 3)},\\;${LAB.num(w2, 3)}`], ['A: \\((\\alpha_1,\\alpha_2)\\)', `(${LAB.num(S.a1, 4)},\\;${LAB.num(S.a2, 4)})`]];
+  if (B) rows.push(['B: \\((\\alpha_1,\\alpha_2)\\)', `(${LAB.num(B[0], 4)},\\;${LAB.num(B[1], 4)})`],
+    ['\\(\\rho/\\rho_{\\mathrm{random}}\\), A and B', `${LAB.num(ratio(A), 5)},\\;${LAB.num(ratio(B), 5)}`],
+    [`\\(\\varepsilon_{\\mathrm n}\\) at \\(${LAB.num(S.lam, 1)}\\,\\mu\\mathrm m\\), A and B`, `${LAB.num(eps(S.lam, A), 5)},\\;${LAB.num(eps(S.lam, B), 5)}`],
+    [`\\(S(Q)\\) at \\(QR_1=${LAB.num(S.qr, 2)}\\), A and B`, `${LAB.num(Sq(A, S.qr), 4)},\\;${LAB.num(Sq(B, S.qr), 4)}`],
+    ['determinant of the rows \\(w\\), \\(v\\)', `${LAB.num(det, 3)}${Math.abs(det) < 0.05 ? '\\;\\text{(the probe is blind here too)}' : ''}`]);
+  $('read').innerHTML = rows.map(([k, x]) => `<dt>${LAB.md(k)}</dt><dd>${LAB.mx(x)}</dd>`).join('');
+}
+function mark() {
+  const A = [S.a1, S.a2], p = C && C.B && ratio(A) > 0 ? [A[0] + S.t * (C.B[0] - A[0]), A[1] + S.t * (C.B[1] - A[1])] : A;
+  $('cP').innerHTML = bP + `<circle cx="${cP.sx(p[0])}" cy="${cP.sy(p[1])}" r="7" fill="var(--accent)" stroke="var(--surface)" stroke-width="2.5"/>`;
 }
 /* the walk from A to B along the line of equal ρ */
-const along = s => { const B = stateB(); return [S.a1 + s * (B[0] - S.a1), S.a2 + s * (B[1] - S.a2)]; };
 let tr;
 function stops() {
-  const B = stateB(), st = [];
-  const s0 = S.a1 / (S.a1 - B[0]);
-  if (s0 > 0.05 && s0 < 0.95) st.push({ s: s0, tex: '\\Delta\\alpha_1=0', txt: () => `No change in the first shell at all, every change in the second: \\(\\rho\\) is the same, and so is the emission at every wavelength.` });
-  if (Math.abs(S.a2 - B[1]) > 1e-6) { const s2 = S.a2 / (S.a2 - B[1]); if (s2 > 0.05 && s2 < 0.95 && Math.abs(s2 - s0) > 0.08) st.push({ s: s2, tex: '\\Delta\\alpha_2=0', txt: () => `Here only the first shell has changed.` }); }
-  return st.sort((a, b) => a.s - b.s);
+  if (!C || !C.B || ratio([S.a1, S.a2]) <= 0) return [];
+  const st = [], s0 = S.a1 !== C.B[0] ? S.a1 / (S.a1 - C.B[0]) : -1;
+  if (s0 > 0.05 && s0 < 0.95) st.push({ s: s0, tex: '\\alpha_1=0', txt: () => `No first-shell correlation at all, every change in the second shell: \\(\\rho\\) is the same, and so is the emission at every wavelength.` });
+  return st;
 }
 function setStops(reset) {
   const o = { stops: stops(), segKey: [S.x1, S.a1, S.a2].join(), seg: () => 'var(--accent)', label: () => 'from state A to state B along the line of equal \\(\\rho\\)',
     onMove: s => { S.t = s; mark(); }, begin: '\\text{A}', finish: '\\text{B}',
-    endTxt: () => `State B: \\(\\Delta\\alpha_1\\) has the opposite sign of A's, yet \\(\\rho\\) and the whole spectrum are identical. A single resistivity, or an emission spectrum that depends only on it, cannot tell them apart.` };
+    endTxt: () => (C && C.B ? `State B: the same \\(\\rho\\) and the whole spectrum identical, a different order. The diffuse probe at \\(QR_1=${LAB.num(S.qr, 2)}\\) gives \\(${LAB.num(Sq([S.a1, S.a2], S.qr), 3)}\\) against \\(${LAB.num(Sq(C.B, S.qr), 3)}\\).` : 'There is no B here; see the note above the charts.') };
   if (!tr) tr = new LAB.Transport('trW', Object.assign({ rate: 1 / 14 }, o));
   else if (reset) tr.setPath(o); else { Object.assign(tr.o, o); tr.key = ''; tr.dirty = true; }
 }
-const bind = (id, k) => { $(id).value = S[k]; $(id).oninput = e => { S[k] = +e.target.value; draw(); setStops(false); }; };
-[['x1', 'x1'], ['a1', 'a1'], ['a2', 'a2'], ['lam', 'lam']].forEach(([i, k]) => bind(i, k));
+const bind = (id, k) => { $(id).value = S[k]; $(id).oninput = e => { S[k] = +e.target.value; if (k === 'a1') syncA2(); S.t = 0; draw(); setStops(false); }; };
+[['x1', 'x1'], ['a1', 'a1'], ['a2', 'a2'], ['qr', 'qr'], ['lam', 'lam']].forEach(([i, k]) => bind(i, k));
 function texts() { document.querySelectorAll('[data-md]').forEach(el => { el.dataset.src = el.dataset.src || el.innerHTML; el.innerHTML = LAB.md(el.dataset.src); }); }
 LAB.onTex(() => { LAB.relabelTransports(); texts(); draw(); setStops(false); });
 let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 150); });
-draw(); setStops(true);
+syncA2(); draw(); setStops(true);
 </script>

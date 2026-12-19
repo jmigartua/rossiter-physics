@@ -170,19 +170,12 @@ window.Quarto = {
 <div class="emap">
 <div class="z holds">
 <p><span class="zt">Where it holds</span></p>
-<ul>
-<li><a href="../atoms.html#rec-A-debye"><span class="id">A-debye</span></a> Debye model: linear dispersion <span class="math inline">\omega \propto Q</span>, cutoff <span class="math inline">q_D</span>, <span class="math inline">\Theta_D</span>; <span class="math inline">\zeta = q\Theta_D/(q_D T)</span> …</li>
-<li><a href="../atoms.html#rec-A-high-T"><span class="id">A-high-T</span></a> High temperature: Debye/Einstein high-<span class="math inline">T</span> displacement (eq. 5.140); Bose bracket <span class="math inline">\to 1</span>; second …</li>
-<li><a href="../atoms.html#rec-A-low-T"><span class="id">A-low-T</span></a> Low temperature: collective motion matters (eq. 5.141); upper limit of the Debye integral <span class="math inline">\to \infty</span></li>
-<li><a href="../atoms.html#rec-A-wbar-slow"><span class="id">A-wbar-slow</span></a> Form factor w̄(q) slowly varying in q, so it can be averaged and taken outside the integral</li>
-<li><a href="../atoms.html#rec-A-N-only"><span class="id">A-N-only</span></a> Only normal (g = 0) scattering, q = Q</li>
-<li><a href="../atoms.html#rec-A-adiabatic"><span class="id">A-adiabatic</span></a> Adiabatic principle: lattice displacements are static during the time of an electron scattering event</li>
-</ul>
+<p><em>no condition recorded yet</em></p>
 </div>
 <div class="z from">
 <p><span class="zt">Comes from</span></p>
 <ul>
-<li><a href="../study/eq-5-138.html">(5.138)</a> Normal-process phonon matrix element (g = 0, q = Q)</li>
+<li><a href="../study/eq-5-138.html">(5.138)</a> Normal-process phonon matrix element (<span class="math inline">\mathbf{g} = 0</span>, <span class="math inline">\mathbf{q} = \mathbf{Q}</span>)</li>
 <li><a href="../study/eq-5-139.html">(5.139)</a> Umklapp-process phonon matrix element (<span class="math inline">\mathbf{g} \ne 0</span>)</li>
 <li><a href="../study/eq-5-9a.html">(5.9a)</a> Ziman equation in terms of the total matrix element of W</li>
 </ul>
@@ -201,13 +194,23 @@ window.Quarto = {
 <li><a href="../atoms.html#rec-Mo-bloch-limits"><span class="id">Mo-bloch-limits</span></a> Debye-model high/low temperature limits of <span class="math inline">\rho_\mathrm{p}</span> (Bloch-type)</li>
 <li><a href="../atoms.html#rec-Mo-one-phonon"><span class="id">Mo-one-phonon</span></a> First-order (one-phonon) thermal displacement scattering, N and U matrix elements</li>
 </ul>
+<p><span class="zs">assumed by those uses, under their own extra conditions; not prerequisites of this equation</span></p>
+<ul>
+<li><a href="../atoms.html#rec-A-debye"><span class="id">A-debye</span></a> Debye model: linear dispersion <span class="math inline">\omega \propto Q</span>, cutoff <span class="math inline">q_D</span>, <span class="math inline">\Theta_D</span>; <span class="math inline">\zeta = q\Theta_D/(q_D T)</span> …</li>
+<li><a href="../atoms.html#rec-A-high-T"><span class="id">A-high-T</span></a> High temperature: Debye/Einstein high-<span class="math inline">T</span> displacement (eq. 5.140); Bose bracket <span class="math inline">\to 1</span>; …</li>
+<li><a href="../atoms.html#rec-A-low-T"><span class="id">A-low-T</span></a> Low temperature: collective motion matters (eq. 5.141); upper limit of the Debye integral <span class="math inline">\to \infty</span> …</li>
+<li><a href="../atoms.html#rec-A-wbar-slow"><span class="id">A-wbar-slow</span></a> Form factor <span class="math inline">\bar{w}(q)</span> slowly varying in <span class="math inline">q</span>, so it can be averaged and taken outside the …</li>
+<li><a href="../atoms.html#rec-A-N-only"><span class="id">A-N-only</span></a> Only normal (<span class="math inline">\mathbf{g} = 0</span>) scattering, <span class="math inline">\mathbf{q} = \mathbf{Q}</span></li>
+<li><a href="../atoms.html#rec-A-adiabatic"><span class="id">A-adiabatic</span></a> Adiabatic principle: lattice displacements are static during the time of an electron scattering …</li>
+<li><em>and 2 more: see the records below</em></li>
+</ul>
 </div>
 <div class="z not">
 <p><span class="zt">Does not explain, fails</span></p>
 <ul>
 <li><a href="../gaps.html#rec-G-A19-Nonly"><span class="id">G-A19-Nonly</span></a> App. D uses <span class="math inline">\vert{}\mathbf{q}\cdot\mathbf{u}\vert{}^2</span> (normal processes, eq. 5.138) and the Debye dispersion with <span class="math inline">q = Q</span>, although it cites “5.138 or …</li>
 <li><a href="../gaps.html#rec-G-A21-limit"><span class="id">G-A21-limit</span></a> Eq. A.21: the upper limit is written <span class="math inline">k_F\Theta_D/(q_D T)</span>, but <span class="math inline">q</span> runs to <span class="math inline">2k_F</span> (A.19) and <span class="math inline">\zeta = q\Theta_D/(q_D T)</span> (A.20), which …</li>
-<li><span class="id">G-consistency-a21</span> After (A.21) the book states a low-<span class="math inline">T</span> constant 124.4 and a high-<span class="math inline">T</span> limit <span class="math inline">x^4</span>; its printed integrand <span class="math inline">\zeta^4/(e^\zeta-1)</span> gives …</li>
+<li><a href="../gaps.html#rec-G-consistency-a21"><span class="id">G-consistency-a21</span></a> After (A.21) the book states a low-<span class="math inline">T</span> constant 124.4 and a high-<span class="math inline">T</span> limit <span class="math inline">x^4</span>; its printed integrand <span class="math inline">\zeta^4/(e^\zeta-1)</span> gives …</li>
 </ul>
 </div>
 <div class="z ext">

@@ -166,20 +166,17 @@ window.Quarto = {
 
 
 <p><span class="sn">study note: written from the book (agent), to be checked</span></p>
-<p>In a scattering event the electron wavevector changes by a phonon wavevector, plus or minus, and possibly a reciprocal lattice vector. With <span class="math inline">\mathbf{g}=0</span> it is a normal process, limited in angle by the Debye wavenumber; with <span class="math inline">\mathbf{g}\neq0</span> an Umklapp process, Bragg diffraction with a phonon created or destroyed; with <span class="math inline">\mathbf{q}=0</span> plain Bragg diffraction.</p>
+<p>In a scattering event the electron wavevector changes by a phonon wavevector, plus or minus, and possibly a reciprocal lattice vector. With <span class="math inline">\mathbf{g}=0</span> it is a normal process, limited in angle by the Debye wavenumber; with <span class="math inline">\mathbf{g}\neq0</span> an Umklapp process, Bragg diffraction with a phonon created or destroyed; with <span class="math inline">\mathbf{q}=0</span> plain Bragg diffraction. (In (1.15) the book’s <span class="math inline">\mathbf{q}</span> is the phonon and <span class="math inline">\mathbf{g}</span> the reciprocal-lattice vector; see the notation item below.)</p>
 <div class="emap">
 <div class="z holds">
 <p><span class="zt">Where it holds</span></p>
 <ul>
+<li>Audit 2, notation: the book uses <span class="math inline">\mathbf{q}</span> for the phonon in (1.15) but for the electronic transfer in §5.6.2. Here <span class="math inline">\mathbf{q}=\mathbf{k}'-\mathbf{k}</span> is the electronic transfer, <span class="math inline">\mathbf{Q}</span> the phonon wavevector and <span class="math inline">\mathbf{G}</span> the reciprocal translation (the book’s <span class="math inline">\mathbf{g}</span>), so (1.15) reads <span class="math inline">\mathbf{q}=\pm\mathbf{Q}+\mathbf{G}</span>. <span class="sec">§1.7.2, 5.6.2</span></li>
 <li>Crystal momentum <span class="math inline">\hbar\mathbf{k}</span>; in a non-simple metal <span class="math inline">\hbar\mathbf{k}</span> is only a measure of the average momentum. <span class="sec">§1.7.2</span></li>
 <li>The momentum change is passed ultimately to the centre of mass of the solid. <span class="sec">§1.7.2</span></li>
 <li>A periodic lattice: in §5.6.2 the lattice sums (5.137) equal <span class="math inline">N</span> when <span class="math inline">\mathbf{q}\mp\mathbf{Q}=\mathbf{g}</span> and vanish otherwise. <span class="sec">§5.6.2</span></li>
-<li>In the Debye model <span class="math inline">\vert{}\mathbf{q}\vert{}\le q_\mathrm{D}</span> (Ziman 1972, cited), which limits the angle of normal scattering. <span class="sec">§1.7.2</span></li>
+<li>In the Debye model <span class="math inline">\vert{}\mathbf{q}\vert{}\le q_\mathrm{D}</span> for the phonon (Ziman 1972, cited), <span class="math inline">\vert{}\mathbf{Q}\vert{}\le q_\mathrm{D}</span> in the notation above, which limits the angle of normal scattering. <span class="sec">§1.7.2</span></li>
 <li>Signs as printed: <span class="math inline">-</span> for creation, <span class="math inline">+</span> for destruction of a phonon (the text reads “creation (−) a destruction (+)”). <span class="sec">§1.7.2</span></li>
-</ul>
-<p><span class="zs">from the readings: assumed where it is used</span></p>
-<ul>
-<li><a href="../atoms.html#rec-A-debye"><span class="id">A-debye</span></a> Debye model: linear dispersion <span class="math inline">\omega \propto Q</span>, cutoff <span class="math inline">q_D</span>, <span class="math inline">\Theta_D</span>; <span class="math inline">\zeta = q\Theta_D/(q_D T)</span> …</li>
 </ul>
 </div>
 <div class="z from">
@@ -201,13 +198,19 @@ window.Quarto = {
 <ul>
 <li>A perfect lattice gives Bragg scattering only, sharp and of zero weight on average over the Fermi surface: no resistivity without departures from periodicity. <span class="sec">§1.2</span></li>
 <li>At low temperature only small-angle normal scattering is possible, and a purely transverse wave gives no normal scattering (5.138). <span class="sec">§5.6.2</span></li>
+<li>Audit 2: a cold normal event is small angle in this limit because only phonons with <span class="math inline">\hbar\omega_\mathbf{Q}\lesssim k_\mathrm{B}T</span> are populated, so <span class="math inline">q=Q\ll2k_\mathrm{F}</span>; the statement concerns normal events, not every event. <span class="sec">§5.6.2</span></li>
 <li>Umklapp lets even long-wavelength phonons scatter through large angles, longitudinal and transverse modes alike (5.139); hence changes of elastic constants near <span class="math inline">\mathbf{Q}\to0</span> during ordering may matter. <span class="sec">§5.6.2, 2.7.2</span></li>
+<li>Audit 2: a low-energy Umklapp channel needs accessible initial and final states: a point of the Fermi surface and a point of its translate by <span class="math inline">\mathbf{G}</span> within a small <span class="math inline">Q</span> of each other. Where the translated surfaces stay apart, the channel is suppressed once <span class="math inline">k_\mathrm{B}T</span> falls well below the smallest such phonon energy; where they touch or cross, it survives. Neither freeze-out nor survival is universal. <span class="sec">§5.6.2</span></li>
 <li>Phonon drag along (N) or against (U) the electrons; important in dilute alloys, suppressed in concentrated alloys by impurity scattering of the phonons. <span class="sec">§1.7.2</span></li>
 </ul>
 <p><span class="zs">from the readings: equations, claims and models built on it</span></p>
 <ul>
 <li><a href="../atoms.html#rec-C-bragg-zero"><span class="id">C-bragg-zero</span></a> A perfectly periodic array gives only Bragg scattering, which averaged over the Fermi surface is zero (peaks of width <span class="math inline">\propto 1/N</span>); finite …</li>
 <li><a href="../atoms.html#rec-C-momentum"><span class="id">C-momentum</span></a> Crystal-momentum conservation <span class="math inline">\mathbf{k}'-\mathbf{k} = \pm\mathbf{q} + \mathbf{g}</span>; <span class="math inline">\mathbf{g} = 0</span> normal processes limited in angle by …</li>
+</ul>
+<p><span class="zs">assumed by those uses, under their own extra conditions; not prerequisites of this equation</span></p>
+<ul>
+<li><a href="../atoms.html#rec-A-debye"><span class="id">A-debye</span></a> Debye model: linear dispersion <span class="math inline">\omega \propto Q</span>, cutoff <span class="math inline">q_D</span>, <span class="math inline">\Theta_D</span>; <span class="math inline">\zeta = q\Theta_D/(q_D T)</span> …</li>
 </ul>
 </div>
 <div class="z not">
@@ -217,6 +220,8 @@ window.Quarto = {
 <li>Appendix D’s <span class="math inline">T^5</span> law uses normal processes only, although §5.6.2 says Umklapp must be included at low temperature; the book gives no numbers separating N and U. <span class="sec">§App. D, 5.6.2</span></li>
 <li>In alloys Ch. 5 keeps <span class="math inline">\mathbf{g}</span> by referring Bragg scattering to an average lattice and treating the rest as a deviation lattice. <span class="sec">§5</span></li>
 <li>Printed (5.139) has <span class="math inline">\langle\mathbf{k}+\mathbf{Q}\vert{}</span> on the left and <span class="math inline">\langle\mathbf{k}+\mathbf{g}+\mathbf{Q}\vert{}</span> on the right (ledger: as in the scan). <span class="sec">§5.6.2</span></li>
+<li>Audit 2: the differing bras of (5.139) are to be checked against the scan, PDF 214 (counting from one); a final state <span class="math inline">\mathbf{k}'=\mathbf{k}+\mathbf{G}+\mathbf{Q}</span> would put <span class="math inline">\langle\mathbf{k}+\mathbf{G}+\mathbf{Q}\vert{}</span> on both sides. A reading to check, not a declared misprint. <span class="sec">§5.6.2</span></li>
+<li>Audit 2: avoid universal claims either way: Umklapp neither always freezes out nor always survives at low temperature; it depends on the Fermi surface and the zone (above). <span class="sec">§5.6.2, App. D</span></li>
 </ul>
 </div>
 <div class="z ext">

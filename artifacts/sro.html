@@ -234,7 +234,7 @@ details.about dd{margin:0}
   <div class="panel">
     <div class="ph"><h2>Arrhenius <em>which temperature for which time</em></h2><span class="ref">§5.7.3</span></div>
     <svg class="chart" id="cA"></svg>
-    <p class="cap" data-md>Shaded: the times a run can last (one minute to one day). The relaxation time of each process must fall there for the anneal to show it.</p>
+    <p class="cap" data-md>Shaded: the times a run can last (one minute to one day). The time axis of the other charts runs wider, \(1\) to \(10^7\,\mathrm{s}\), to show what lies outside the band: a process slower than the band can still show a partial transient inside it.</p>
   </div>
 </div>
 <div id="trT"></div>
@@ -651,8 +651,9 @@ const sOfT = t => Math.log(t / T0) / Math.log(T1 / T0), tOfS = s => T0 * (T1 / T
 let tr;
 function stops() {
   const st = [], t1 = tau(S.e1, S.ta), t2 = tau(S.e2, S.ta), td = tDetect();
-  if (t1 > T0 && t1 < T1) st.push({ s: sOfT(t1), tex: '\\tau_1', txt: () => `Process 1 has done \\(63\\,\\%\\) of its share: \\(${LAB.num(100 * frac(t1), 0)}\\,\\%\\) of the order has formed. With a single activation energy the whole curve would be this one exponential; §5.7.3 reports alloys that need more than one.` });
-  if (t2 > T0 && t2 < T1 && S.w2 > 0.02) st.push({ s: sOfT(t2), tex: '\\tau_2', txt: () => `The slower process: \\(${LAB.num(100 * frac(t2), 0)}\\,\\%\\) formed. Two steps in \\(\\varepsilon(t)\\) are compatible with two processes, but also with one process seen through a non-linear response, with thermal lag or with vacancy recovery. An activation energy needs several temperatures and a justified rate law; one hold gives a rate.` });
+  const faster = t1 <= t2 ? 1 : 2;   // name the processes by their actual times, never by their index (audit 2)
+  if (t1 > T0 && t1 < T1 && S.w2 < 0.98) st.push({ s: sOfT(t1), tex: '\\tau_1', txt: () => `Process 1 (${faster === 1 ? 'the faster' : 'the slower'}, weight \\(${LAB.num(1 - S.w2, 2)}\\)) has done \\(63\\,\\%\\) of its share: \\(${LAB.num(100 * frac(t1), 0)}\\,\\%\\) of the order has formed. With a single activation energy the whole curve would be this one exponential; §5.7.3 reports alloys that need more than one.` });
+  if (t2 > T0 && t2 < T1 && S.w2 > 0.02) st.push({ s: sOfT(t2), tex: '\\tau_2', txt: () => `Process 2 (${faster === 2 ? 'the faster' : 'the slower'}, weight \\(${LAB.num(S.w2, 2)}\\)): \\(${LAB.num(100 * frac(t2), 0)}\\,\\%\\) formed. Two steps in \\(\\varepsilon(t)\\) are compatible with two processes, but also with one process seen through a non-linear response, with thermal lag or with vacancy recovery. An activation energy needs several temperatures and a justified rate law; one hold gives a rate.` });
   if (td) st.push({ s: sOfT(td), tex: '\\text{visible}', txt: () => `The emission change passes twice the placeholder noise at \\(${LAB.num(S.lam, 1)}\\,\\mu\\mathrm m\\): from here a change would be detectable, under this noise model. Which change it is, this page cannot say.` });
   st.sort((a, b) => a.s - b.s);
   return st.filter((o, i) => i === 0 || o.s - st[i - 1].s >= 0.04);

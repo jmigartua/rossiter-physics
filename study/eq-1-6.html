@@ -175,15 +175,7 @@ window.Quarto = {
 <li>A diffraction (Boltzmann) picture needs <span class="math inline">\Lambda</span> longer than the wavepacket wavelength; the book doubts it once <span class="math inline">\Lambda</span> nears the electron wavelength (~3–4 Å, residual resistivity above ~100 <span class="math inline">\mu\Omega\,\mathrm{cm}</span>). <span class="sec">§1.4, 1.8.1</span></li>
 <li>Typical values: <span class="math inline">\Lambda\sim10</span>–50 Å in concentrated binary alloys; a bulk <span class="math inline">\Lambda\approx100</span> Å in the Al–Zn example. <span class="sec">§1.4, 5.2.2(c)</span></li>
 <li>A scalar <span class="math inline">\tau</span>; with anisotropic scattering Ziman holds only the vector <span class="math inline">\boldsymbol\Lambda(\mathbf{k})</span> to be well defined. <span class="sec">§1.8.5</span></li>
-</ul>
-<p><span class="zs">from the readings: assumed where it is used</span></p>
-<ul>
-<li><a href="../atoms.html#rec-A-coherence"><span class="id">A-coherence</span></a> Electrons scatter coherently only from deviations from periodicity within a volume <span class="math inline">\sim\Lambda^3</span>; …</li>
-<li><a href="../atoms.html#rec-A-ef-gg-kbt"><span class="id">A-ef-gg-kbt</span></a> Only electrons within <span class="math inline">\sim k_B T</span> of the Fermi surface take part; <span class="math inline">E_F</span> much larger than <span class="math inline">k_B T</span> at …</li>
-<li><a href="../atoms.html#rec-A-elastic"><span class="id">A-elastic</span></a> Scattering is (essentially) elastic: k and k’ lie on the Fermi surface; energy transferred per collision …</li>
-<li><a href="../atoms.html#rec-A-free-el"><span class="id">A-free-el</span></a> Simple metal: virtually all electrons at <span class="math inline">E_F</span> are s-like; plane-wave states (1.14), <span class="math inline">E = \hbar^2k^2/2m</span> …</li>
-<li><a href="../atoms.html#rec-A-free-electron"><span class="id">A-free-electron</span></a> Free-electron dispersion <span class="math inline">E = \hbar^2 k^2/2m</span>, <span class="math inline">m v = \hbar k_F</span>, plane-wave states</li>
-<li><a href="../atoms.html#rec-A-iso-tau"><span class="id">A-iso-tau</span></a> Uniform (isotropic) scattering rate / relaxation time over the Fermi surface; <span class="math inline">\tau_k</span> depends on …</li>
+<li>Audit 2: four lengths are kept apart. The transport path <span class="math inline">v_\mathrm{F}\tau_\mathrm{tr}</span>, which (1.6) defines; the distance between scattering events, <span class="math inline">v_\mathrm{F}\tau_0</span>; the phase-coherence length, limited by inelastic and phase-breaking processes rather than by elastic scattering alone; and the frequency-dependent path when <span class="math inline">\omega\tau</span> is not small. For deflections of <span class="math inline">\theta=0.1\,\mathrm{rad}</span>, <span class="math inline">1-\cos\theta\approx\theta^2/2=0.005</span>, so the momentum time <span class="math inline">\tau_\mathrm{tr}</span> can be about <span class="math inline">200</span> event times <span class="math inline">\tau_0</span>. <span class="sec">§1.4</span></li>
 </ul>
 </div>
 <div class="z from">
@@ -207,7 +199,7 @@ window.Quarto = {
 <li>The definition of short and long range order for resistivity (correlation length below or above <span class="math inline">\Lambda</span>), and why the same correlation is “long range” for Mössbauer and “short range” for resistivity. <span class="sec">§1.4</span></li>
 <li>Long range order on a scale <span class="math inline">Na_0\gg\Lambda</span> gives only Bragg scattering and no order-dependent resistivity; for <span class="math inline">Na_0&lt;\Lambda</span> short range terms appear. <span class="sec">§5.4</span></li>
 <li>Size-induced deviations from Matthiessen’s rule: the temperature coefficient changes as zones pass <span class="math inline">R_\mathrm{z}\approx\Lambda_1</span> during ageing (Aubauer &amp; Rossiter 1981, Fig. 5.9). <span class="sec">§5.2.2(c)</span></li>
-<li>Only phonons of wavelength <span class="math inline">\le\Lambda</span> scatter: a lower cut-off <span class="math inline">\vert{}\mathbf{Q}\vert{}=2\pi/\Lambda</span>, needed above ~50 <span class="math inline">\mu\Omega\,\mathrm{cm}</span>; in the Debye model it reduces the phonon term by <span class="math inline">1-\gamma</span>, <span class="math inline">\gamma=2\pi/\Lambda q_\mathrm{D}</span>, giving saturation and a negative <span class="math inline">\mathrm{d}\rho/\mathrm{d}T</span> for <span class="math inline">\rho_0\ge\rho^\mathrm{D}/2</span>. <span class="sec">§5.6.2, 8.2.2</span></li>
+<li>Only phonons of wavelength <span class="math inline">\le\Lambda</span> scatter: a lower cut-off <span class="math inline">\vert{}\mathbf{Q}\vert{}=2\pi/\Lambda</span>, needed above ~50 <span class="math inline">\mu\Omega\,\mathrm{cm}</span>; in the Debye model it reduces the phonon term by <span class="math inline">1-\gamma</span>, <span class="math inline">\gamma=2\pi/(\Lambda q_\mathrm{D})</span>, giving saturation and a negative <span class="math inline">\mathrm{d}\rho/\mathrm{d}T</span> for <span class="math inline">\rho_0\ge\rho^\mathrm{D}/2</span>. <span class="sec">§5.6.2, 8.2.2</span></li>
 <li>Magnetic domain walls (~100–1000 Å) are negligible except in very pure metals at low temperature; the two-sub-band model needs <span class="math inline">\Lambda</span> much shorter than the domains. <span class="sec">§7.1.1, 7.1.2</span></li>
 </ul>
 <p><span class="zs">from the readings: equations, claims and models built on it</span></p>
@@ -217,6 +209,16 @@ window.Quarto = {
 <li><a href="../atoms.html#rec-C-self-consistency"><span class="id">C-self-consistency</span></a> <span class="math inline">\Lambda</span> depends on the degree of imperfection that it is used to classify (circularity), resolved only in Ch. 5</li>
 <li><a href="../atoms.html#rec-Mo-drude-tau"><span class="id">Mo-drude-tau</span></a> Free-electron relaxation-time (Drude) resistivity with <span class="math inline">1-\cos\theta</span> weighting</li>
 </ul>
+<p><span class="zs">assumed by those uses, under their own extra conditions; not prerequisites of this equation</span></p>
+<ul>
+<li><a href="../atoms.html#rec-A-coherence"><span class="id">A-coherence</span></a> Electrons scatter coherently only from deviations from periodicity within a volume …</li>
+<li><a href="../atoms.html#rec-A-ef-gg-kbt"><span class="id">A-ef-gg-kbt</span></a> Only electrons within <span class="math inline">\sim k_B T</span> of the Fermi surface take part; <span class="math inline">E_F</span> much larger than …</li>
+<li><a href="../atoms.html#rec-A-elastic"><span class="id">A-elastic</span></a> Scattering is (essentially) elastic: k and k’ lie on the Fermi surface; energy transferred per …</li>
+<li><a href="../atoms.html#rec-A-free-el"><span class="id">A-free-el</span></a> Simple metal: virtually all electrons at <span class="math inline">E_F</span> are s-like; plane-wave states (1.14), <span class="math inline">E = \hbar^2k^2/2m</span> …</li>
+<li><a href="../atoms.html#rec-A-free-electron"><span class="id">A-free-electron</span></a> Free-electron dispersion <span class="math inline">E = \hbar^2 k^2/2m</span>, <span class="math inline">m v = \hbar k_F</span>, plane-wave states</li>
+<li><a href="../atoms.html#rec-A-iso-tau"><span class="id">A-iso-tau</span></a> Uniform (isotropic) scattering rate / relaxation time over the Fermi surface; <span class="math inline">\tau_k</span> depends …</li>
+<li><em>and 2 more: see the records below</em></li>
+</ul>
 </div>
 <div class="z not">
 <p><span class="zt">Does not explain, fails</span></p>
@@ -225,6 +227,8 @@ window.Quarto = {
 <li><span class="math inline">\Lambda\sim a_0</span>: wavepackets and <span class="math inline">\mathbf{k}</span> are no longer defined, the electron-gas analogy fails, and band-based theories are “of unknown validity”. <span class="sec">§8.2.1, 8.2.2(b)</span></li>
 <li>Anisotropic scattering: the definitions of <span class="math inline">\tau(\mathbf{k})</span> disagree (Ziman, Sorbello, Taylor–Coleridge), so a scalar <span class="math inline">v_\mathrm{F}\tau</span> is ambiguous. <span class="sec">§1.8.5</span></li>
 <li>The cut-off <span class="math inline">\vert{}\mathbf{Q}\vert{}=2\pi/\Lambda</span> is only “a first approximation”; between <span class="math inline">\rho&lt;10</span> (“little effect”) and <span class="math inline">\rho&gt;50\,\mu\Omega\,\mathrm{cm}</span> (“should be taken into account”) nothing is said. <span class="sec">§5.6.2</span></li>
+<li>Audit 2: the long-wave cut-off is a model assumption with no universal threshold; the book’s 10 and 50 <span class="math inline">\mu\Omega\,\mathrm{cm}</span> are guides for its examples, not limits that hold for every material. <span class="sec">§5.6.2, 8.2.2</span></li>
+<li>Audit 2: the reading of <span class="math inline">\Lambda</span> as “the coherence length of the electron wave”, with phase “forgotten” after <span class="math inline">\Lambda</span>, is reported as the author’s 1987 language, historically. Elastic scattering by static disorder does not by itself destroy phase coherence, so <span class="math inline">v_\mathrm{F}\tau</span> is not the phase-coherence length. <span class="sec">§1.4</span></li>
 </ul>
 </div>
 <div class="z ext">

@@ -172,23 +172,18 @@ window.Quarto = {
 <p><span class="zt">Where it holds</span></p>
 <ul>
 <li>Free (nearly free) electrons in a cube of edge <span class="math inline">L</span> with periodic wavefunctions, <span class="math inline">k=(2\pi/L)M</span> (A.22). <span class="sec">§App. E</span></li>
+<li>Audit 2: written with the integer vector and its magnitude kept apart: <span class="math inline">\mathbf{k}=(2\pi/L)\mathbf{M}</span> with <span class="math inline">\mathbf{M}=(M_1,M_2,M_3)</span>, <span class="math inline">M_i</span> integers, and <span class="math inline">M=\vert{}\mathbf{M}\vert{}=(M_1^2+M_2^2+M_3^2)^{1/2}</span>; the occupied states are those with <span class="math inline">M&lt;M_\mathrm{F}</span>. <span class="sec">§App. E</span></li>
 <li>Absolute zero, all states below the Fermi level filled, two spin orientations per wavevector (A.23). <span class="sec">§App. E</span></li>
 <li><span class="math inline">n</span> counts the conduction electrons only: (1.11), the same relation written for all <span class="math inline">N</span> electrons, “would be in error” because of the electrons in filled bands. <span class="sec">§1.6</span></li>
 <li>A spherical Fermi surface: a simple metal with s-like electrons at the Fermi level. <span class="sec">§1.6</span></li>
-</ul>
-<p><span class="zs">from the readings: assumed where it is used</span></p>
-<ul>
-<li><a href="../atoms.html#rec-A-free-el"><span class="id">A-free-el</span></a> Simple metal: virtually all electrons at <span class="math inline">E_F</span> are s-like; plane-wave states (1.14), <span class="math inline">E = \hbar^2k^2/2m</span> …</li>
-<li><a href="../atoms.html#rec-A-pbc"><span class="id">A-pbc</span></a> Wavefunctions periodic in a cube of edge L; all states inside the Fermi level occupied at T = 0; two spin …</li>
-<li><a href="../atoms.html#rec-A-pbc-T0"><span class="id">A-pbc-T0</span></a> App. E: wavefunctions periodic in a cube of edge L; at absolute zero all states inside the Fermi level …</li>
-<li><a href="../atoms.html#rec-A-free-electron"><span class="id">A-free-electron</span></a> Free-electron dispersion <span class="math inline">E = \hbar^2 k^2/2m</span>, <span class="math inline">m v = \hbar k_F</span>, plane-wave states</li>
 </ul>
 </div>
 <div class="z from">
 <p><span class="zt">Comes from</span></p>
 <ul>
 <li>(A.22) and (A.23): states counted inside a sphere of radius <span class="math inline">M_\mathrm{F}</span> of integer vectors. <a href="../study/eq-a-22.html">(A.22)</a> <a href="../study/eq-a-23.html">(A.23)</a> <span class="sec">§App. E</span></li>
-<li>The same content as (1.11) with (1.10), <span class="math inline">E_\mathrm{F}=\hbar^2k_\mathrm{F}^2/2m</span>, and as the <span class="math inline">n=\tfrac43\pi k_\mathrm{F}^3/4\pi^3</span> used in §1.8.4. <a href="../study/eq-1-10.html">(1.10)</a> <a href="../study/eq-1-11.html">(1.11)</a> <span class="sec">§1.6, 1.8.4</span></li>
+<li>The same content as (1.11) with (1.10), <span class="math inline">E_\mathrm{F}=\hbar^2k_\mathrm{F}^2/(2m)</span>, and as the <span class="math inline">n=\tfrac43\pi k_\mathrm{F}^3/(4\pi^3)</span> used in §1.8.4. <a href="../study/eq-1-10.html">(1.10)</a> <a href="../study/eq-1-11.html">(1.11)</a> <span class="sec">§1.6, 1.8.4</span></li>
+<li>Audit 2: the two-spin density count is correct: <span class="math inline">2\cdot\tfrac{4\pi}{3}M_\mathrm{F}^3=nL^3</span> with <span class="math inline">k_\mathrm{F}=(2\pi/L)M_\mathrm{F}</span> gives <span class="math inline">k_\mathrm{F}^3=3\pi^2n</span>; per spin, <span class="math inline">\tfrac{4\pi}{3}k_{\mathrm{F}\sigma}^3\,[L/(2\pi)]^3=n_\sigma L^3</span> gives <span class="math inline">k_{\mathrm{F}\sigma}^3=6\pi^2n_\sigma</span>. <a href="../study/eq-a-22.html">(A.22)</a> <a href="../study/eq-a-23.html">(A.23)</a> <a href="../study/eq-a-24.html">(A.24)</a> <span class="sec">§App. E</span></li>
 </ul>
 <p><span class="zs">from the readings: its parent equations</span></p>
 <ul>
@@ -218,6 +213,13 @@ k_{\mathrm{F}}^{3}=3 \pi^{2} n .
 <li><a href="../atoms.html#rec-C-2kFRi"><span class="id">C-2kFRi</span></a> For a free-electron solid with <span class="math inline">\eta</span> atoms per cell and <span class="math inline">N</span> electrons per atom, <span class="math inline">(k_F a_0)^3 = 3\pi^2 N\eta</span> and <span class="math inline">2k_F R_i = (3\pi^2 N\eta)^{1/3}(l^2+m^2+n^2)^{1/2}</span> …</li>
 <li><a href="../atoms.html#rec-Mo-free-electron"><span class="id">Mo-free-electron</span></a> Free-electron Fermi sphere (energy, Fermi energy, DOS, plane waves, <span class="math inline">k_F</span>, <span class="math inline">v_F</span>)</li>
 </ul>
+<p><span class="zs">assumed by those uses, under their own extra conditions; not prerequisites of this equation</span></p>
+<ul>
+<li><a href="../atoms.html#rec-A-free-el"><span class="id">A-free-el</span></a> Simple metal: virtually all electrons at <span class="math inline">E_F</span> are s-like; plane-wave states (1.14), <span class="math inline">E = \hbar^2k^2/2m</span> …</li>
+<li><a href="../atoms.html#rec-A-pbc"><span class="id">A-pbc</span></a> Wavefunctions periodic in a cube of edge <span class="math inline">L</span>; all states inside the Fermi level occupied at <span class="math inline">T = 0</span> …</li>
+<li><a href="../atoms.html#rec-A-pbc-T0"><span class="id">A-pbc-T0</span></a> App. E: wavefunctions periodic in a cube of edge L; at absolute zero all states inside the Fermi …</li>
+<li><a href="../atoms.html#rec-A-free-electron"><span class="id">A-free-electron</span></a> Free-electron dispersion <span class="math inline">E = \hbar^2 k^2/2m</span>, <span class="math inline">m v = \hbar k_F</span>, plane-wave states</li>
+</ul>
 </div>
 <div class="z not">
 <p><span class="zt">Does not explain, fails</span></p>
@@ -225,6 +227,8 @@ k_{\mathrm{F}}^{3}=3 \pi^{2} n .
 <li>Non-simple metals: a d-like density of states at <span class="math inline">E_\mathrm{F}</span> and an irregular Fermi surface leave no single <span class="math inline">k_\mathrm{F}</span>. <span class="sec">§1.6, 6</span></li>
 <li>Ordered alloys: superlattice gaps change the effective carrier density <span class="math inline">n_\mathrm{eff}</span> (5.67), which (A.24) does not see. <span class="sec">§5.3.2</span></li>
 <li>In the prose of App. E, “<span class="math inline">M=i+j+k</span>” and “<span class="math inline">2(4\pi/3)M_\mathrm{F}</span>” (no cube) do not match (A.23), which needs <span class="math inline">M^2=i^2+j^2+k^2</span> and <span class="math inline">M_\mathrm{F}^3</span>; (A.23) itself is consistent. <span class="sec">§App. E</span></li>
+<li>Audit 2: the scan, PDF 412 (counting from one), confirms both the prose shorthand and the missing cube; they are in the book, not in the transcription. <span class="sec">§App. E</span></li>
+<li>Audit 2: a filled band is not an extra free-carrier sphere: its electrons add no Fermi sphere and carry no net current, so they do not enter <span class="math inline">n</span> (the error (1.11) warns against). <span class="sec">§1.6</span></li>
 <li>In transition metals the conduction-electron count is a model parameter: the book takes <span class="math inline">n=0.7</span> per atom for Fe (Table 7.2), and <span class="math inline">n\sim1</span> or 2 decides the sign of <span class="math inline">\mathrm{d}\rho_\mathrm{m}/\mathrm{d}T</span> above <span class="math inline">T_\mathrm{c}</span>. <span class="sec">§7.1.1</span></li>
 </ul>
 </div>
@@ -232,7 +236,7 @@ k_{\mathrm{F}}^{3}=3 \pi^{2} n .
 <p><span class="zt">Extends, assuming</span></p>
 <ul>
 <li><strong>A lattice with <span class="math inline">\eta</span> atoms per cell and <span class="math inline">N</span> electrons per atom, (A.25)–(A.27)</strong>, assuming free electrons; integers <span class="math inline">l,m,n</span> all even or all odd (bcc) or with <span class="math inline">l+m+n</span> even (fcc) <span class="sec">§App. E</span></li>
-<li><strong>Outside the book: spin-polarised sub-bands, <span class="math inline">k_{\mathrm{F}\sigma}^3=6\pi^2n_\sigma</span></strong>, assuming free-electron spin-up and spin-down sub-bands as in the two-current model <span class="sec">§7.1.2</span></li>
+<li><strong>Outside the book: spin-polarised sub-bands, <span class="math inline">k_{\mathrm{F}\sigma}^3=6\pi^2n_\sigma</span></strong>, assuming free-electron spin-up and spin-down sub-bands as in the two-current model (Audit 2: the per-spin count checks, see “from”) <span class="sec">§7.1.2</span></li>
 </ul>
 </div>
 </div>

@@ -175,15 +175,7 @@ window.Quarto = {
 <li>Atomic disorder frozen in (e.g.&nbsp;by quenching): <span class="math inline">\rho_0</span> depends on the quench temperature <span class="math inline">T_\mathrm{q}</span>, not the measuring temperature <span class="math inline">T_\mathrm{m}</span>; the two coincide only when diffusion restores equilibrium. <span class="sec">§1.5</span></li>
 <li>Additivity needs independent scattering mechanisms and an isotropic relaxation time (stated for (1.7); “isotopic” in the transcription). <span class="sec">§1.5</span></li>
 <li>In Ch. 7 the book assumes independent atomic and spin-disorder scattering, an unchanged atomic arrangement, complete spin mixing and quasi-elastic scattering. <span class="sec">§7.1.1</span></li>
-</ul>
-<p><span class="zs">from the readings: assumed where it is used</span></p>
-<ul>
-<li><a href="../atoms.html#rec-A-disorder-frozen"><span class="id">A-disorder-frozen</span></a> Atomic disorder fixed during measurement (quenched, no diffusion), so a small change in <span class="math inline">T_m</span> changes …</li>
-<li><a href="../atoms.html#rec-A-spin-eq"><span class="id">A-spin-eq</span></a> In magnetic alloys spins remain in thermal equilibrium down to very low temperatures</li>
-<li><a href="../atoms.html#rec-A-frozen-disorder"><span class="id">A-frozen-disorder</span></a> Atomic disorder frozen (quenched below the temperature allowing diffusion) so that <span class="math inline">\rho_0</span> does not …</li>
-<li><a href="../atoms.html#rec-A-imp-T-indep"><span class="id">A-imp-T-indep</span></a> Impurity scattering nearly independent of temperature (dilute alloys)</li>
-<li><a href="../atoms.html#rec-A-indep-mech"><span class="id">A-indep-mech</span></a> Impurity and phonon scattering are independent (and relaxation time isotropic) for Matthiessen’s rule</li>
-<li><a href="../atoms.html#rec-A-iso-tau"><span class="id">A-iso-tau</span></a> Uniform (isotropic) scattering rate / relaxation time over the Fermi surface; <span class="math inline">\tau_k</span> depends on …</li>
+<li>Audit 2: (1.9) is conditional bookkeeping for one fixed state of the sample. Temperature history (quench, ageing), spin alignment (field, magnetic order) and two parallel spin channels can all change the measured curve <span class="math inline">\rho_\mathrm{tot}(T)</span>, and with it the three terms. <span class="sec">§1.5, 7.1.2</span></li>
 </ul>
 </div>
 <div class="z from">
@@ -217,10 +209,21 @@ window.Quarto = {
 <li><a href="../atoms.html#rec-C-matthiessen-conc"><span class="id">C-matthiessen-conc</span></a> For concentrated alloys (an “unfair extrapolation”) <span class="math inline">\rho_\mathrm{tot} = \rho_0 + \rho_\mathrm{p}(T)</span>, <span class="math inline">\rho_0</span> collecting all static atomic …</li>
 <li><a href="../atoms.html#rec-Mo-matthiessen"><span class="id">Mo-matthiessen</span></a> Matthiessen’s rule and its concentrated/magnetic extensions</li>
 </ul>
+<p><span class="zs">assumed by those uses, under their own extra conditions; not prerequisites of this equation</span></p>
+<ul>
+<li><a href="../atoms.html#rec-A-disorder-frozen"><span class="id">A-disorder-frozen</span></a> Atomic disorder fixed during measurement (quenched, no diffusion), so a small change in <span class="math inline">T_m</span> …</li>
+<li><a href="../atoms.html#rec-A-spin-eq"><span class="id">A-spin-eq</span></a> In magnetic alloys spins remain in thermal equilibrium down to very low temperatures</li>
+<li><a href="../atoms.html#rec-A-frozen-disorder"><span class="id">A-frozen-disorder</span></a> Atomic disorder frozen (quenched below the temperature allowing diffusion) so that <span class="math inline">\rho_0</span> does …</li>
+<li><a href="../atoms.html#rec-A-imp-T-indep"><span class="id">A-imp-T-indep</span></a> Impurity scattering nearly independent of temperature (dilute alloys)</li>
+<li><a href="../atoms.html#rec-A-indep-mech"><span class="id">A-indep-mech</span></a> Impurity and phonon scattering are independent (and relaxation time isotropic) for Matthiessen’s …</li>
+<li><a href="../atoms.html#rec-A-iso-tau"><span class="id">A-iso-tau</span></a> Uniform (isotropic) scattering rate / relaxation time over the Fermi surface; <span class="math inline">\tau_k</span> depends …</li>
+<li><em>and 2 more: see the records below</em></li>
+</ul>
 </div>
 <div class="z not">
 <p><span class="zt">Does not explain, fails</span></p>
 <ul>
+<li>Audit 2: identifying the contributions in one experimental result needs independent information. A sum of three terms cannot decompose a single observed curve uniquely: any function of <span class="math inline">T</span> can be moved between <span class="math inline">\rho_\mathrm{p}(T)</span> and <span class="math inline">\rho_\mathrm{m}(T)</span>, and any constant between them and <span class="math inline">\rho_0</span>, without changing <span class="math inline">\rho_\mathrm{tot}(T)</span>. <span class="sec">§1.5</span></li>
 <li>Concentrated and magnetic alloys: strong deviations are expected because the phonon spectrum, band structure and <span class="math inline">\tau</span> anisotropy depend on concentration and order; <span class="math inline">\Delta(T)</span> is named but given no form. <span class="sec">§1.5</span></li>
 <li>Ferromagnets with two spin channels: even if each sub-band obeys Matthiessen’s rule (7.6), the total does not (7.5); pairs of impurities give a large deviation (7.15). <span class="sec">§7.1.2</span></li>
 <li>Interference between atomic-potential and magnetic scattering, and the band-structure effects of magnetic order, lie outside the additive form. <span class="sec">§7.1.1</span></li>
@@ -245,7 +248,7 @@ window.Quarto = {
 </p>
 <h2 id="gaps">The gaps around it</h2>
 <p>From the <a href="../gaps.html">list of gaps</a>, the reference:</p>
-<p>Named by the study note: <a href="../gaps.html#rec-G-Delta-T"><span class="id">G-Delta-T</span></a>, <span class="id">G-adjacent-magnetic-chemical-sro</span>, <a href="../gaps.html#rec-G-mag-deferred"><span class="id">G-mag-deferred</span></a>, <span class="id">G-matthiessen-scope</span></p>
+<p>Named by the study note: <a href="../gaps.html#rec-G-Delta-T"><span class="id">G-Delta-T</span></a>, <a href="../gaps.html#rec-G-adjacent-magnetic-chemical-sro"><span class="id">G-adjacent-magnetic-chemical-sro</span></a>, <a href="../gaps.html#rec-G-mag-deferred"><span class="id">G-mag-deferred</span></a>, <a href="../gaps.html#rec-G-matthiessen-scope"><span class="id">G-matthiessen-scope</span></a></p>
 <h2 id="elsewhere">Where it appears</h2>
 <ul>
 <li>The atlas, plate <em>The metal, from the surface to the electron</em>: <a href="../artifacts/atlas.html#metal">Adding the mechanisms: Matthiessen’s rule</a></li>

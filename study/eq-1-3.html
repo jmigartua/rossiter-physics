@@ -177,15 +177,6 @@ window.Quarto = {
 <li>Inside the relaxation-time approximation, which the book calls rigorous for elastic scattering and a spherical Fermi surface (Ashcroft &amp; Mermin, cited, not shown). <span class="sec">§1.8.3</span></li>
 <li>Only a proportionality; the prefactor appears in the rigorous form (5.4)–(5.8) of §5.1. <span class="sec">§5.1</span></li>
 </ul>
-<p><span class="zs">from the readings: assumed where it is used</span></p>
-<ul>
-<li><a href="../atoms.html#rec-A-free-el"><span class="id">A-free-el</span></a> Simple metal: virtually all electrons at <span class="math inline">E_F</span> are s-like; plane-wave states (1.14), <span class="math inline">E = \hbar^2k^2/2m</span> …</li>
-<li><a href="../atoms.html#rec-A-free-electron"><span class="id">A-free-electron</span></a> Free-electron dispersion <span class="math inline">E = \hbar^2 k^2/2m</span>, <span class="math inline">m v = \hbar k_F</span>, plane-wave states</li>
-<li><a href="../atoms.html#rec-A-iso-tau"><span class="id">A-iso-tau</span></a> Uniform (isotropic) scattering rate / relaxation time over the Fermi surface; <span class="math inline">\tau_k</span> depends on …</li>
-<li><a href="../atoms.html#rec-A-sph-fs"><span class="id">A-sph-fs</span></a> Spherical Fermi surface (free electrons), <span class="math inline">\vert{}\mathbf{k}'\vert{} = \vert{}\mathbf{k}\vert{} = k_F</span>; <span class="math inline">P</span> depends only on …</li>
-<li><a href="../atoms.html#rec-A-cubic"><span class="id">A-cubic</span></a> Cubic crystal: conductivity tensor reduces to a scalar; <span class="math inline">\sigma_{xx} = \sigma_{yy} = \sigma_{zz}</span>, …</li>
-<li><a href="../atoms.html#rec-A-ef-gg-kbt"><span class="id">A-ef-gg-kbt</span></a> Only electrons within <span class="math inline">\sim k_B T</span> of the Fermi surface take part; <span class="math inline">E_F</span> much larger than <span class="math inline">k_B T</span> at …</li>
-</ul>
 </div>
 <div class="z from">
 <p><span class="zt">Comes from</span></p>
@@ -193,6 +184,7 @@ window.Quarto = {
 <li>Fermi’s golden rule (1.2): the scattering probability from the matrix element of <span class="math inline">V(\mathbf{r})</span> and the density of final states <span class="math inline">N(E_\mathrm{F})</span>. <a href="../study/eq-1-2.html">(1.2)</a> <span class="sec">§1.2</span></li>
 <li>The scattering geometry of Fig. 1.2, (1.4): <span class="math inline">k_x'</span> averaged over <span class="math inline">\phi</span>. <a href="../study/eq-1-4.html">(1.4)</a> <span class="sec">§1.2</span></li>
 <li>Rigorous route: the linearised scattering term (1.32) written with <span class="math inline">\Phi_\mathbf{k}</span> gives (5.2); the trial function <span class="math inline">\Phi_\mathbf{k}=\alpha\,\mathbf{k}\cdot\hat{\mathbf{x}}</span> (5.3) turns <span class="math inline">1-\Phi_{\mathbf{k}'}/\Phi_\mathbf{k}</span> into <span class="math inline">1-\cos\theta</span> (5.4). <a href="../study/eq-1-32.html">(1.32)</a> <a href="../study/eq-1-48.html">(1.48)</a> <a href="../study/eq-5-2.html">(5.2)</a> <a href="../study/eq-5-3.html">(5.3)</a> <a href="../study/eq-5-4.html">(5.4)</a> <span class="sec">§5.1</span></li>
+<li>Audit 2: the angular derivation and the proportionality stand as the book gives them. Name the differential rate <span class="math inline">W(\theta)</span>, the rate of scattering through <span class="math inline">\theta</span> per element of Fermi surface. The event rate integrates <span class="math inline">W</span>, <span class="math inline">1/\tau_0\propto\int W\,\mathrm{d}S</span>; the momentum (transport) rate integrates <span class="math inline">W(1-\cos\theta)</span>, <span class="math inline">1/\tau_\mathrm{tr}\propto\int W(1-\cos\theta)\,\mathrm{d}S</span>. (1.3) is the second, with the book’s <span class="math inline">P(\theta)</span> in the place of <span class="math inline">W</span>. <a href="../study/eq-1-3.html">(1.3)</a> <span class="sec">§1.2</span></li>
 </ul>
 <p><span class="zs">from the readings: its parent equations</span></p>
 <ul>
@@ -214,6 +206,7 @@ window.Quarto = {
 <li>Large-angle scattering matters more for the resistivity than small-angle scattering, a point the book says it will keep stressing. <span class="sec">§1.2</span></li>
 <li>With the golden rule (5.5) and the scattering vector <span class="math inline">\mathbf{q}</span> it becomes (5.8); the resulting <span class="math inline">q^3</span> weight makes calculated resistivities most sensitive to the form factor near <span class="math inline">2k_\mathrm{F}</span>. <span class="sec">§5.1, 5.7.1</span></li>
 <li>Why the resistivity and the Dingle temperature or cyclotron line width see different averages: <span class="math inline">\langle(1-\cos\theta)/\tau_0(\mathbf{k})\rangle</span> against <span class="math inline">\langle\tau_0(\mathbf{k})\rangle</span>. <span class="sec">§1.8.5</span></li>
+<li>Audit 2: the book’s pair sets an average rate beside an average time; a rate is never compared numerically with a time. Compare rate with rate, <span class="math inline">1/\tau_\mathrm{tr}</span> with <span class="math inline">1/\tau_0</span>, or time with time. Dingle broadening needs the appropriate quantum lifetime (every event counted, no <span class="math inline">1-\cos\theta</span> weight) with the weighting of the extremal cyclotron orbit, not a plain Fermi-surface average. A concrete illustration of the distinction, in a different material system: arXiv:1609.00485, p.&nbsp;6. <span class="sec">§1.8.5</span></li>
 </ul>
 <p><span class="zs">from the readings: equations, claims and models built on it</span></p>
 <ul>
@@ -225,6 +218,16 @@ window.Quarto = {
 <li><a href="../atoms.html#rec-C-aniso-tau"><span class="id">C-aniso-tau</span></a> Non-random (correlated) alloys or non-spherical wavefunctions give an anisotropic <span class="math inline">\tau(\mathbf{k})</span>; eq. 1.3 then gives only <span class="math inline">\langle 1/\tau(\mathbf{k})\rangle</span> …</li>
 <li><a href="../atoms.html#rec-C-iso-real-space"><span class="id">C-iso-real-space</span></a> Anisotropic <span class="math inline">\tau(\mathbf{k})</span> does not make resistivity direction dependent in real space; in a cubic system <span class="math inline">\rho</span> is isotropic</li>
 <li><a href="../atoms.html#rec-Mo-drude-tau"><span class="id">Mo-drude-tau</span></a> Free-electron relaxation-time (Drude) resistivity with <span class="math inline">1-\cos\theta</span> weighting</li>
+</ul>
+<p><span class="zs">assumed by those uses, under their own extra conditions; not prerequisites of this equation</span></p>
+<ul>
+<li><a href="../atoms.html#rec-A-free-el"><span class="id">A-free-el</span></a> Simple metal: virtually all electrons at <span class="math inline">E_F</span> are s-like; plane-wave states (1.14), <span class="math inline">E = \hbar^2k^2/2m</span> …</li>
+<li><a href="../atoms.html#rec-A-free-electron"><span class="id">A-free-electron</span></a> Free-electron dispersion <span class="math inline">E = \hbar^2 k^2/2m</span>, <span class="math inline">m v = \hbar k_F</span>, plane-wave states</li>
+<li><a href="../atoms.html#rec-A-iso-tau"><span class="id">A-iso-tau</span></a> Uniform (isotropic) scattering rate / relaxation time over the Fermi surface; <span class="math inline">\tau_k</span> depends …</li>
+<li><a href="../atoms.html#rec-A-sph-fs"><span class="id">A-sph-fs</span></a> Spherical Fermi surface (free electrons), <span class="math inline">\vert{}\mathbf{k}'\vert{} = \vert{}\mathbf{k}\vert{} = k_F</span>; <span class="math inline">P</span> depends …</li>
+<li><a href="../atoms.html#rec-A-cubic"><span class="id">A-cubic</span></a> Cubic crystal: conductivity tensor reduces to a scalar; <span class="math inline">\sigma_{xx} = \sigma_{yy} = \sigma_{zz}</span> …</li>
+<li><a href="../atoms.html#rec-A-ef-gg-kbt"><span class="id">A-ef-gg-kbt</span></a> Only electrons within <span class="math inline">\sim k_B T</span> of the Fermi surface take part; <span class="math inline">E_F</span> much larger than …</li>
+<li><em>and 2 more: see the records below</em></li>
 </ul>
 </div>
 <div class="z not">
